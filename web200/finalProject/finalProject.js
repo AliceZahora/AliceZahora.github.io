@@ -22,6 +22,7 @@ const closeStatus = document.getElementById("closeStatus");
 let cart = [];
 //create pizza base for customer
 let customPizza = new Pizza();
+let customToppings = new Toppings();
 
 // ADDING EVENT LISTENERS //
 for(let i = 0; i!= toppings.length; i++)
@@ -32,23 +33,20 @@ for(let i = 0; i!= inputs.length; i++)
 {
     inputs[i].addEventListener("change", function ()
     {
-        customPizza.changeOne(this.name, this.value);
-        pizzaOject.innerHTML = "";
-
-        //output all key value pairs for pizza in status box
-        for (const key in customPizza) {
-            //ignore methods
-            if(typeof(customPizza[key]) == "function") continue;
-            if (!Object.hasOwn(customPizza, key)) continue;
-
-            let value = customPizza[key];
-            //if value not set yet, make it empty instead of undefined
-            value = (value == null)? "" : value;
-
-            //output key value pair
-            let fullInfo = key + ": " + value + "<br>";
-            pizzaOject.innerHTML += fullInfo;
+        if(this.name == "toppings")
+        {
+            let coverageName = this.value + "Coverage";
+            //get the checked radio button for the coverage selection of the topping
+            let thisCoverage = document.querySelector("input[name='" + coverageName + "']:checked").value;
+            customToppings.changeOne(this.value, thisCoverage);
+            customPizza.changeOne(this.name, customToppings);
         }
+        else
+        {
+            customPizza.changeOne(this.name, this.value);
+        }
+        pizzaOject.innerHTML = "";
+        outputDetails(customPizza, 0);
     });
 }
 openStatus.addEventListener("click", function() {
@@ -61,29 +59,32 @@ closeStatus.addEventListener("click", function() {
 //Pizza object constructor
 function Pizza(premade = false, name, size, crust, cheese, toppingsObject)
 {
+    //calculate price of pizza
+    this.calculatePrice = function ()
+    {
+        let price = 0;
+        return price;
+    }
+    //create name for pizza based off details
+    this.createName = function ()
+    {
+        let name = "temp";
+        return name;
+    }
+
     this.premade = premade;
     //if pizza doesn't have preset name, create one based on details
-    this.name = (name == "Null")? this.createName : name;
+    this.name = (name == null)? this.createName() : name;
     this.size = size;
     this.crust = crust;
     this.cheese = cheese;
     this.toppings = toppingsObject;
-    this.price = this.calculatePrice;
+    this.price = this.calculatePrice();
 
     //changes any one object key to a new value
     this.changeOne = function (keyName, value)
     {
         this[keyName] = value;
-    }
-    //calculate price of pizza
-    this.calculatePrice = function ()
-    {
-
-    }
-    //create name for pizza based off details
-    this.createName = function ()
-    {
-
     }
 }
 //Toppings object constructor
@@ -97,6 +98,40 @@ function Toppings(cheddar, mushrooms, peppers, olives, pepperoni, sausage, bacon
     this.sausage = sausage;
     this.bacon = bacon;
     this.ham = ham;
+
+     //changes any one object key to a new value
+    this.changeOne = function (keyName, value)
+    {
+        this[keyName] = value;
+    }
+}
+//output object details
+function outputDetails(object, doHideNones)
+{
+    for (const key in object) {
+        if (!Object.hasOwn(object, key)) continue;
+        //ignore methods
+        if(typeof(object[key]) == "function") continue;
+
+        //if value is object, iterate through it hiding "none"s
+        if(typeof(object[key]) == "object")
+        {
+            outputDetails(object[key], 1);
+            continue;
+        }
+
+        let value = object[key];
+
+        //skip row if value is "none" and "nones" should be hidden
+        if(doHideNones && value == "none") continue;
+
+        //if value not set yet, make it empty instead of undefined
+        value = (value == null)? "" : value;
+
+        //output key value pair
+        let fullInfo = key + ": " + value + "<br>";
+        pizzaOject.innerHTML += fullInfo;
+    }
 }
 //expands coverage selection if topping is selected
 function coverageSelectDisplay()
