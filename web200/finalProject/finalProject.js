@@ -116,6 +116,7 @@ function outputDetails(object, doHideNulls)
         //if value is object, iterate through it hiding "none"s
         if(typeof(object[key]) == "object")
         {
+            pizzaOject.innerHTML += "toppings: <br>";
             outputDetails(object[key], 1);
             continue;
         }
@@ -128,9 +129,15 @@ function outputDetails(object, doHideNulls)
         //if value not set yet, make it empty instead of undefined
         value = (value == null)? "" : value;
 
+        //TEMPORARY FOR OUTPUTING TOPPINGS, WILL CHANGE WHEN OUTPUT
+        //STYLING IS REFINED
+        //////////////////////////////////////////////////////////
+        if(doHideNulls)
+        {
+            pizzaOject.innerHTML += "&emsp;";
+        }
         //output key value pair
-        let fullInfo = key + ": " + value + "<br>";
-        pizzaOject.innerHTML += fullInfo;
+        pizzaOject.innerHTML += key + ": " + value + "<br>";
     }
 }
 //expands coverage selection if topping is selected
