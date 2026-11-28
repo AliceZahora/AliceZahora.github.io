@@ -8,6 +8,8 @@
 // ELEMENTS FROM HTML //
 //array of all toppings
 const toppings = document.getElementsByName("toppings");
+//array of all inputs
+const inputs = document.getElementsByTagName("input");
 //popup with dynamic pizza information as customer chooses
 const pizzaStatus = document.getElementById("pizzaStatus");
 //open button for pizzaStatus
@@ -16,11 +18,20 @@ const openStatus = document.getElementById("openStatus");
 const closeStatus = document.getElementById("closeStatus");
 
 let cart = [];
+//create pizza base for customer
+let customPizza = new Pizza();
 
 // ADDING EVENT LISTENERS //
 for(let i = 0; i!= toppings.length; i++)
 {
     toppings[i].addEventListener("change", coverageSelectDisplay);
+}
+for(let i = 0; i!= inputs.length; i++)
+{
+    inputs[i].addEventListener("change", function ()
+    {
+        customPizza.changeOne(this.name, this.value);
+    });
 }
 openStatus.addEventListener("click", function() {
     pizzaStatus.style.display = "flex";
@@ -30,7 +41,7 @@ closeStatus.addEventListener("click", function() {
 })
 
 //Pizza object constructor
-function Pizza(toppingsObject, premade = false, name = "Null", size = "small", crust = "normal", cheese = "normal")
+function Pizza(premade = false, name = "Null", size = "small", crust = "normal", cheese = "normal", toppingsObject)
 {
     this.premade = premade;
     //if pizza doesn't have preset name, create one based on details
@@ -39,7 +50,23 @@ function Pizza(toppingsObject, premade = false, name = "Null", size = "small", c
     this.crust = crust;
     this.cheese = cheese;
     this.toppings = toppingsObject;
-    this.price = calculatePrice(this);
+    this.price = calculatePrice();
+
+    //changes any one object key to a new value
+    this.changeOne = function (keyName, value)
+    {
+        this[keyName] = value;
+    }
+    //calculate price of pizza
+    this.calculatePrice = function ()
+    {
+
+    }
+    //create name for pizza based off details
+    this.createName = function ()
+    {
+
+    }
 }
 //Toppings object constructor
 function Toppings(cheddar, mushrooms, peppers, olives, pepperoni, sausage, bacon, ham)
@@ -52,16 +79,6 @@ function Toppings(cheddar, mushrooms, peppers, olives, pepperoni, sausage, bacon
     this.sausage = sausage;
     this.bacon = bacon;
     this.ham = ham;
-}
-//calculate price of pizza
-function calculatePrice(pizza)
-{
-
-}
-//create name for pizza based off details
-function createName(pizza)
-{
-
 }
 //expands coverage selection if topping is selected
 function coverageSelectDisplay()
