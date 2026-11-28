@@ -20,6 +20,7 @@ const closeStatus = document.getElementById("closeStatus");
 let cart = [];
 //create pizza base for customer
 let customPizza = new Pizza();
+//pizzaStatus.innerHTML = customPizza;
 
 // ADDING EVENT LISTENERS //
 for(let i = 0; i!= toppings.length; i++)
@@ -45,12 +46,12 @@ function Pizza(premade = false, name = "Null", size = "small", crust = "normal",
 {
     this.premade = premade;
     //if pizza doesn't have preset name, create one based on details
-    this.name = (name == "Null")? namePizza(this) : name;
+    this.name = (name == "Null")? this.createName : name;
     this.size = size;
     this.crust = crust;
     this.cheese = cheese;
     this.toppings = toppingsObject;
-    this.price = calculatePrice();
+    this.price = this.calculatePrice;
 
     //changes any one object key to a new value
     this.changeOne = function (keyName, value)
