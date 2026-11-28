@@ -106,7 +106,7 @@ function Toppings(cheddar, mushrooms, peppers, olives, pepperoni, sausage, bacon
     }
 }
 //output object details
-function outputDetails(object, doHideNones)
+function outputDetails(object, doHideNulls)
 {
     for (const key in object) {
         if (!Object.hasOwn(object, key)) continue;
@@ -122,8 +122,8 @@ function outputDetails(object, doHideNones)
 
         let value = object[key];
 
-        //skip row if value is "none" and "nones" should be hidden
-        if(doHideNones && value == "none") continue;
+        //skip row if value is null and nulls should be hidden
+        if(doHideNulls && value == null) continue;
 
         //if value not set yet, make it empty instead of undefined
         value = (value == null)? "" : value;
