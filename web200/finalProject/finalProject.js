@@ -12,6 +12,8 @@ const toppings = document.getElementsByName("toppings");
 const inputs = document.getElementsByTagName("input");
 //popup with dynamic pizza information as customer chooses
 const pizzaStatus = document.getElementById("pizzaStatus");
+//output of pizza object details
+const pizzaOject = document.getElementById("pizzaObject");
 //open button for pizzaStatus
 const openStatus = document.getElementById("openStatus");
 //close button for pizzaStatus
@@ -20,7 +22,6 @@ const closeStatus = document.getElementById("closeStatus");
 let cart = [];
 //create pizza base for customer
 let customPizza = new Pizza();
-//pizzaStatus.innerHTML = customPizza;
 
 // ADDING EVENT LISTENERS //
 for(let i = 0; i!= toppings.length; i++)
@@ -32,6 +33,22 @@ for(let i = 0; i!= inputs.length; i++)
     inputs[i].addEventListener("change", function ()
     {
         customPizza.changeOne(this.name, this.value);
+        pizzaOject.innerHTML = "";
+
+        //output all key value pairs for pizza in status box
+        for (const key in customPizza) {
+            //ignore methods
+            if(typeof(customPizza[key]) == "function") continue;
+            if (!Object.hasOwn(customPizza, key)) continue;
+
+            let value = customPizza[key];
+            //if value not set yet, make it empty instead of undefined
+            value = (value == null)? "" : value;
+
+            //output key value pair
+            let fullInfo = key + ": " + value + "<br>";
+            pizzaOject.innerHTML += fullInfo;
+        }
     });
 }
 openStatus.addEventListener("click", function() {
@@ -42,7 +59,7 @@ closeStatus.addEventListener("click", function() {
 })
 
 //Pizza object constructor
-function Pizza(premade = false, name = "Null", size = "small", crust = "normal", cheese = "normal", toppingsObject)
+function Pizza(premade = false, name, size, crust, cheese, toppingsObject)
 {
     this.premade = premade;
     //if pizza doesn't have preset name, create one based on details
