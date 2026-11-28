@@ -87,6 +87,7 @@ a {
     position: relative;
 }
 #content {
+    position: relative;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -108,9 +109,23 @@ a {
     align-items: center;
     width: 100%;
 }
-#viewDynamicPizza {
+#openStatus {
     height: 50%;
     font-family: "Roboto", sans-serif;
+}
+#pizzaStatus {
+    position: sticky;
+    height: 35vh;
+    width: 20vw;
+    margin-top: -35vh;
+    margin-left: auto;
+    top: 1%;
+    right: 1%;
+    background-color: white;
+    box-shadow: 2px 2px 7px rgba(0, 0, 0, 0.505);
+    border: none;
+    display: none;
+    z-index: 2000;
 }
 #toppings1, #toppings2 {
     display: flex;
@@ -166,14 +181,14 @@ a {
 #reviewCart {
     text-align: center;
 }
-#closeCart {
+#closeCart, #closeStatus {
     border: none;
     font-size: 2vw;
     position: absolute;
     right: 5%;
     background-color: white;
 }
-#closeCart:hover {
+#closeCart:hover, #closeStatus:hover {
     cursor: pointer;
 }
 #checkoutButton {

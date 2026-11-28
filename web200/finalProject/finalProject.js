@@ -5,15 +5,29 @@
     Date: 11/14/2026
 */
 
+// ELEMENTS FROM HTML //
 //array of all toppings
 const toppings = document.getElementsByName("toppings");
+//popup with dynamic pizza information as customer chooses
+const pizzaStatus = document.getElementById("pizzaStatus");
+//open button for pizzaStatus
+const openStatus = document.getElementById("openStatus");
+//close button for pizzaStatus
+const closeStatus = document.getElementById("closeStatus");
 
 let cart = [];
 
+// ADDING EVENT LISTENERS //
 for(let i = 0; i!= toppings.length; i++)
 {
     toppings[i].addEventListener("change", coverageSelectDisplay);
 }
+openStatus.addEventListener("click", function() {
+    pizzaStatus.style.display = "flex";
+})
+closeStatus.addEventListener("click", function() {
+    pizzaStatus.style.display = "none";
+})
 
 //Pizza object constructor
 function Pizza(toppingsObject, premade = false, name = "Null", size = "small", crust = "normal", cheese = "normal")
