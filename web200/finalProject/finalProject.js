@@ -138,13 +138,20 @@ function Pizza(premade = false, name, size, sauce, crust, cheese, toppingsObject
     //update name for pizza based off details
     this.updateName = function ()
     {
-        let name = "temp";
-        return name;
+        if (this.size == null)
+        {
+            this.name = "pizza";
+        }
+        else
+        {
+            this.name = (this.crust == "cheesy bread" || this.crust == "deep-dish")? this.size + " " + this.crust : this.size;
+            this.name += " pizza";
+        }
     }
 
     this.premade = premade;
     //if pizza doesn't have preset name, create one based on details
-    this.name = (name == null)? this.updateName() : name;
+    (name == null)? this.updateName() : this.name = name;
     this.size = size;
     this.crust = crust;
     this.sauce = sauce;
