@@ -243,9 +243,8 @@ function setCart()
         //add pizza object to cart array
         cart.push(customPizza);
 
-        cart.forEach(item => {
-            createCartItem(item);
-        });
+        //add pizza to sidecart output
+        createCartItem(customPizza);
 
         //reset input fields
         buildForm.reset();
