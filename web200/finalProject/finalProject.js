@@ -22,10 +22,9 @@ const closeStatus = document.getElementById("closeStatus");
 const toppingSubtitle = document.getElementById("toppingSubtitle");
 //button for adding pizza to cart
 const addToCart = document.getElementById("addToCart");
-//form
 const buildForm = document.getElementById("buildForm");
-//sidecart
 const sidecart = document.getElementById("sidecart");
+const allCartItems = document.getElementById("allCartItems");
 
 let cart = [];
 let toppingCount = 0;
@@ -91,29 +90,7 @@ closeStatus.addEventListener("click", function()
 {
     pizzaStatus.style.display = "none";
 });
-addToCart.addEventListener("click", function ()
-{
-    //makes sure inputs are valid before continuing
-    if(buildForm.reportValidity())
-    {
-        //reset input fields
-        buildForm.reset();
-
-        sidecart.showModal();
-
-        //add pizza object to cart array
-        cart.push(customPizza);
-
-        //reset variables to prepare for another pizza
-        customPizza = new Pizza();
-        customToppings = new Toppings();
-        customPizza.changeOne("toppings", customToppings);
-
-        //reset HTML to prepare for new inputs
-        pizzaOject.innerHTML = "";
-        window.scrollTo(0,0);
-    }
-});
+addToCart.addEventListener("click", setCart);
 
 //Pizza object constructor
 function Pizza(premade = false, name, size, sauce, crust, cheese, toppingsObject)
@@ -257,5 +234,113 @@ function coverageSelectDisplay()
 
     //switch display of options div to opposite
     coverageOptionsDiv.style.display = event.currentTarget.checked? "flex" : "none";
+}
+function setCart()
+{
+    //makes sure inputs are valid before continuing
+    if(buildForm.reportValidity())
+    {
+        //add pizza object to cart array
+        cart.push(customPizza);
+
+        cart.forEach(item => {
+            createCartItem(item);
+        });
+
+        //reset input fields
+        buildForm.reset();
+        sidecart.showModal();
+
+        //reset variables to prepare for another pizza
+        customPizza = new Pizza();
+        customToppings = new Toppings();
+        customPizza.changeOne("toppings", customToppings);
+
+        //reset HTML to prepare for new inputs
+        pizzaOject.innerHTML = "";
+        window.scrollTo(0,0);
+    }
+}
+function createCartItem(item)
+{
+    //create div to be the card for one pizza
+    let currentItemCount = allCartItems.children.length;
+    let cartItem = document.createElement("div");
+    cartItem.id = "cartItem" + (currentItemCount + 1);
+    cartItem.classList.add("cartItem");
+
+    //add image of pizza div
+    let image = document.createElement("div");
+    image.classList.add("pizzaImage");
+    cartItem.appendChild(image);
+
+    //create container for pizza name, special requests, toppings, and qty
+    let detailsAndNum = document.createElement("div");
+    detailsAndNum.classList.add("detailsAndNum");
+
+    //create pizza name element and set it to object - name
+    let pizzaName = document.createElement("p");
+    pizzaName.classList.add("pizzaName");
+    pizzaName.innerHTML = item.name;
+
+    //create list for toppings
+    let toppingsList = document.createElement("ul");
+    toppingsList.classList.add("toppingsList");
+
+    let toppingsObject = item.toppings;
+
+    //for each topping
+    for (const topping in toppingsObject) {
+        if (!Object.hasOwn(toppingsObject, topping)) continue;
+        //ignore methods
+        if(typeof(toppingsObject[topping]) == "function") continue;
+
+        //if topping was chosen, create list item for said topping
+        if(toppingsObject[topping] != null && toppingsObject[topping] != "")
+        {
+            let listItem = document.createElement("li");
+            listItem.classList.add("toppingListItem");
+            listItem.innerHTML = topping + ": " + toppingsObject[topping];
+            toppingsList.appendChild(listItem);
+        }
+    }
+
+    //create number input for quantity
+    let pizzaQty = document.createElement("input");
+    pizzaQty.type = "number";
+    pizzaQty.min = "1";
+    pizzaQty.max = "99";
+    pizzaQty.value = "1";
+    pizzaQty.classList.add("pizzaQty");
+
+    //append children to container div
+    detailsAndNum.appendChild(pizzaName);
+    detailsAndNum.appendChild(toppingsList);
+    detailsAndNum.appendChild(pizzaQty);
+
+    //create container div for delete button and price
+    let deleteAndPrice = document.createElement("div");
+    deleteAndPrice.classList.add("deleteAndPrice");
+
+    //create button to remove item from cart
+    let deletePizza = document.createElement("button");
+    deletePizza.classList.add("deletePizza");
+    deletePizza.innerHTML = "X";
+
+    //create price element and set it to object - price
+    let pizzaPrice = document.createElement("p");
+    pizzaPrice.classList.add("pizzaPrice");
+    pizzaPrice.innerHTML = item.price;
+
+    //append children to container div
+    deleteAndPrice.appendChild(deletePizza);
+    deleteAndPrice.appendChild(pizzaPrice);
+
+    //append all details about item to item card
+    cartItem.appendChild(detailsAndNum);
+    cartItem.appendChild(deleteAndPrice);
+
+    //append item card to cart div
+    allCartItems.appendChild(cartItem);
 }
 

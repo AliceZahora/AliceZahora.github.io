@@ -232,13 +232,13 @@ legend:has(+ label :required)::after {
     margin: auto;
     margin-left: 2%;
 }
-.nameAndNum {
+.detailsAndNum {
     width: 15vw;
 }
 .deleteAndPrice {
     width: 5vw;
 }
-.nameAndNum, .deleteAndPrice {
+.detailsAndNum, .deleteAndPrice {
     display: flex;
     flex-direction: column;
     align-items: center;
