@@ -20,6 +20,7 @@ const openStatus = document.getElementById("openStatus");
 const closeStatus = document.getElementById("closeStatus");
 
 let cart = [];
+let toppingCount = 0;
 //create pizza base for customer
 let customPizza = new Pizza();
 let customToppings = new Toppings();
@@ -46,12 +47,14 @@ for(let i = 0; i!= inputs.length; i++)
                 let thisCoverage = document.querySelector("input[name='" + coverageName + "']:checked").value;
                 //set this topping to the coverage level retrieved above
                 customToppings.changeOne(this.value, thisCoverage);
+                toppingCount ++;
             }
             //if topping was deselected
             else
             {
                 //unset topping in object
                 customToppings.changeOne(this.value, "");
+                toppingCount--;
             }
         }
         else if(this.name.includes("Coverage"))
@@ -65,6 +68,10 @@ for(let i = 0; i!= inputs.length; i++)
         }
 
         pizzaOject.innerHTML = "";
+        //calculate new price
+        customPizza.updatePrice();
+        //calculate new name
+        customPizza.updateName();
         outputDetails(customPizza, 0);
     });
 }
@@ -79,13 +86,45 @@ closeStatus.addEventListener("click", function() {
 function Pizza(premade = false, name, size, sauce, crust, cheese, toppingsObject)
 {
     //calculate price of pizza
-    this.calculatePrice = function ()
+    this.updatePrice = function ()
     {
-        let price = 0;
-        return price;
+        //how much extra toppings cost based on size of pizza
+        let toppingCharge = 0;
+        //amount of extra toppings customer chose (2 free)
+        let toppingExtra = toppingCount - 2;
+
+        //set initial price to size
+        if(this.size == "small")
+        {
+            this.price = 5.99;
+            toppingCharge = .5;
+        }
+        else if(this.size == "medium")
+        {
+            this.price = 6.99;
+            toppingCharge = 1;
+        }
+        else
+        {
+            this.price = 7.99;
+            toppingCharge = 1.5;
+        }
+
+        //add dollar if special crust
+        if(this.crust == "cheese" || this.crust == "deep dish")
+        {
+            this.price += 1;
+        }
+        //if customer has extra toppings
+        if(toppingExtra > 0)
+        {
+            //multiply each extra topping by the extra charge and add that
+            //to price
+            this.price += toppingExtra * toppingCharge;
+        }
     }
-    //create name for pizza based off details
-    this.createName = function ()
+    //update name for pizza based off details
+    this.updateName = function ()
     {
         let name = "temp";
         return name;
@@ -93,13 +132,13 @@ function Pizza(premade = false, name, size, sauce, crust, cheese, toppingsObject
 
     this.premade = premade;
     //if pizza doesn't have preset name, create one based on details
-    this.name = (name == null)? this.createName() : name;
+    this.name = (name == null)? this.updateName() : name;
     this.size = size;
     this.crust = crust;
     this.sauce = sauce;
     this.cheese = cheese;
     this.toppings = toppingsObject;
-    this.price = this.calculatePrice();
+    this.updatePrice();
 
     //changes any one object key to a new value
     this.changeOne = function (keyName, value)
@@ -108,7 +147,7 @@ function Pizza(premade = false, name, size, sauce, crust, cheese, toppingsObject
     }
 }
 //Toppings object constructor
-function Toppings(cheddar, mushrooms, peppers, olives, pepperoni, sausage, bacon, ham)
+function Toppings(cheddar, mushrooms, peppers, olives, pepperoni, sausage, bacon, ham, topPrice)
 {
     this.cheddar = cheddar;
     this.mushrooms = mushrooms;
@@ -119,7 +158,7 @@ function Toppings(cheddar, mushrooms, peppers, olives, pepperoni, sausage, bacon
     this.bacon = bacon;
     this.ham = ham;
 
-     //changes any one object key to a new value
+    //changes any one object key to a new value
     this.changeOne = function (keyName, value)
     {
         this[keyName] = value;
