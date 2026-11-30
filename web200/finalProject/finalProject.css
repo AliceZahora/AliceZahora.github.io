@@ -2,6 +2,10 @@ a {
     text-decoration: none;
     color: black;
 }
+legend:has(+ label :required)::after {
+    content: "*";
+    color: red;
+}
 #body {
     margin: 0;
     padding: 0;

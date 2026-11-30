@@ -20,6 +20,8 @@ const openStatus = document.getElementById("openStatus");
 const closeStatus = document.getElementById("closeStatus");
 //subtitle that tells customer how much toppings cost
 const toppingSubtitle = document.getElementById("toppingSubtitle");
+//button for adding pizza to cart
+const addToCart = document.getElementById("addToCart");
 
 let cart = [];
 let toppingCount = 0;
