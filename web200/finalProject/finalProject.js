@@ -125,7 +125,7 @@ function Pizza(premade = false, name, size, sauce, crust, cheese, toppingsObject
         }
 
         //add dollar if special crust
-        if(this.crust == "cheese" || this.crust == "deep dish")
+        if(this.crust == "cheese" || this.crust == "deep-dish")
         {
             this.price += 1;
         }
@@ -142,6 +142,9 @@ function Pizza(premade = false, name, size, sauce, crust, cheese, toppingsObject
         {
             toppingSubtitle.innerHTML =  "2 Free ($ " + toppingCharge.toFixed(2) + " per extra)";
         }
+
+        //round to nearest hundreth
+        this.price = Math.round(this.price * 100)/100
     }
     //update name for pizza based off details
     this.updateName = function ()
