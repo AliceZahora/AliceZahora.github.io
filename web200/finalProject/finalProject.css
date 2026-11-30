@@ -99,7 +99,7 @@ legend:has(+ label :required)::after {
     margin: auto;
 }
 
-#buildArea {
+#buildForm {
     display: flex;
     flex-direction: column;
     justify-content: space-evenly;
@@ -151,7 +151,7 @@ legend:has(+ label :required)::after {
     border-bottom-left-radius: 0px;
     border-bottom-right-radius: 0px;
 }
-#cartStatus {
+#sidecart {
     position: fixed;
     height: 100vh;
     width: 30vw;

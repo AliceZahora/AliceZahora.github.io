@@ -52,15 +52,15 @@
                 <img id="banner" src="images/pizzaBanner.jpg" alt="Pizza with one slice being taken">
             </div>
             <div id="pizzaStatus">
-                <button id="closeStatus"> X </button>
+                <button type="button" id="closeStatus"> X </button>
                 <p id="pizzaObject"> </p>
             </div>
             <div id="content" class="centeredFlex">
                 <div id="buildTopLine">
                     <h2 id="buildHeader" class="h2"> BUILD YOUR PIZZA </h2>
-                    <button id="openStatus" class="rectangleButton focusButtonEffect"> See Pizza While Building </button>
+                    <button type="button" id="openStatus" class="rectangleButton focusButtonEffect"> See Pizza While Building </button>
                 </div>
-                <div id="buildArea">
+                <form method="post" id="buildForm">
                     <fieldset class="buildField">
                         <legend id="sizeLegend" class="buildLegend"> SIZE </legend>
                         <label for="sizeSmall" class="buildLabel">
@@ -296,11 +296,11 @@
                             </div>
                         </div>
                     </fieldset>
-                    <button id="addToCart" value="ADD TO CART" class="roundedButton focusButtonEffect" command="show-modal" commandFor="cartStatus"> ADD TO CART </button>
-                </div>
+                    <button type="button" id="addToCart" value="ADD TO CART" class="roundedButton focusButtonEffect"> ADD TO CART </button>
+                </form>
             </div>
-            <dialog id="cartStatus">
-                <button id="closeCart" command="close" commandFor="cartStatus"> X </button>
+            <dialog id="sidecart">
+                <button type="button" id="closeCart" command="close" commandFor="sidecart"> X </button>
                 <div id="mainCart">
                     <h3 id="reviewCart"> REVIEW CART </h3>
                     <div id="allCartItems">

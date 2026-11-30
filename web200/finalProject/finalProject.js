@@ -22,6 +22,10 @@ const closeStatus = document.getElementById("closeStatus");
 const toppingSubtitle = document.getElementById("toppingSubtitle");
 //button for adding pizza to cart
 const addToCart = document.getElementById("addToCart");
+//form
+const buildForm = document.getElementById("buildForm");
+//sidecart
+const sidecart = document.getElementById("sidecart");
 
 let cart = [];
 let toppingCount = 0;
@@ -79,12 +83,37 @@ for(let i = 0; i!= inputs.length; i++)
         outputDetails(customPizza, 0);
     });
 }
-openStatus.addEventListener("click", function() {
+openStatus.addEventListener("click", function()
+{
     pizzaStatus.style.display = "flex";
-})
-closeStatus.addEventListener("click", function() {
+});
+closeStatus.addEventListener("click", function()
+{
     pizzaStatus.style.display = "none";
-})
+});
+addToCart.addEventListener("click", function ()
+{
+    //makes sure inputs are valid before continuing
+    if(buildForm.reportValidity())
+    {
+        //reset input fields
+        buildForm.reset();
+
+        sidecart.showModal();
+
+        //add pizza object to cart array
+        cart.push(customPizza);
+
+        //reset variables to prepare for another pizza
+        customPizza = new Pizza();
+        customToppings = new Toppings();
+        customPizza.changeOne("toppings", customToppings);
+
+        //reset HTML to prepare for new inputs
+        pizzaOject.innerHTML = "";
+        window.scrollTo(0,0);
+    }
+});
 
 //Pizza object constructor
 function Pizza(premade = false, name, size, sauce, crust, cheese, toppingsObject)
