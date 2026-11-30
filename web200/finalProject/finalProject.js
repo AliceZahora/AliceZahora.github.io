@@ -23,12 +23,14 @@ let cart = [];
 //create pizza base for customer
 let customPizza = new Pizza();
 let customToppings = new Toppings();
+customPizza.changeOne("toppings", customToppings);
 
 // ADDING EVENT LISTENERS //
 for(let i = 0; i!= toppings.length; i++)
 {
     toppings[i].addEventListener("change", coverageSelectDisplay);
 }
+//object setup
 for(let i = 0; i!= inputs.length; i++)
 {
     inputs[i].addEventListener("change", function ()
@@ -38,13 +40,19 @@ for(let i = 0; i!= inputs.length; i++)
             let coverageName = this.value + "Coverage";
             //get the checked radio button for the coverage selection of the topping
             let thisCoverage = document.querySelector("input[name='" + coverageName + "']:checked").value;
+            //set this topping to the coverage level retrieved above
             customToppings.changeOne(this.value, thisCoverage);
-            customPizza.changeOne(this.name, customToppings);
+        }
+        else if(this.name.includes("Coverage"))
+        {
+            let toppingName = this.getAttribute("data-coverageFor");
+            customToppings.changeOne(toppingName, this.value);
         }
         else
         {
             customPizza.changeOne(this.name, this.value);
         }
+
         pizzaOject.innerHTML = "";
         outputDetails(customPizza, 0);
     });
@@ -57,7 +65,7 @@ closeStatus.addEventListener("click", function() {
 })
 
 //Pizza object constructor
-function Pizza(premade = false, name, size, crust, cheese, toppingsObject)
+function Pizza(premade = false, name, size, sauce, crust, cheese, toppingsObject)
 {
     //calculate price of pizza
     this.calculatePrice = function ()
@@ -77,6 +85,7 @@ function Pizza(premade = false, name, size, crust, cheese, toppingsObject)
     this.name = (name == null)? this.createName() : name;
     this.size = size;
     this.crust = crust;
+    this.sauce = sauce;
     this.cheese = cheese;
     this.toppings = toppingsObject;
     this.price = this.calculatePrice();
