@@ -51,7 +51,7 @@ for(let i = 0; i!= inputs.length; i++)
             else
             {
                 //unset topping in object
-                customToppings.changeOne(this.value, null);
+                customToppings.changeOne(this.value, "");
             }
         }
         else if(this.name.includes("Coverage"))
@@ -144,7 +144,7 @@ function outputDetails(object, doHideNulls)
         let value = object[key];
 
         //skip row if value is null and nulls should be hidden
-        if(doHideNulls && value == null) continue;
+        if(doHideNulls && (value == null || value == "")) continue;
 
         //if value not set yet, make it empty instead of undefined
         value = (value == null)? "" : value;
