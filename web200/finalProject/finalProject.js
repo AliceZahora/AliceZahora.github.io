@@ -90,7 +90,7 @@ closeStatus.addEventListener("click", function()
 {
     pizzaStatus.style.display = "none";
 });
-addToCart.addEventListener("click", setCart);
+addToCart.addEventListener("click", triggerCart);
 
 //Pizza object constructor
 function Pizza(premade = false, name, size, sauce, crust, cheese, toppingsObject)
@@ -238,7 +238,7 @@ function coverageSelectDisplay()
     //switch display of options div to opposite
     coverageOptionsDiv.style.display = event.currentTarget.checked? "flex" : "none";
 }
-function setCart()
+function triggerCart()
 {
     //makes sure inputs are valid before continuing
     if(buildForm.reportValidity())
@@ -260,6 +260,12 @@ function setCart()
 
         //reset HTML to prepare for new inputs
         pizzaOject.innerHTML = "";
+
+        let allCoverage = document.querySelectorAll(".coverageOptions");
+        for(let i = 0; i!= allCoverage.length; i++)
+        {
+            allCoverage[i].style.display = "none";
+        }
         window.scrollTo(0,0);
     }
 }
