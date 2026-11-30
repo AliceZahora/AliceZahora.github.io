@@ -37,11 +37,22 @@ for(let i = 0; i!= inputs.length; i++)
     {
         if(this.name == "toppings")
         {
-            let coverageName = this.value + "Coverage";
-            //get the checked radio button for the coverage selection of the topping
-            let thisCoverage = document.querySelector("input[name='" + coverageName + "']:checked").value;
-            //set this topping to the coverage level retrieved above
-            customToppings.changeOne(this.value, thisCoverage);
+            //if topping was selected
+            if(this.checked)
+            {
+                //name of coverage input is topping+Coverage
+                let coverageName = this.value + "Coverage";
+                //get the checked radio button for the coverage selection of the topping
+                let thisCoverage = document.querySelector("input[name='" + coverageName + "']:checked").value;
+                //set this topping to the coverage level retrieved above
+                customToppings.changeOne(this.value, thisCoverage);
+            }
+            //if topping was deselected
+            else
+            {
+                //unset topping in object
+                customToppings.changeOne(this.value, null);
+            }
         }
         else if(this.name.includes("Coverage"))
         {
