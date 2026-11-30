@@ -18,6 +18,8 @@ const pizzaOject = document.getElementById("pizzaObject");
 const openStatus = document.getElementById("openStatus");
 //close button for pizzaStatus
 const closeStatus = document.getElementById("closeStatus");
+//subtitle that tells customer how much toppings cost
+const toppingSubtitle = document.getElementById("toppingSubtitle");
 
 let cart = [];
 let toppingCount = 0;
@@ -97,17 +99,21 @@ function Pizza(premade = false, name, size, sauce, crust, cheese, toppingsObject
         if(this.size == "small")
         {
             this.price = 5.99;
-            toppingCharge = .5;
+            toppingCharge = 0.50;
         }
         else if(this.size == "medium")
         {
             this.price = 6.99;
-            toppingCharge = 1;
+            toppingCharge = 1.00;
         }
-        else
+        else if(this.size == "large")
         {
             this.price = 7.99;
-            toppingCharge = 1.5;
+            toppingCharge = 1.50;
+        }
+        else {
+            this.price = "Choose size";
+            return;
         }
 
         //add dollar if special crust
@@ -121,6 +127,12 @@ function Pizza(premade = false, name, size, sauce, crust, cheese, toppingsObject
             //multiply each extra topping by the extra charge and add that
             //to price
             this.price += toppingExtra * toppingCharge;
+        }
+
+        //if pizza size was chosen, update topping subtitle to match
+        if(toppingCharge != 0)
+        {
+            toppingSubtitle.innerHTML =  "2 Free ($ " + toppingCharge.toFixed(2) + " per extra)";
         }
     }
     //update name for pizza based off details
