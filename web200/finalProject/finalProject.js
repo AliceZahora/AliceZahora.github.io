@@ -194,8 +194,8 @@ function setupOptions(jsonResponse)
             //adjust accordingly
             if(typeof(option) == "object")
             {
-                option = Object.keys(option)[0];
                 newDetail = Object.values(option)[0];
+                option = Object.keys(option)[0];
             }
             //create label
             let label = document.createElement("label");
