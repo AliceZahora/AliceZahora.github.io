@@ -236,7 +236,7 @@ function setupOptions(jsonResponse)
             }
             if(field == "crust" && hasDetail)
             {
-                labelText = labelText = " (+ $" + newDetail + ")";
+                labelText = labelText + " (+ $" + newDetail + ")";
             }
             else
             {
