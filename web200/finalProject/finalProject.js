@@ -190,7 +190,7 @@ function setupOptions(jsonResponse)
         jsonOptions[field].forEach(option => {
             if(typeof(option) == "object")
             {
-                option = Object.values(option)[0];
+                option = Object.keys(option)[0];
                 console.log(option);
             }
             //create label
