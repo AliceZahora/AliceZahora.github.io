@@ -30,7 +30,7 @@ const shipping = document.getElementById("shippingAmount");
 const tax = document.getElementById("taxAmount");
 const total = document.getElementById("totalAmount");
 
-let cart = [];
+let cart = {};
 let toppingCount = 0;
 //create pizza base for customer
 let customPizza = new Pizza();
@@ -172,6 +172,7 @@ function Pizza(premade = false, name, size, sauce, crust, cheese, toppingsObject
     this.sauce = sauce;
     this.cheese = cheese;
     this.toppings = toppingsObject;
+    this.qty = 1;
     this.updatePrice();
 
     //changes any one object key to a new value
@@ -247,9 +248,6 @@ function triggerCart()
     //makes sure inputs are valid before continuing
     if(buildForm.reportValidity())
     {
-        //add pizza object to cart array
-        cart.push(customPizza);
-
         //add pizza to sidecart output
         createCartItem(customPizza);
         calculatePrices();
@@ -279,9 +277,13 @@ function createCartItem(item)
 {
     //create div to be the card for one pizza
     let currentItemCount = allCartItems.children.length;
+
     let cartItem = document.createElement("div");
     cartItem.id = "cartItem" + (currentItemCount + 1);
     cartItem.classList.add("cartItem");
+
+    //add pizza object to cart array with id of html element
+    cart[cartItem.id] = customPizza;
 
     //add image of pizza div
     let image = document.createElement("div");
@@ -341,6 +343,8 @@ function createCartItem(item)
     let deletePizza = document.createElement("button");
     deletePizza.classList.add("deletePizza");
     deletePizza.innerHTML = "X";
+    deletePizza.myParam = cartItem.id;
+    deletePizza.addEventListener("click", deleteItem);
 
     //create price element and set it to object - price
     let pizzaPrice = document.createElement("p");
@@ -362,11 +366,22 @@ function calculatePrices()
 {
     let sub = 0;
 
-    cart.forEach(pizza => {
-        sub += pizza.price;
-    });
+    for (const item in cart) {
+        if (!Object.hasOwn(cart, item)) continue;
+        sub += item.price;
+    }
 
     subtotal.innerHTML = sub;
     tax.innerHTML = ((Math.round((.10 * parseFloat(sub + shipping.innerHTML)) * 100))/100).toFixed(2);
     total.innerHTML = "$ " + ((Math.round((sub + parseFloat(shipping.innerHTML) + parseFloat(tax.innerHTML)) * 100))/100).toFixed(2);
+}
+function deleteItem()
+{
+    itemId = event.currentTarget.myParam;
+
+    //remove pizza from cart
+    delete cart[itemId];
+
+    //delete element from DOM
+    document.getElementById(itemId).remove();
 }
