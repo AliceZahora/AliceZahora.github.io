@@ -235,11 +235,11 @@ function setupOptions(jsonResponse)
             if (!Object.hasOwn(jsonOptions[field], option)) continue;
 
             //create label
-            let label = document.createAttribute("label");
+            let label = document.createElement("label");
             label.classList.add("buildLabel");
 
             //create radio input field for option
-            let input = document.createAttribute("input");
+            let input = document.createElement("input");
             input.type = "radio";
 
             input.name = field;
