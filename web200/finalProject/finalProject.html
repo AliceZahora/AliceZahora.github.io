@@ -20,12 +20,19 @@
         <!--
             INSTRUCTIONS
 
-            Create your Pizza page concept design:
-            - Layout
-            - At least 3 crust sizes (i.e. radio buttons)
-            - At least 6 options for toppings (checkboxes... should be able to select or deselect options)
-            - Form fields for customer information (name, email, phone, address, textbox for notes)
-            - Place for order details to be displayed (# of pizzas, Prices, etc.)
+            Create a functional pizza order application using HTML, JavaScript, AJAX, and JSON.
+
+                - Include fields for name, address, and phone number.
+                - Allow for multiple toppings per pizza, with at least six toppings to choose from.
+                - Allow for multiple pizzas per order.
+                - Include support for at least three pizza sizes, with different prices for toppings based on pizza size.
+                    i.e. $.75 per topping for small pizz and $1.50 per topping on large pizza
+                - Dynamically display order information and price total as pizzas and toppings are added.
+                - Include 10% sales tax.
+                - Include a comments section for special notes and/or delivery instructions.
+                - Your solution will include an Order object, which contains a Customer object, an array of
+                - Pizza objects, and a nested array of toppings for each pizza.
+                - Use AJAX and JSON to submit order information.
         -->
     </head>
     <body id="body">
@@ -312,8 +319,8 @@
                             <p id="subtotalAmount"></p>
                         </div>
                         <div class="summaryDetails">
-                            <p id="shippingLabel"> SHIPPING </p>
-                            <p id="shippingAmount"> 1.99 </p>
+                            <p id="deliveryLabel"> DELIVERY </p>
+                            <p id="deliveryAmount"> 1.99 </p>
                         </div>
                         <div class="summaryDetails">
                             <p id="taxLabel"> TAXES </p>

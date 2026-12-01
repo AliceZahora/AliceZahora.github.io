@@ -26,7 +26,7 @@ const buildForm = document.getElementById("buildForm");
 const sidecart = document.getElementById("sidecart");
 const allCartItems = document.getElementById("allCartItems");
 const subtotal = document.getElementById("subtotalAmount");
-const shipping = document.getElementById("shippingAmount");
+const delivery = document.getElementById("deliveryAmount");
 const tax = document.getElementById("taxAmount");
 const total = document.getElementById("totalAmount");
 
@@ -375,8 +375,8 @@ function calculatePrices()
     }
 
     subtotal.innerHTML = sub.toFixed(2);
-    tax.innerHTML = ((Math.round((.10 * parseFloat(sub + shipping.innerHTML)) * 100))/100).toFixed(2);
-    total.innerHTML = "$ " + ((Math.round((sub + parseFloat(shipping.innerHTML) + parseFloat(tax.innerHTML)) * 100))/100).toFixed(2);
+    tax.innerHTML = ((Math.round((.10 * parseFloat(sub + delivery.innerHTML)) * 100))/100).toFixed(2);
+    total.innerHTML = "$ " + ((Math.round((sub + parseFloat(delivery.innerHTML) + parseFloat(tax.innerHTML)) * 100))/100).toFixed(2);
 }
 function deleteItem()
 {
