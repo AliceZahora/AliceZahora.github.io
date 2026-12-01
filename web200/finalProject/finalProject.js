@@ -29,6 +29,7 @@ const subtotal = document.getElementById("subtotalAmount");
 const delivery = document.getElementById("deliveryAmount");
 const tax = document.getElementById("taxAmount");
 const total = document.getElementById("totalAmount");
+const emptyCart = document.getElementById("emptyCart");
 
 let cart = {};
 let toppingCount = 0;
@@ -250,6 +251,9 @@ function triggerCart()
     //makes sure inputs are valid before continuing
     if(buildForm.reportValidity())
     {
+        //hide empty cart message as default
+        emptyCart.style.display = "none";
+
         //add pizza to sidecart output
         createCartItem(customPizza);
         calculatePrices();
@@ -389,8 +393,16 @@ function deleteItem()
     //delete element from DOM
     document.getElementById(itemId).remove();
 
-    //update prices to match current cart
-    calculatePrices();
+    //if cart is empty, display overlay
+    if(allCartItems.children.length == 0)
+    {
+        emptyCart.style.display = "flex";
+    }
+    else
+    {
+        //update prices to match current cart
+        calculatePrices();
+    }
 }
 function changeQty()
 {

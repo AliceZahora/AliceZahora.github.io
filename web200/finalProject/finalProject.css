@@ -173,6 +173,18 @@ legend:has(+ label :required)::after {
     width: 100%;
     margin: 0;
 }
+#emptyCart {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    bottom: 0;
+    height: 90%;
+    width: 100%;
+    background-color: white;
+    font-size: x-large;
+}
 #allCartItems {
     display: flex;
     flex-direction: column;
