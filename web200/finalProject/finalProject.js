@@ -35,6 +35,8 @@ let toppingCount = 0;
 //create pizza base for customer
 let customPizza = new Pizza();
 let customToppings = new Toppings();
+let idNumber = 0;
+
 customPizza.changeOne("toppings", customToppings);
 
 // ADDING EVENT LISTENERS //
@@ -275,11 +277,8 @@ function triggerCart()
 }
 function createCartItem(item)
 {
-    //create div to be the card for one pizza
-    let currentItemCount = allCartItems.children.length;
-
     let cartItem = document.createElement("div");
-    cartItem.id = "cartItem" + (currentItemCount + 1);
+    cartItem.id = "cartItem" + (idNumber);
     cartItem.classList.add("cartItem");
 
     //add pizza object to cart array with id of html element
@@ -323,7 +322,7 @@ function createCartItem(item)
 
     //create number input for quantity
     let pizzaQty = document.createElement("input");
-    pizzaQty.id = "pizzaQty" + (currentItemCount + 1);
+    pizzaQty.id = "pizzaQty" + idNumber;
     pizzaQty.type = "number";
     pizzaQty.min = "1";
     pizzaQty.max = "99";
@@ -361,6 +360,8 @@ function createCartItem(item)
 
     //append item card to cart div
     allCartItems.appendChild(cartItem);
+
+    idNumber++;
 }
 function calculatePrices()
 {
@@ -379,8 +380,12 @@ function deleteItem()
 {
     itemId = event.currentTarget.myParam;
 
+    console.log(cart);
+
     //remove pizza from cart
     delete cart[itemId];
+
+        console.log(cart);
 
     //delete element from DOM
     document.getElementById(itemId).remove();
