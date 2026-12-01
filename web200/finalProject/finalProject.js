@@ -230,10 +230,7 @@ function setupOptions(jsonResponse)
         //retrieve field name from legend and format to match
         let field = allLegends[i].innerHTML.trim().toLowerCase();
 
-        //output one input option per option logged in json file
-        for (const option in jsonOptions[field]) {
-            if (!Object.hasOwn(jsonOptions[field], option)) continue;
-
+        jsonOptions[field].forEach(option => {
             //create label
             let label = document.createElement("label");
             label.classList.add("buildLabel");
@@ -254,7 +251,7 @@ function setupOptions(jsonResponse)
             //add new elements to DOM
             label.appendChild(input);
             allLegends[i].parentElement.appendChild(label);
-        }
+        });
     }
 }
 //output object details
