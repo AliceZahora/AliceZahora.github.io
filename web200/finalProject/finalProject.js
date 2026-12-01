@@ -190,7 +190,7 @@ function setupOptions(jsonResponse)
         jsonOptions[field].forEach(option => {
             console.log(option);
 
-            if(typeof(option) == Object)
+            if(typeof(option) == "object")
             {
                 option = option.key();
             }
