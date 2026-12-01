@@ -4,7 +4,7 @@
         {"medium": 6.99},
         {"large": 7.99}
     ],
-    "crust": ["thin", "normal", "cheesy bread", "deep-dish"],
+    "crust": ["thin", "normal", {"cheesy bread": 1.00}, {"deep-dish": 1.00}],
     "sauce": ["none", "thin", "normal", "heavy"],
     "cheese": ["none", "1/2 left", "1/2 right", "full", "extra"],
     "toppings": ["cheddar", "mushrooms", "peppers", "olives",

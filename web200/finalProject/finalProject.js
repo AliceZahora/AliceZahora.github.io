@@ -189,6 +189,7 @@ function setupOptions(jsonResponse)
 
         jsonOptions[field].forEach(option => {
             let newDetail = "";
+            let hasDetail = false;
 
             //if option has extra details aka is an object with more info
             //adjust accordingly
@@ -196,11 +197,14 @@ function setupOptions(jsonResponse)
             {
                 newDetail = Object.values(option)[0];
                 option = Object.keys(option)[0];
+                hasDetail = true;
             }
             //create label
             let label = document.createElement("label");
             label.classList.add("buildLabel");
             label.htmlFor = field + option;
+
+            let labelText = document.createTextNode(option.toUpperCase());
 
             //create radio input field for option
             let input = document.createElement("input");
@@ -216,7 +220,7 @@ function setupOptions(jsonResponse)
             {
                 //adjust detail to match desired format
                 newDetail = "$ " + newDetail;
-                
+
                 let div = document.createElement("div");
                 div.classList.add("leftRadio");
 
@@ -226,15 +230,19 @@ function setupOptions(jsonResponse)
 
                 //add new elements to DOM
                 div.appendChild(input);
-                div.appendChild(document.createTextNode(option.toUpperCase()));
+                div.appendChild(labelText);
                 label.appendChild(div);
                 label.appendChild(priceP);
+            }
+            if(field == "crust" && hasDetail)
+            {
+                labelText = labelText = " (+ $" + newDetail + ")";
             }
             else
             {
                 //add new elements to DOM
                 label.appendChild(input);
-                label.appendChild(document.createTextNode(option.toUpperCase()));
+                label.appendChild(labelText);
             }
 
             allLegends[i].parentElement.appendChild(label);
