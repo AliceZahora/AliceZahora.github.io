@@ -389,4 +389,7 @@ function deleteItem()
 
     //delete element from DOM
     document.getElementById(itemId).remove();
+
+    //update prices to match current cart
+    calculatePrices();
 }
