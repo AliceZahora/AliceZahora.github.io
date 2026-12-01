@@ -150,7 +150,7 @@ function Pizza(premade = false, name, size, sauce, crust, cheese, toppingsObject
         }
 
         //round to nearest hundreth
-        this.price = Math.round(this.price * 100)/100
+        this.price = (Math.round(this.price * 100)/100)
     }
     //update name for pizza based off details
     this.updateName = function ()
@@ -328,6 +328,8 @@ function createCartItem(item)
     pizzaQty.max = "99";
     pizzaQty.value = "1";
     pizzaQty.classList.add("pizzaQty");
+    pizzaQty.myParam = cartItem.id;
+    pizzaQty.addEventListener("change", changeQty);
 
     //append children to container div
     detailsAndNum.appendChild(pizzaName);
@@ -369,27 +371,35 @@ function calculatePrices()
 
     for (const item in cart) {
         if (!Object.hasOwn(cart, item)) continue;
-        sub += cart[item].price;
+        sub += Math.round(((cart[item].price) * cart[item].qty) * 100)/100;
     }
 
-    subtotal.innerHTML = sub;
+    subtotal.innerHTML = sub.toFixed(2);
     tax.innerHTML = ((Math.round((.10 * parseFloat(sub + shipping.innerHTML)) * 100))/100).toFixed(2);
     total.innerHTML = "$ " + ((Math.round((sub + parseFloat(shipping.innerHTML) + parseFloat(tax.innerHTML)) * 100))/100).toFixed(2);
 }
 function deleteItem()
 {
-    itemId = event.currentTarget.myParam;
-
-    console.log(cart);
+    //id of item this delete is associated with
+    let itemId = event.currentTarget.myParam;
 
     //remove pizza from cart
     delete cart[itemId];
-
-        console.log(cart);
 
     //delete element from DOM
     document.getElementById(itemId).remove();
 
     //update prices to match current cart
+    calculatePrices();
+}
+function changeQty()
+{
+    //id of item this qty input is associated with
+    let itemId = event.currentTarget.myParam;
+
+    cart[itemId].qty = event.currentTarget.value;
+
+    console.log(cart);
+
     calculatePrices();
 }
