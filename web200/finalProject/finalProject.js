@@ -188,10 +188,11 @@ function setupOptions(jsonResponse)
         let field = allLegends[i].innerHTML.trim().toLowerCase();
 
         jsonOptions[field].forEach(option => {
+            //if option has extra details aka is an object with more info
+            //adjust accordingly
             if(typeof(option) == "object")
             {
                 option = Object.keys(option)[0];
-                console.log(option);
             }
             //create label
             let label = document.createElement("label");
@@ -215,6 +216,7 @@ function setupOptions(jsonResponse)
 
                 let priceP = document.createElement("p");
                 priceP.classList.add("buildPrice");
+                priceP.innerHTML = Object.values(option)[0]
 
                 //add new elements to DOM
                 div.appendChild(input);
