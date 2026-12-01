@@ -237,6 +237,7 @@ function setupOptions(jsonResponse)
             //create label
             let label = document.createElement("label");
             label.classList.add("buildLabel");
+            label.htmlFor = field + option;
 
             //create radio input field for option
             let input = document.createElement("input");
@@ -244,7 +245,7 @@ function setupOptions(jsonResponse)
 
             input.name = field;
 
-            input.id = input.name + option;
+            input.id = label.htmlFor;
             value = option;
             input.required = true;
             input.innerHTML = option.toUpperCase();
