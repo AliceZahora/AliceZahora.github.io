@@ -200,7 +200,7 @@ function setupOptions(jsonResponse)
             input.type = "radio";
             input.name = field;
             input.id = label.htmlFor;
-            value = option;
+            input.value = option;
             input.required = true;
             addInputListener(input);
 
