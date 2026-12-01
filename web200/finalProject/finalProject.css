@@ -176,8 +176,8 @@ legend:has(+ label :required)::after {
 #allCartItems {
     display: flex;
     flex-direction: column;
-    justify-content: space-evenly;
     margin-top: 5%;
+    gap: 1vh;
 }
 #cartSummary {
     margin-top: auto;
@@ -216,7 +216,9 @@ legend:has(+ label :required)::after {
     flex-direction: row;
     justify-content: space-between;
     box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.325);
-    height: 20vh;
+    min-height: 20vh;
+    height: fit-content;
+    padding-bottom: 1vh;
 }
 .noRadio {
     opacity: 0;
@@ -248,16 +250,25 @@ legend:has(+ label :required)::after {
     display: flex;
     flex-direction: row;
     justify-content: space-between;
+    height: 5vh;
+}
+.summaryDetails:last-child
+{
+    padding-bottom: 3vh;
 }
 .pizzaName, .deletePizza {
     margin-top: 2vh;
     margin-bottom: 2vh;
+}
+.toppingsList {
+    margin-top: 0;
 }
 .pizzaPrice {
     margin: 0;
 }
 .pizzaQty {
     width: fit-content;
+    margin-top: auto;
 }
 .buildField {
     display: flex;

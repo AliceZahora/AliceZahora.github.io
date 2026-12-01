@@ -321,6 +321,7 @@ function createCartItem(item)
 
     //create number input for quantity
     let pizzaQty = document.createElement("input");
+    pizzaQty.id = "pizzaQty" + (currentItemCount + 1);
     pizzaQty.type = "number";
     pizzaQty.min = "1";
     pizzaQty.max = "99";
@@ -367,5 +368,5 @@ function calculatePrices()
 
     subtotal.innerHTML = sub;
     tax.innerHTML = ((Math.round((.10 * parseFloat(sub + shipping.innerHTML)) * 100))/100).toFixed(2);
-    total.innerHTML = ((Math.round((sub + parseFloat(shipping.innerHTML) + parseFloat(tax.innerHTML)) * 100))/100).toFixed(2);
+    total.innerHTML = "$ " + ((Math.round((sub + parseFloat(shipping.innerHTML) + parseFloat(tax.innerHTML)) * 100))/100).toFixed(2);
 }
