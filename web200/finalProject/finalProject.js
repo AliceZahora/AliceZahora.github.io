@@ -232,7 +232,7 @@ function setupOptions(jsonResponse)
 
         //output one input option per option logged in json file
         for (const option in jsonOptions[field]) {
-            if (!Object.hasOwn(object, key)) continue;
+            if (!Object.hasOwn(jsonOptions[field], option)) continue;
 
             //create label
             let label = document.createAttribute("label");
