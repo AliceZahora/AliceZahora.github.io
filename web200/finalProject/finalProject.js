@@ -125,7 +125,7 @@ function Pizza(premade = false, name, size, sauce, crust, cheese, toppingsObject
         }
 
         //add dollar if special crust
-        if(this.crust == "cheese" || this.crust == "deep-dish")
+        if(this.crust == "cheesy bread" || this.crust == "deep-dish")
         {
             this.price += 1;
         }
