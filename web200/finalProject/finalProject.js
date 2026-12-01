@@ -5,6 +5,8 @@
     Date: 11/14/2026
 */
 
+alert("currently testing json, so some functionality offline");
+
 let xhttp = new XMLHttpRequest();
 
 xhttp.onload = function ()
@@ -66,6 +68,7 @@ for(let i = 0; i!= inputs.length; i++)
 {
     inputs[i].addEventListener("change", function ()
     {
+        console.log(inputs[i]);
         if(this.name == "toppings")
         {
             //if topping was selected
@@ -257,15 +260,13 @@ function setupOptions(jsonResponse)
 
                 //add new elements to DOM
                 div.appendChild(input);
-                allLegends[i].parentElement.appendChild(div);
-                allLegends[i].parentElement.appendChild(priceP);
+                label.appendChild(div);
+                label.appendChild(priceP);
             }
-            else
-            {
-                //add new elements to DOM
-                label.appendChild(input);
-                allLegends[i].parentElement.appendChild(label);
-            }
+
+            //add new elements to DOM
+            label.appendChild(input);
+            allLegends[i].parentElement.appendChild(label);
         });
     }
 }
