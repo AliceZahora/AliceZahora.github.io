@@ -258,7 +258,7 @@ function setupOptions(jsonResponse)
                 //add new elements to DOM
                 div.appendChild(input);
                 allLegends[i].parentElement.appendChild(div);
-                allLegends[i].parentElement.appendChild(p);
+                allLegends[i].parentElement.appendChild(priceP);
             }
             else
             {
