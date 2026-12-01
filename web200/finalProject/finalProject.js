@@ -234,7 +234,7 @@ function setupOptions(jsonResponse)
                 label.appendChild(div);
                 label.appendChild(priceP);
             }
-            if(field == "crust" && hasDetail)
+            else if(field == "crust" && hasDetail)
             {
                 labelText = labelText + " (+ $" + newDetail + ")";
             }
