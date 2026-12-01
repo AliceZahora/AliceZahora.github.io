@@ -223,6 +223,7 @@ function setupOptions(jsonResponse)
             {
                 //add new elements to DOM
                 label.appendChild(input);
+                label.appendChild(document.createTextNode(option.toUpperCase()));
             }
 
             allLegends[i].parentElement.appendChild(label);
