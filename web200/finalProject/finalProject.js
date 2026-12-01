@@ -25,6 +25,10 @@ const addToCart = document.getElementById("addToCart");
 const buildForm = document.getElementById("buildForm");
 const sidecart = document.getElementById("sidecart");
 const allCartItems = document.getElementById("allCartItems");
+const subtotal = document.getElementById("subtotalAmount");
+const shipping = document.getElementById("shippingAmount");
+const tax = document.getElementById("taxAmount");
+const total = document.getElementById("totalAmount");
 
 let cart = [];
 let toppingCount = 0;
@@ -248,6 +252,7 @@ function triggerCart()
 
         //add pizza to sidecart output
         createCartItem(customPizza);
+        calculatePrices();
 
         //reset input fields
         buildForm.reset();
@@ -352,4 +357,15 @@ function createCartItem(item)
     //append item card to cart div
     allCartItems.appendChild(cartItem);
 }
+function calculatePrices()
+{
+    let sub = 0;
 
+    cart.forEach(pizza => {
+        sub += pizza.price;
+    });
+
+    subtotal.innerHTML = sub;
+    tax.innerHTML = ((Math.round((.10 * parseFloat(sub + shipping.innerHTML)) * 100))/100).toFixed(2);
+    total.innerHTML = ((Math.round((sub + parseFloat(shipping.innerHTML) + parseFloat(tax.innerHTML)) * 100))/100).toFixed(2);
+}
