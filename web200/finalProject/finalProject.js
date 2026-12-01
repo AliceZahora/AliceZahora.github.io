@@ -224,9 +224,37 @@ function setupOptions(jsonResponse)
     const jsonOptions = JSON.parse(jsonResponse);
     console.log(jsonOptions);
 
-    for(let i = 0; i!= allLegends.length; i++)
+    //iterate through all legends except size and toppings (they have different layout)
+    for(let i = 1; i!= allLegends.length-1; i++)
     {
+        //retrieve field name from legend and format to match
+        let field = allLegends[i].innerHTML.trim().toLowerCase();
 
+        //output one input option per option logged in json file
+        for (const option in jsonOptions[field]) {
+            if (!Object.hasOwn(object, key)) continue;
+
+            //create label
+            let label = document.createAttribute("label");
+            label.classList.add("buildLabel");
+
+            //create radio input field for option
+            let input = document.createAttribute("input");
+            input.type = "radio";
+
+            input.name = field;
+
+            input.id = input.name + jsonOptions[field];
+            value = jsonOptions[field];
+            input.required = true;
+            input.innerHTML = jsonOptions[field].toUpperCase();
+
+            //add new elements to DOM
+            label.appendChild(input);
+            allLegends[i].appendChild(label);
+
+            console.log("name " + input.name);
+        }
     }
 }
 //output object details
