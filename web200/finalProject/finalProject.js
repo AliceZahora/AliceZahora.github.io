@@ -214,6 +214,9 @@ function setupOptions(jsonResponse)
             //adjust elements/format based on field
             if(field == "size")
             {
+                //adjust detail to match desired format
+                newDetail = "$ " + newDetail;
+                
                 let div = document.createElement("div");
                 div.classList.add("leftRadio");
 
