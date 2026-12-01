@@ -369,7 +369,7 @@ function calculatePrices()
 
     for (const item in cart) {
         if (!Object.hasOwn(cart, item)) continue;
-        sub += item.price;
+        sub += cart[item].price;
     }
 
     subtotal.innerHTML = sub;
