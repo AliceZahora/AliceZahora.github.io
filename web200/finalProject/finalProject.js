@@ -263,9 +263,12 @@ function setupOptions(jsonResponse)
                 label.appendChild(div);
                 label.appendChild(priceP);
             }
+            else
+            {
+                //add new elements to DOM
+                label.appendChild(input);
+            }
 
-            //add new elements to DOM
-            label.appendChild(input);
             allLegends[i].parentElement.appendChild(label);
         });
     }
