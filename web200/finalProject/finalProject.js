@@ -244,10 +244,10 @@ function setupOptions(jsonResponse)
 
             input.name = field;
 
-            input.id = input.name + jsonOptions[field];
-            value = jsonOptions[field];
+            input.id = input.name + option;
+            value = option;
             input.required = true;
-            input.innerHTML = jsonOptions[field].toUpperCase();
+            input.innerHTML = option.toUpperCase();
 
             //add new elements to DOM
             label.appendChild(input);
