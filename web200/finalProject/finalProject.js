@@ -6,8 +6,6 @@
 */
 
 let xhttp = new XMLHttpRequest();
-xhttp.open("GET", "pizzaSelection.json");
-xhttp.send();
 
 xhttp.onload = function ()
 {
@@ -19,6 +17,9 @@ xhttp.onload = function ()
         setupOptions(this.responseText);
     }
 }
+
+xhttp.open("GET", "pizzaSelection.json");
+xhttp.send();
 
 // ELEMENTS FROM HTML //
 //array of all toppings
