@@ -192,7 +192,7 @@ legend:has(+ label :required)::after {
     right: 5%;
     background-color: white;
 }
-#closeCart:hover, #closeStatus:hover {
+#closeCart:hover, #closeStatus:hover, .deletePizza {
     cursor: pointer;
 }
 #checkoutButton {
