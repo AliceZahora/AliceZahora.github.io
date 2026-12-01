@@ -247,7 +247,7 @@ function setupOptions(jsonResponse)
             input.required = true;
 
             //adjust elements/format based on field
-            if(field = "size")
+            if(field == "size")
             {
                 let div = document.createElement("div");
                 div.classList.add("leftRadio");
