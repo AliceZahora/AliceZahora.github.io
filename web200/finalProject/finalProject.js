@@ -251,9 +251,7 @@ function setupOptions(jsonResponse)
 
             //add new elements to DOM
             label.appendChild(input);
-            allLegends[i].appendChild(label);
-
-            console.log("name " + input.name);
+            allLegends[i].parentElement.appendChild(label);
         }
     }
 }
