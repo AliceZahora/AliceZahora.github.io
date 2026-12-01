@@ -63,51 +63,6 @@ for(let i = 0; i!= toppings.length; i++)
 {
     toppings[i].addEventListener("change", coverageSelectDisplay);
 }
-//object setup
-for(let i = 0; i!= inputs.length; i++)
-{
-    inputs[i].addEventListener("change", function ()
-    {
-        console.log(inputs[i]);
-        if(this.name == "toppings")
-        {
-            //if topping was selected
-            if(this.checked)
-            {
-                //name of coverage input is topping+Coverage
-                let coverageName = this.value + "Coverage";
-                //get the checked radio button for the coverage selection of the topping
-                let thisCoverage = document.querySelector("input[name='" + coverageName + "']:checked").value;
-                //set this topping to the coverage level retrieved above
-                customToppings.changeOne(this.value, thisCoverage);
-                toppingCount ++;
-            }
-            //if topping was deselected
-            else
-            {
-                //unset topping in object
-                customToppings.changeOne(this.value, "");
-                toppingCount--;
-            }
-        }
-        else if(this.name.includes("Coverage"))
-        {
-            let toppingName = this.getAttribute("data-coverageFor");
-            customToppings.changeOne(toppingName, this.value);
-        }
-        else
-        {
-            customPizza.changeOne(this.name, this.value);
-        }
-
-        pizzaOject.innerHTML = "";
-        //calculate new price
-        customPizza.updatePrice();
-        //calculate new name
-        customPizza.updateName();
-        outputDetails(customPizza, 0);
-    });
-}
 openStatus.addEventListener("click", function()
 {
     pizzaStatus.style.display = "flex";
@@ -248,6 +203,7 @@ function setupOptions(jsonResponse)
             input.id = label.htmlFor;
             value = option;
             input.required = true;
+            addInputListener(input);
 
             //adjust elements/format based on field
             if(field == "size")
@@ -485,4 +441,48 @@ function changeQty()
     console.log(cart);
 
     calculatePrices();
+}
+function addInputListener(input)
+{
+    input.addEventListener("change", function ()
+    {
+        console.log(input);
+        if(input.name == "toppings")
+        {
+            //if topping was selected
+            if(input.checked)
+            {
+                //name of coverage input is topping+Coverage
+                let coverageName = input.value + "Coverage";
+                //get the checked radio button for the coverage selection of the topping
+                let inputCoverage = document.querySelector("input[name='" + coverageName + "']:checked").value;
+                //set input topping to the coverage level retrieved above
+                customToppings.changeOne(input.value, inputCoverage);
+                toppingCount ++;
+            }
+            //if topping was deselected
+            else
+            {
+                //unset topping in object
+                customToppings.changeOne(input.value, "");
+                toppingCount--;
+            }
+        }
+        else if(input.name.includes("Coverage"))
+        {
+            let toppingName = input.getAttribute("data-coverageFor");
+            customToppings.changeOne(toppingName, input.value);
+        }
+        else
+        {
+            customPizza.changeOne(input.name, input.value);
+        }
+
+        pizzaOject.innerHTML = "";
+        //calculate new price
+        customPizza.updatePrice();
+        //calculate new name
+        customPizza.updateName();
+        outputDetails(customPizza, 0);
+    });
 }
