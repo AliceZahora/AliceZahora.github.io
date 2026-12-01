@@ -193,6 +193,7 @@ function setupOptions(jsonResponse)
             if(typeof(option) == "object")
             {
                 option = Object.keys(option)[0];
+                let newDetail = Object.values(option)[0];
             }
             //create label
             let label = document.createElement("label");
@@ -216,7 +217,7 @@ function setupOptions(jsonResponse)
 
                 let priceP = document.createElement("p");
                 priceP.classList.add("buildPrice");
-                priceP.innerHTML = Object.values(option)[0]
+                priceP.innerHTML = newDetail;
 
                 //add new elements to DOM
                 div.appendChild(input);
