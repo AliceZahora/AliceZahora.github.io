@@ -1,9 +1,9 @@
 {
-    "size": {
-        "small": 5.99,
-        "medium": 6.99,
-        "large": 7.99
-    },
+    "size": [
+        {"small": 5.99},
+        {"medium": 6.99},
+        {"large": 7.99}
+    ],
     "crust": ["thin", "normal", "cheesy bread", "deep-dish"],
     "sauce": ["none", "thin", "normal", "heavy"],
     "cheese": ["none", "1/2 left", "1/2 right", "full", "extra"],

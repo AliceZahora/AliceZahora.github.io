@@ -180,7 +180,6 @@ function setupOptions(jsonResponse)
 {
     const allLegends = document.getElementsByClassName("buildLegend");
     const jsonOptions = JSON.parse(jsonResponse);
-    console.log(jsonOptions);
 
     //iterate through all legends except toppings (has different layout)
     for(let i = 0; i!= allLegends.length-1; i++)
@@ -192,7 +191,6 @@ function setupOptions(jsonResponse)
             //create label
             let label = document.createElement("label");
             label.classList.add("buildLabel");
-            console.log(option);
             label.htmlFor = field + option;
 
             //create radio input field for option
@@ -447,7 +445,6 @@ function addInputListener(input)
 {
     input.addEventListener("change", function ()
     {
-        console.log(input);
         if(input.name == "toppings")
         {
             //if topping was selected
