@@ -5,6 +5,21 @@
     Date: 11/14/2026
 */
 
+let xhttp = new XMLHttpRequest();
+xhttp.open("GET", "pizzaSelection.json");
+xhttp.send();
+
+xhttp.onload = function ()
+{
+    //if no errors
+    if(this.readyState == 4 && this.status == 200)
+    {
+        //call function to populate each field with proper options using json
+        //(ie size with small, medium, large, etc.)
+        setupOptions(this.responseText);
+    }
+}
+
 // ELEMENTS FROM HTML //
 //array of all toppings
 const toppings = document.getElementsByName("toppings");
@@ -200,6 +215,17 @@ function Toppings(cheddar, mushrooms, peppers, olives, pepperoni, sausage, bacon
     this.changeOne = function (keyName, value)
     {
         this[keyName] = value;
+    }
+}
+function setupOptions(jsonResponse)
+{
+    const allLegends = document.getElementsByClassName("buildLegend");
+    const jsonOptions = JSON.parse(jsonResponse);
+    console.log(jsonOptions);
+
+    for(let i = 0; i!= allLegends.length; i++)
+    {
+
     }
 }
 //output object details

@@ -68,7 +68,7 @@
                     <button type="button" id="openStatus" class="rectangleButton focusButtonEffect"> See Pizza While Building </button>
                 </div>
                 <form method="post" id="buildForm">
-                    <fieldset class="buildField">
+                    <fieldset id="sizeField" class="buildField">
                         <legend id="sizeLegend" class="buildLegend"> SIZE </legend>
                         <label for="sizeSmall" class="buildLabel">
                             <div class="leftRadio">
@@ -89,7 +89,7 @@
                             <p class="buildPrice"> $ 7.99 </p>
                         </label>
                     </fieldset>
-                    <fieldset class="buildField">
+                    <fieldset id="crustField" class="buildField">
                         <legend id="crustLegend" class="buildLegend"> CRUST </legend>
                         <label for="crustThin" class="buildLabel">
                             <input type="radio" name="crust" id="crustThin" value="thin" required> THIN
@@ -104,7 +104,7 @@
                             <input type="radio" name="crust" id="crustDeep" value="deep-dish" required> DEEP-DISH (+ $1.00)
                         </label>
                     </fieldset>
-                    <fieldset class="buildField">
+                    <fieldset id="sauceField" class="buildField">
                         <legend id="sauceLegend" class="buildLegend"> SAUCE </legend>
                         <label for="sauceNone" class="buildLabel">
                             <input type="radio" name="sauce" id="sauceNone" value="none" required> NONE
@@ -119,7 +119,7 @@
                             <input type="radio" name="sauce" id="sauceHeavy" value="heavy" required> HEAVY
                         </label>
                     </fieldset>
-                    <fieldset class="buildField">
+                    <fieldset id="cheeseField" class="buildField">
                         <legend id="cheeseLegend" class="buildLegend"> CHEESE </legend>
                         <label for="cheeseNone" class="buildLabel">
                             <input type="radio" name="cheese" id="cheeseNone" value="none" class="noRadio" required> NONE
@@ -143,7 +143,7 @@
                             <input type="radio" name="cheese" id="cheeseExtra" value="extra" class="noRadio" required> EXTRA
                         </label>
                     </fieldset>
-                    <fieldset class="toppingField">
+                    <fieldset id="toppingField" class="toppingField">
                         <legend id="toppingLegend" class="buildLegend"> TOPPINGS </legend>
                         <p id="toppingSubtitle" class="subtitle"> 2 Free (select size to see extra charge) </p>
                         <div id="toppings1">
