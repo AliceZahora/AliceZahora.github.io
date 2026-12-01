@@ -224,8 +224,8 @@ function setupOptions(jsonResponse)
     const jsonOptions = JSON.parse(jsonResponse);
     console.log(jsonOptions);
 
-    //iterate through all legends except size and toppings (they have different layout)
-    for(let i = 1; i!= allLegends.length-1; i++)
+    //iterate through all legends except toppings (has different layout)
+    for(let i = 0; i!= allLegends.length-1; i++)
     {
         //retrieve field name from legend and format to match
         let field = allLegends[i].innerHTML.trim().toLowerCase();
@@ -246,9 +246,26 @@ function setupOptions(jsonResponse)
             value = option;
             input.required = true;
 
-            //add new elements to DOM
-            label.appendChild(input);
-            allLegends[i].parentElement.appendChild(label);
+            //adjust elements/format based on field
+            if(field = "size")
+            {
+                let div = document.createElement("div");
+                div.classList.add("leftRadio");
+
+                let priceP = document.createElement("p");
+                priceP.classList.add("buildPrice");
+
+                //add new elements to DOM
+                div.appendChild(input);
+                allLegends[i].parentElement.appendChild(div);
+                allLegends[i].parentElement.appendChild(p);
+            }
+            else
+            {
+                //add new elements to DOM
+                label.appendChild(input);
+                allLegends[i].parentElement.appendChild(label);
+            }
         });
     }
 }
