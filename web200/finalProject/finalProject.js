@@ -188,11 +188,10 @@ function setupOptions(jsonResponse)
         let field = allLegends[i].innerHTML.trim().toLowerCase();
 
         jsonOptions[field].forEach(option => {
-            console.log(option);
-
             if(typeof(option) == "object")
             {
-                option = option.key();
+                option = option.keys();
+                console.log(option);
             }
             //create label
             let label = document.createElement("label");
