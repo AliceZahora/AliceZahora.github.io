@@ -219,7 +219,7 @@ function setupOptions(jsonResponse)
             input.id = label.htmlFor;
             input.value = option;
             input.required = true;
-            addInputListener(input);
+            input.addEventListener("change", processInput);
 
             if(field == "crust" && hasDetail)
             {
@@ -550,46 +550,45 @@ function changeQty()
 
     calculatePrices();
 }
-function addInputListener(input)
+function processInput()
 {
-    input.addEventListener("change", function ()
+    let input = event.currentTarget;
+
+    if(input.name == "toppings")
     {
-        if(input.name == "toppings")
+        //if topping was selected
+        if(input.checked)
         {
-            //if topping was selected
-            if(input.checked)
-            {
-                //name of coverage input is topping+Coverage
-                let coverageName = input.value + "Coverage";
-                //get the checked radio button for the coverage selection of the topping
-                let inputCoverage = document.querySelector("input[name='" + coverageName + "']:checked").value;
-                //set input topping to the coverage level retrieved above
-                customToppings.changeOne(input.value, inputCoverage);
-                toppingCount ++;
-            }
-            //if topping was deselected
-            else
-            {
-                //unset topping in object
-                customToppings.changeOne(input.value, "");
-                toppingCount--;
-            }
+            //name of coverage input is topping+Coverage
+            let coverageName = input.value + "Coverage";
+            //get the checked radio button for the coverage selection of the topping
+            let inputCoverage = document.querySelector("input[name='" + coverageName + "']:checked").value;
+            //set input topping to the coverage level retrieved above
+            customToppings.changeOne(input.value, inputCoverage);
+            toppingCount ++;
         }
-        else if(input.name.includes("Coverage"))
-        {
-            let toppingName = input.getAttribute("data-coverage-for");
-            customToppings.changeOne(toppingName, input.value);
-        }
+        //if topping was deselected
         else
         {
-            customPizza.changeOne(input.name, input.value);
+            //unset topping in object
+            customToppings.changeOne(input.value, "");
+            toppingCount--;
         }
+    }
+    else if(input.name.includes("Coverage"))
+    {
+        let toppingName = input.getAttribute("data-coverage-for");
+        customToppings.changeOne(toppingName, input.value);
+    }
+    else
+    {
+        customPizza.changeOne(input.name, input.value);
+    }
 
-        pizzaOject.innerHTML = "";
-        //calculate new price
-        customPizza.updatePrice();
-        //calculate new name
-        customPizza.updateName();
-        outputDetails(customPizza, 0);
-    });
+    pizzaOject.innerHTML = "";
+    //calculate new price
+    customPizza.updatePrice();
+    //calculate new name
+    customPizza.updateName();
+    outputDetails(customPizza, 0);
 }
