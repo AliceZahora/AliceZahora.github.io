@@ -337,10 +337,10 @@ function setupOptions(jsonResponse)
                 allLegends[i].parentElement.appendChild(label);
             }
         });
-    }
 
-    const tempEvent = new Event("change");
+            const tempEvent = new Event("change");
     document.getElementById("cheddarCovL").dispatchEvent(tempEvent);
+    }
 }
 //output object details
 function outputDetails(object, doHideNulls)
