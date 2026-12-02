@@ -295,14 +295,13 @@ function setupOptions(jsonResponse)
                     coverageButton.type = "radio";
                     coverageButton.name = option + "Coverage";
                     coverageButton.classList.add("coverageButton");
-                    coverageButton.setAttribute("data-coverageFor", option);
+                    coverageButton.setAttribute("data-coverage-for", option);
                     coverageButton.value = possibleCoverage[y];
                     coverageButton.id = newId;
 
                     //set default to full coverage
                     if(y == 2)
                     {
-                        alert("hi");
                         coverageButton.checked = true;
                     }
 
@@ -578,7 +577,7 @@ function addInputListener(input)
         }
         else if(input.name.includes("Coverage"))
         {
-            let toppingName = input.getAttribute("data-coverageFor");
+            let toppingName = input.getAttribute("data-coverage-for");
             customToppings.changeOne(toppingName, input.value);
         }
         else
