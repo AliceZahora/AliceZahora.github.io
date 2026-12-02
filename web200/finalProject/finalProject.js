@@ -300,7 +300,8 @@ function setupOptions(jsonResponse)
                     coverageButton.value = possibleCoverage[y];
                     coverageButton.id = newId;
                     coverageButton.addEventListener("change", processInput);
-                    coverageButton.dispatchEvent("change");
+                    const tempEvent = new Event("change");
+                    coverageButton.dispatchEvent(tempEvent);
 
                     //set default to full coverage
                     if(y == 2)
