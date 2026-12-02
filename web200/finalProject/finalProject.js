@@ -299,16 +299,20 @@ function setupOptions(jsonResponse)
                     coverageButton.setAttribute("data-coverage-for", option);
                     coverageButton.value = possibleCoverage[y];
                     coverageButton.id = newId;
+                    coverageButton.addEventListener("change", processInput);
+
                     //set default to full coverage
                     if(y == 2)
                     {
                         coverageButton.defaultChecked = true;
                     }
-                    coverageButton.addEventListener("change", processInput);
 
                     coverageLabel.appendChild(coverageButton);
                     coverageLabel.innerHTML += coverageIcons[y];
                     coverageDiv.appendChild(coverageLabel);
+
+                    const tempEvent = new Event("change");
+                    coverageButton.dispatchEvent(tempEvent);
                 }
 
                 singleTopping.appendChild(label);
