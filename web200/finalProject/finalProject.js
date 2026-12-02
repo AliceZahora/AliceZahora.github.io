@@ -278,6 +278,10 @@ function setupOptions(jsonResponse)
                 coverageDiv.classList.add("coverageOptions");
 
                 let possibleCoverage = ["left", "right", "full"];
+                let coverageIcons = ['<i class="fa-solid fa-circle-half-stroke coverageDetail"></i>',
+                    '<i class="fa-solid fa-circle-half-stroke fa-rotate-180 coverageDetail"></i>',
+                    '<i class="fa-solid fa-circle coverageDetail"></i>'
+                ];
 
                 for(let y = 0; y!= possibleCoverage.length; y++)
                 {
@@ -296,6 +300,7 @@ function setupOptions(jsonResponse)
                     coverageButton.id = newId;
 
                     coverageLabel.appendChild(coverageButton);
+                    coverageLabel.innerHTML = coverageIcons[y];
                     coverageDiv.appendChild(coverageLabel);
                 }
 
