@@ -181,11 +181,19 @@ function setupOptions(jsonResponse)
     const allLegends = document.getElementsByClassName("buildLegend");
     const jsonOptions = JSON.parse(jsonResponse);
 
-    //iterate through all legends except toppings (has different layout)
-    for(let i = 0; i!= allLegends.length-1; i++)
+    //iterate through all legends (so all option sections)
+    for(let i = 0; i!= allLegends.length; i++)
     {
         //retrieve field name from legend and format to match
         let field = allLegends[i].innerHTML.trim().toLowerCase();
+
+        let maxColumns = 4;
+        let currentColumns = 0;
+        let currentRows = 0;
+
+        let toppingColumn = document.createElement("div");
+        toppingColumn.id = "toppings" + currentRows;
+        toppingColumn.classList.add("toppingRow");
 
         jsonOptions[field].forEach(option => {
             let newDetail = "";
@@ -199,6 +207,7 @@ function setupOptions(jsonResponse)
                 option = Object.keys(option)[0];
                 hasDetail = true;
             }
+
             //create label
             let label = document.createElement("label");
             label.classList.add("buildLabel");
@@ -254,7 +263,35 @@ function setupOptions(jsonResponse)
                 label.appendChild(textNode);
             }
 
-            allLegends[i].parentElement.appendChild(label);
+            if(field == "topping")
+            {
+                //increment how many columns there are
+                currentColumns++;
+
+                let singleTopping = document.createElement("div");
+                singleTopping.classList.add("toppingDiv");
+
+                singleTopping.appendChild(label);
+                toppingColumn.appendChild(singleTopping);
+
+                //if columns matches max, start new row
+                if(currentColumns == maxColumns)
+                {
+                    //increment how many rows there are
+                    currentRows++;
+                    //reset columns
+                    currentColumns = 0;
+
+                    //create new row for toppings
+                    toppingColumn = document.createElement("div");
+                    toppingColumn.id = "toppings" + currentRows;
+                    toppingColumn.classList.add("toppingRow");
+                }
+            }
+            else
+            {
+                allLegends[i].parentElement.appendChild(label);
+            }
         });
     }
 }
