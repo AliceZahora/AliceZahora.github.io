@@ -291,7 +291,7 @@ function setupOptions(jsonResponse)
                     coverageButton.type = "radio";
                     coverageButton.name = option + "Coverage";
                     coverageButton.classList.add("coverageButton");
-                    coverageButton.setAttribute("data-coverageFor") = option;
+                    coverageButton.setAttribute("data-coverageFor", option);
                     coverageButton.value = possibleCoverage[y];
                     coverageButton.id = newId;
                     console.log(coverageButton.id);
