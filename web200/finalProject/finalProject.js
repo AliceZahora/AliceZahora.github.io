@@ -308,18 +308,13 @@ function setupOptions(jsonResponse)
                     }
 
                     coverageLabel.appendChild(coverageButton);
-                    console.log("1: " + coverageButton.checked);
                     coverageLabel.innerHTML += coverageIcons[y];
                     coverageDiv.appendChild(coverageLabel);
                 }
 
-                console.log("2: " + coverageButton.checked);
-
                 singleTopping.appendChild(label);
                 singleTopping.appendChild(coverageDiv);
                 toppingRow.appendChild(singleTopping);
-
-                console.log("3: " + coverageButton.checked);
 
                 //if columns matches max, start new row
                 if(currentColumns == maxColumns)
@@ -336,11 +331,15 @@ function setupOptions(jsonResponse)
                     toppingRow.id = "toppings" + currentRows;
                     toppingRow.classList.add("toppingRow");
                 }
+
+                console.log("1: " + coverageButton.checked);
             }
             else
             {
                 allLegends[i].parentElement.appendChild(label);
             }
+
+            console.log("2: " + coverageButton.checked);
         });
     }
 }
