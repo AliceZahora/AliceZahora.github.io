@@ -191,9 +191,9 @@ function setupOptions(jsonResponse)
         let currentColumns = 0;
         let currentRows = 0;
 
-        let toppingColumn = document.createElement("div");
-        toppingColumn.id = "toppings" + currentRows;
-        toppingColumn.classList.add("toppingRow");
+        let toppingRow = document.createElement("div");
+        toppingRow.id = "toppings" + currentRows;
+        toppingRow.classList.add("toppingRow");
 
         jsonOptions[field].forEach(option => {
             let newDetail = "";
@@ -272,7 +272,7 @@ function setupOptions(jsonResponse)
                 singleTopping.classList.add("toppingDiv");
 
                 singleTopping.appendChild(label);
-                toppingColumn.appendChild(singleTopping);
+                toppingRow.appendChild(singleTopping);
 
                 //if columns matches max, start new row
                 if(currentColumns == maxColumns)
@@ -282,10 +282,12 @@ function setupOptions(jsonResponse)
                     //reset columns
                     currentColumns = 0;
 
+                    allLegends[i].parentElement.appendChild(toppingRow);
+
                     //create new row for toppings
-                    toppingColumn = document.createElement("div");
-                    toppingColumn.id = "toppings" + currentRows;
-                    toppingColumn.classList.add("toppingRow");
+                    toppingRow = document.createElement("div");
+                    toppingRow.id = "toppings" + currentRows;
+                    toppingRow.classList.add("toppingRow");
                 }
             }
             else
