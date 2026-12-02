@@ -556,6 +556,8 @@ function processInput()
 {
     let input = event.currentTarget;
 
+    alert(input.name);
+
     if(input.name == "toppings")
     {
         //if topping was selected
@@ -579,7 +581,6 @@ function processInput()
     }
     else if(input.name.includes("Coverage"))
     {
-        alert("hi");
         let toppingName = input.getAttribute("data-coverage-for");
         customToppings.changeOne(toppingName, input.value);
     }
