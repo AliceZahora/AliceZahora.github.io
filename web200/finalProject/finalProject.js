@@ -283,6 +283,8 @@ function setupOptions(jsonResponse)
                     '<i class="fa-solid fa-circle coverageDetail"></i>'
                 ];
 
+                let coverageButton;
+
                 for(let y = 0; y!= possibleCoverage.length; y++)
                 {
                     let newId = option + "Cov" + possibleCoverage[y][0].toUpperCase();
@@ -291,7 +293,7 @@ function setupOptions(jsonResponse)
                     coverageLabel.classList.add("coverageButtonLabel");
                     coverageLabel.htmlFor = newId;
 
-                    let coverageButton = document.createElement("input");
+                    coverageButton = document.createElement("input");
                     coverageButton.type = "radio";
                     coverageButton.name = option + "Coverage";
                     coverageButton.classList.add("coverageButton");
@@ -306,13 +308,18 @@ function setupOptions(jsonResponse)
                     }
 
                     coverageLabel.appendChild(coverageButton);
+                    console.log("1: " + coverageButton.checked);
                     coverageLabel.innerHTML += coverageIcons[y];
                     coverageDiv.appendChild(coverageLabel);
                 }
 
+                console.log("2: " + coverageButton.checked);
+
                 singleTopping.appendChild(label);
                 singleTopping.appendChild(coverageDiv);
                 toppingRow.appendChild(singleTopping);
+
+                console.log("3: " + coverageButton.checked);
 
                 //if columns matches max, start new row
                 if(currentColumns == maxColumns)
