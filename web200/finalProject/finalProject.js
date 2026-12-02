@@ -263,7 +263,7 @@ function setupOptions(jsonResponse)
                 label.appendChild(textNode);
             }
 
-            if(field == "topping")
+            if(field == "toppings")
             {
                 //increment how many columns there are
                 currentColumns++;
