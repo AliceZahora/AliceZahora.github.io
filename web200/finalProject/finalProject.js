@@ -269,13 +269,39 @@ function setupOptions(jsonResponse)
                 currentColumns++;
 
                 let imageURL = "url(images/" + option + ".webp)";
-                console.log(imageURL);
                 label.style.backgroundImage = imageURL;
 
                 let singleTopping = document.createElement("div");
                 singleTopping.classList.add("toppingDiv");
 
+                let coverageDiv = document.createElement("div");
+                coverageDiv.classList.add("coverageOptions");
+
+                let possibleCoverage = ["left", "right", "full"];
+
+                for(let y = 0; y!= possibleCoverage.length; y++)
+                {
+                    let newId = option + "Cov" + toUpperCase(possibleCoverage[y][0]);
+
+                    let coverageLabel = document.createElement("label");
+                    coverageLabel.classList.add("coverageButtonLabel");
+                    coverageLabel.htmlFor = newId;
+
+                    let coverageButton = document.createElement("input");
+                    coverageButton.type = "radio";
+                    coverageButton.name = option + "Coverage";
+                    coverageButton.classList.add("coverageButton");
+                    coverageButton.setAttribute("data-coverageFor") = option;
+                    coverageButton.value = possibleCoverage[y];
+                    coverageButton.id = newId;
+                    console.log(coverageButton.id);
+
+                    coverageLabel.appendChild(coverageButton);
+                    coverageDiv.appendChild(coverageLabel);
+                }
+
                 singleTopping.appendChild(label);
+                singleTopping.appendChild(coverageDiv);
                 toppingRow.appendChild(singleTopping);
 
                 //if columns matches max, start new row
