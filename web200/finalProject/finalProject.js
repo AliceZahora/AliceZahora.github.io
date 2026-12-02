@@ -241,6 +241,11 @@ function setupOptions(jsonResponse)
                 label.appendChild(div);
                 label.appendChild(priceP);
             }
+            else if(field == "cheese")
+            {
+                //append icon to cheese choices
+                label.appendChild(newDetail);
+            }
             else
             {
                 //add new elements to DOM
