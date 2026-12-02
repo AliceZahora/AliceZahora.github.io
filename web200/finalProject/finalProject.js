@@ -283,8 +283,6 @@ function setupOptions(jsonResponse)
                     '<i class="fa-solid fa-circle coverageDetail"></i>'
                 ];
 
-                let coverageButton;
-
                 for(let y = 0; y!= possibleCoverage.length; y++)
                 {
                     let newId = option + "Cov" + possibleCoverage[y][0].toUpperCase();
@@ -293,7 +291,7 @@ function setupOptions(jsonResponse)
                     coverageLabel.classList.add("coverageButtonLabel");
                     coverageLabel.htmlFor = newId;
 
-                    coverageButton = document.createElement("input");
+                    let coverageButton = document.createElement("input");
                     coverageButton.type = "radio";
                     coverageButton.name = option + "Coverage";
                     coverageButton.classList.add("coverageButton");
@@ -331,15 +329,11 @@ function setupOptions(jsonResponse)
                     toppingRow.id = "toppings" + currentRows;
                     toppingRow.classList.add("toppingRow");
                 }
-
-                console.log("1: " + coverageButton.checked);
             }
             else
             {
                 allLegends[i].parentElement.appendChild(label);
             }
-
-            console.log("2: " + coverageButton.checked);
         });
     }
 }
