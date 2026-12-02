@@ -221,6 +221,7 @@ function setupOptions(jsonResponse)
             }
             else if(field == "cheese")
             {
+                input.classList.add("noRadio");
                 //append icon to cheese choices
                 label.innerHTML = newDetail;
             }
