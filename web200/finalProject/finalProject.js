@@ -303,7 +303,7 @@ function setupOptions(jsonResponse)
                     //set default to full coverage
                     if(y == 2)
                     {
-                        coverageButton.checked = true;
+                        coverageButton.defaultChecked = true;
                     }
 
                     coverageLabel.appendChild(coverageButton);
