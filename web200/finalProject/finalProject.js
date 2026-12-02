@@ -219,7 +219,7 @@ function setupOptions(jsonResponse)
             input.id = label.htmlFor;
             input.value = option;
             input.required = true;
-            //input.addEventListener("change", processInput);
+            input.addEventListener("change", processInput);
 
             if(field == "crust" && hasDetail)
             {
