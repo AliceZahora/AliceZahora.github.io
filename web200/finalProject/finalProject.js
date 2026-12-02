@@ -244,7 +244,7 @@ function setupOptions(jsonResponse)
             else if(field == "cheese")
             {
                 //append icon to cheese choices
-                label.appendChild(newDetail);
+                label.innerHTML = newDetail;
             }
             else
             {
