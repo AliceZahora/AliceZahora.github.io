@@ -204,7 +204,7 @@ function setupOptions(jsonResponse)
             label.classList.add("buildLabel");
             label.htmlFor = field + option;
 
-            let labelText = document.createTextNode(option.toUpperCase());
+            let labelText = option.toUpperCase();
 
             //create radio input field for option
             let input = document.createElement("input");
@@ -217,8 +217,10 @@ function setupOptions(jsonResponse)
 
             if(field == "crust" && hasDetail)
             {
-                labelText.innerHTML = labelText.innerHTML + " (+ $" + newDetail + ")";
+                labelText = labelText + " (+ $" + newDetail + ")";
             }
+
+            let textNode = document.createTextNode(labelText);
 
             //adjust elements/format based on field
             if(field == "size")
@@ -235,7 +237,7 @@ function setupOptions(jsonResponse)
 
                 //add new elements to DOM
                 div.appendChild(input);
-                div.appendChild(labelText);
+                div.appendChild(textNode);
                 label.appendChild(div);
                 label.appendChild(priceP);
             }
@@ -243,7 +245,7 @@ function setupOptions(jsonResponse)
             {
                 //add new elements to DOM
                 label.appendChild(input);
-                label.appendChild(labelText);
+                label.appendChild(textNode);
             }
 
             allLegends[i].parentElement.appendChild(label);
