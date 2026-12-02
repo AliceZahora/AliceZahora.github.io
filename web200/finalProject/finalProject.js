@@ -310,9 +310,6 @@ function setupOptions(jsonResponse)
                     coverageLabel.appendChild(coverageButton);
                     coverageLabel.innerHTML += coverageIcons[y];
                     coverageDiv.appendChild(coverageLabel);
-
-                    const tempEvent = new Event("change");
-                    coverageButton.dispatchEvent(tempEvent);
                 }
 
                 singleTopping.appendChild(label);
@@ -341,6 +338,9 @@ function setupOptions(jsonResponse)
             }
         });
     }
+
+    const tempEvent = new Event("change");
+    document.getElementById("cheddarCovL").dispatchEvent(tempEvent);
 }
 //output object details
 function outputDetails(object, doHideNulls)
