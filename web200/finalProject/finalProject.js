@@ -281,7 +281,7 @@ function setupOptions(jsonResponse)
 
                 for(let y = 0; y!= possibleCoverage.length; y++)
                 {
-                    let newId = option + "Cov" + toUpperCase(possibleCoverage[y][0]);
+                    let newId = option + "Cov" + possibleCoverage[y][0].toUpperCase();
 
                     let coverageLabel = document.createElement("label");
                     coverageLabel.classList.add("coverageButtonLabel");
