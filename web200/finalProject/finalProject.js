@@ -268,6 +268,10 @@ function setupOptions(jsonResponse)
                 //increment how many columns there are
                 currentColumns++;
 
+                let imageURL = "url(images/" + option + ".webp)";
+                console.log(imageURL);
+                label.style.backgroundImage = imageURL;
+
                 let singleTopping = document.createElement("div");
                 singleTopping.classList.add("toppingDiv");
 
