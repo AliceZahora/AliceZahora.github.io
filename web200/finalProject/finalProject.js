@@ -215,6 +215,11 @@ function setupOptions(jsonResponse)
             input.required = true;
             addInputListener(input);
 
+            if(field == "crust" && hasDetail)
+            {
+                labelText = labelText + " (+ $" + newDetail + ")";
+            }
+
             //adjust elements/format based on field
             if(field == "size")
             {
@@ -233,10 +238,6 @@ function setupOptions(jsonResponse)
                 div.appendChild(labelText);
                 label.appendChild(div);
                 label.appendChild(priceP);
-            }
-            else if(field == "crust" && hasDetail)
-            {
-                labelText = labelText + " (+ $" + newDetail + ")";
             }
             else
             {
