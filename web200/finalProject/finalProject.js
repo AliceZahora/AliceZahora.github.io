@@ -579,6 +579,7 @@ function processInput()
     }
     else if(input.name.includes("Coverage"))
     {
+        alert("hi");
         let toppingName = input.getAttribute("data-coverage-for");
         customToppings.changeOne(toppingName, input.value);
     }
