@@ -217,7 +217,7 @@ function setupOptions(jsonResponse)
 
             if(field == "crust" && hasDetail)
             {
-                labelText = labelText + " (+ $" + newDetail + ")";
+                labelText = labelText + " (+ $" + newDetail.toFixed(2) + ")";
             }
 
             let textNode = document.createTextNode(labelText);
