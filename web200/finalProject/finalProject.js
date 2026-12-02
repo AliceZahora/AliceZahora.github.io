@@ -59,10 +59,6 @@ let idNumber = 0;
 customPizza.changeOne("toppings", customToppings);
 
 // ADDING EVENT LISTENERS //
-for(let i = 0; i!= toppings.length; i++)
-{
-    toppings[i].addEventListener("change", coverageSelectDisplay);
-}
 openStatus.addEventListener("click", function()
 {
     pizzaStatus.style.display = "flex";
@@ -217,6 +213,7 @@ function setupOptions(jsonResponse)
 
             //create radio input field for option
             let input = document.createElement("input");
+
             input.type = "radio";
             input.name = field;
             input.id = label.htmlFor;
@@ -265,6 +262,9 @@ function setupOptions(jsonResponse)
 
             if(field == "toppings")
             {
+                input.type = "checkbox";
+                input.addEventListener("change", coverageSelectDisplay);
+
                 //increment how many columns there are
                 currentColumns++;
 
@@ -294,7 +294,6 @@ function setupOptions(jsonResponse)
                     coverageButton.setAttribute("data-coverageFor", option);
                     coverageButton.value = possibleCoverage[y];
                     coverageButton.id = newId;
-                    console.log(coverageButton.id);
 
                     coverageLabel.appendChild(coverageButton);
                     coverageDiv.appendChild(coverageLabel);
