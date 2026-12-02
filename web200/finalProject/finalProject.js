@@ -219,6 +219,11 @@ function setupOptions(jsonResponse)
             {
                 labelText = labelText + " (+ $" + newDetail.toFixed(2) + ")";
             }
+            else if(field == "cheese")
+            {
+                //append icon to cheese choices
+                label.innerHTML = newDetail;
+            }
 
             let textNode = document.createTextNode(labelText);
 
@@ -240,11 +245,6 @@ function setupOptions(jsonResponse)
                 div.appendChild(textNode);
                 label.appendChild(div);
                 label.appendChild(priceP);
-            }
-            else if(field == "cheese")
-            {
-                //append icon to cheese choices
-                label.innerHTML = newDetail;
             }
             else
             {
