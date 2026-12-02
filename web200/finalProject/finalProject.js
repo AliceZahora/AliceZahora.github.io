@@ -299,7 +299,6 @@ function setupOptions(jsonResponse)
                     coverageButton.setAttribute("data-coverage-for", option);
                     coverageButton.value = possibleCoverage[y];
                     coverageButton.id = newId;
-                    coverageButton.addEventListener("change", processInput);
 
                     //set default to full coverage
                     if(y == 2)
@@ -308,6 +307,8 @@ function setupOptions(jsonResponse)
                     }
 
                     coverageLabel.appendChild(coverageButton);
+                    coverageButton.addEventListener("change", processInput);
+
                     coverageLabel.innerHTML += coverageIcons[y];
                     coverageDiv.appendChild(coverageLabel);
                 }
