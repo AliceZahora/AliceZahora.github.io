@@ -302,10 +302,10 @@ legend:has(+ label :required)::after {
     height: 20%;
     border-bottom-left-radius: 10px;
     border-bottom-right-radius: 10px;
-    display: flex;
     flex-direction: row;
     align-items: center;
     overflow: hidden;
+    display: none;
 }
 .coverageButtonLabel i {
     padding: 0;
