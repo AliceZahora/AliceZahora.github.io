@@ -217,7 +217,7 @@ function setupOptions(jsonResponse)
 
             if(field == "crust" && hasDetail)
             {
-                labelText.innerHTML = labelText + " (+ $" + newDetail + ")";
+                labelText.innerHTML = labelText.innerHTML + " (+ $" + newDetail + ")";
             }
 
             //adjust elements/format based on field
