@@ -299,6 +299,12 @@ function setupOptions(jsonResponse)
                     coverageButton.value = possibleCoverage[y];
                     coverageButton.id = newId;
 
+                    //set default to full coverage
+                    if(y == 2)
+                    {
+                        coverageButton.checked = true;
+                    }
+
                     coverageLabel.appendChild(coverageButton);
                     coverageLabel.innerHTML = coverageIcons[y];
                     coverageDiv.appendChild(coverageLabel);
