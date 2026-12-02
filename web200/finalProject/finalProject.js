@@ -262,6 +262,7 @@ function setupOptions(jsonResponse)
 
             if(field == "toppings")
             {
+                input.required = false;
                 input.type = "checkbox";
                 input.addEventListener("change", coverageSelectDisplay);
 
