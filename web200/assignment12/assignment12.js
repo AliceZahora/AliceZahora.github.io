@@ -24,7 +24,7 @@ async function getComments()
         createElements(comments);
     }
     //output error message
-    catch
+    catch(error)
     {
         console.error(error);
     }
