@@ -20,7 +20,7 @@ async function getComments()
             throw new Error("Error: " + fetchResponse.status);
         }
 
-        const comments = fetchResponse.parse();
+        const comments = await fetchResponse.json();
         createElements(comments);
     }
     //output error message
@@ -31,5 +31,11 @@ async function getComments()
 }
 function createElements(comments)
 {
-    alert(comments);
+    comments.forEach(singleComment => {
+        for (const key in singleComment) {
+            if (!Object.hasOwn(singleComment, key)) continue;
+
+            const value = singleComment[key];
+        }
+    });
 }
