@@ -31,11 +31,37 @@ async function getComments()
 }
 function createElements(comments)
 {
+    const commentSection = document.getElementById("commentSection");
+
     comments.forEach(singleComment => {
+        let comment = document.createElement("div");
+        comment.classList.add("comment");
+
+        let commentDetails = document.createElement("div");
+        commentDetails.classList.add("commentDetails");
+
+        let body;
+
         for (const key in singleComment) {
             if (!Object.hasOwn(singleComment, key)) continue;
 
             const value = singleComment[key];
+
+            let newP = document.createElement("p");
+            newP.classList.add(key);
+
+            if(key != "body")
+            {
+                commentDetails.appendChild(newP);
+            }
+            else
+            {
+                body = newP;
+            }
         }
+
+        comment.appendChild(commentDetails);
+        comment.appendChild(body);
+        commentSection.appendChild(comment);
     });
 }
