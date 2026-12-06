@@ -10,6 +10,8 @@ getComments();
 //get comments using fetch and JSONPlaceholder
 async function getComments()
 {
+    document.getElementById("loading");
+
     try
     {
         const fetchResponse = await fetch("https://jsonplaceholder.typicode.com/comments");
@@ -21,6 +23,9 @@ async function getComments()
         }
 
         const comments = await fetchResponse.json();
+
+        loading.style.display = "none";
+        
         createElements(comments);
     }
     //output error message
