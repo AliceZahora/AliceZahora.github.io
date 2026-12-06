@@ -45,11 +45,17 @@ function createElements(comments)
         for (const key in singleComment) {
             if (!Object.hasOwn(singleComment, key)) continue;
 
+            //skip key if not relevant
+            if(key != "name" && key != "email" && key != "body") continue;
+
             const value = singleComment[key];
 
             let newP = document.createElement("p");
+            //class list item should be the same as key name
             newP.classList.add(key);
+            newP.innerHTML = value;
 
+            //for formatting, body needs to be appended differently
             if(key != "body")
             {
                 commentDetails.appendChild(newP);
