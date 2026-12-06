@@ -16,24 +16,31 @@ for(let i = 0; i != 2; i++)
     thumbs[i].addEventListener("click", function ()
     {
         //get sibling thumb
-        let sibling = thumbs[2 - (i + 1)];
+        let siblingThumb = thumbs[2 - (i + 1)];
+        let counter = thumbs[i].nextElementSibling;
 
         //reverse state of icon
         if(thumbs[i].classList.contains("fa-solid"))
         {
             thumbs[i].classList.remove("fa-solid");
             thumbs[i].classList.add("fa-regular");
+
+            //decrease like or dislike amount
+            counter.innerHTML = parseInt(counter.innerHTML) - 1;
         }
         else
         {
             //if sibling is "checked", simulate click to uncheck it
-            if(sibling.classList.contains("fa-solid"))
+            if(siblingThumb.classList.contains("fa-solid"))
             {
-                sibling.click();
+                siblingThumb.click();
             }
 
+            //increase like or dislike amount
             thumbs[i].classList.remove("fa-regular");
             thumbs[i].classList.add("fa-solid");
+
+            counter.innerHTML = parseInt(counter.innerHTML) + 1;
         }
     })
 }
