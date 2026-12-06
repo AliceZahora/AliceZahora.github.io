@@ -7,6 +7,26 @@
 
 getComments();
 
+//add click effect to icon
+const thumbs = document.getElementsByClassName("thumbs");
+for(let i = 0; i != thumbs.length; i++)
+{
+    thumbs[i].addEventListener("click", function ()
+    {
+        //reverse state of icon
+        if(thumbs[i].classList.contains("fa-solid"))
+        {
+            thumbs[i].classList.remove("fa-solid");
+            thumbs[i].classList.add("fa-regular");
+        }
+        else
+        {
+            thumbs[i].classList.remove("fa-regular");
+            thumbs[i].classList.add("fa-solid");
+        }
+    })
+}
+
 //get comments using fetch and JSONPlaceholder
 async function getComments()
 {
@@ -24,8 +44,9 @@ async function getComments()
 
         const comments = await fetchResponse.json();
 
+        //hide loading gif once comments are ready
         loading.style.display = "none";
-        
+
         createElements(comments);
     }
     //output error message

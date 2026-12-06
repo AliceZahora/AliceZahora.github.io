@@ -48,6 +48,9 @@
 .reaction * {
     font-size: x-large;
 }
+.reaction i:hover {
+    cursor: pointer;
+}
 .divider {
     color: black;
     width: 90vw;
