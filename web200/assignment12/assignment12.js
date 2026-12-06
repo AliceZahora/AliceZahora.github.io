@@ -7,12 +7,17 @@
 
 getComments();
 
-//add click effect to icon
+
 const thumbs = document.getElementsByClassName("thumbs");
-for(let i = 0; i != thumbs.length; i++)
+
+//add click effect to icon
+for(let i = 0; i != 2; i++)
 {
     thumbs[i].addEventListener("click", function ()
     {
+        //get sibling thumb
+        let sibling = thumbs[2 - (i + 1)];
+
         //reverse state of icon
         if(thumbs[i].classList.contains("fa-solid"))
         {
@@ -21,6 +26,12 @@ for(let i = 0; i != thumbs.length; i++)
         }
         else
         {
+            //if sibling is "checked", simulate click to uncheck it
+            if(sibling.classList.contains("fa-solid"))
+            {
+                sibling.click();
+            }
+
             thumbs[i].classList.remove("fa-regular");
             thumbs[i].classList.add("fa-solid");
         }

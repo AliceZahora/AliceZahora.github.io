@@ -51,6 +51,9 @@
 .reaction i:hover {
     cursor: pointer;
 }
+.thumbsInput {
+    appearance: none;
+}
 .divider {
     color: black;
     width: 90vw;
