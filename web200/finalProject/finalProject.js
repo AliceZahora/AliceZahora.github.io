@@ -331,10 +331,6 @@ function setupOptions(jsonResponse)
                     currentColumns = 0;
 
                     allLegends[i].parentElement.appendChild(toppingRow);
-                    coverageArray.forEach(element => {
-                        console.log(element);
-                        element.dispatchEvent(changeEvent);
-                    });
 
                     //create new row for toppings
                     toppingRow = document.createElement("div");
@@ -348,6 +344,11 @@ function setupOptions(jsonResponse)
             }
         });
     }
+
+    coverageArray.forEach(element => {
+        console.log(element);
+        element.dispatchEvent(changeEvent);
+    });
 
     document.getElementById("cheddarCovL").dispatchEvent(changeEvent);
 }
