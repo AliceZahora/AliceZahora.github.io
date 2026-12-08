@@ -327,7 +327,7 @@ legend:has(+ label :required)::after {
     cursor: pointer;
 }
 .coverageButton {
-    appearance: none;
+   
 }
 .coverageButtonLabel:has(.coverageButton:checked) {
     background-color: #255672;

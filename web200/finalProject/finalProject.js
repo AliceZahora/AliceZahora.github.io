@@ -303,8 +303,6 @@ function setupOptions(jsonResponse)
                     coverageButton.id = newId;
                     coverageButton.addEventListener("change", processInput);
 
-                    coverageButton.dispatchEvent(changeEvent);
-
                     //set default to full coverage
                     if(y == 2)
                     {
@@ -315,8 +313,6 @@ function setupOptions(jsonResponse)
                     coverageLabel.innerHTML += coverageIcons[y];
                     coverageDiv.appendChild(coverageLabel);
                 }
-
-                //document.getElementById("cheddarCovL").dispatchEvent(changeEvent);
 
                 singleTopping.appendChild(label);
                 singleTopping.appendChild(coverageDiv);
@@ -341,6 +337,11 @@ function setupOptions(jsonResponse)
             else
             {
                 allLegends[i].parentElement.appendChild(label);
+            }
+
+            if(document.getElementById("cheddarCovL") != null)
+            {
+                document.getElementById("cheddarCovL").dispatchEvent(changeEvent);
             }
         });
     }
