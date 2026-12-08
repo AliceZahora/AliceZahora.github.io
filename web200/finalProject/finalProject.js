@@ -346,7 +346,7 @@ function setupOptions(jsonResponse)
     }
 
     coverageArray.forEach(element => {
-        console.log(element === document.getElementById("cheddarCovL"));
+        console.log(element.isConnected);
         element.dispatchEvent(changeEvent);
     });
 
