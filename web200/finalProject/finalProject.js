@@ -189,7 +189,7 @@ function setupOptions(jsonResponse)
         toppingRow.id = "toppings" + currentRows;
         toppingRow.classList.add("toppingRow");
 
-        jsonOptions[field].forEach(option => {
+        jsonOptions[field].forEach((option, index) => {
             let newDetail = "";
             let hasDetail = false;
 
@@ -328,6 +328,12 @@ function setupOptions(jsonResponse)
                     toppingRow = document.createElement("div");
                     toppingRow.id = "toppings" + currentRows;
                     toppingRow.classList.add("toppingRow");
+                }
+                //if row doesn't fill up but its the last topping,
+                //append it
+                else if(index == jsonOptions[field].length)
+                {
+                    allLegends[i].parentElement.appendChild(toppingRow);
                 }
             }
             else
