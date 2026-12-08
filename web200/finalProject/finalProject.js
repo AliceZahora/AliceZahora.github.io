@@ -177,10 +177,6 @@ function setupOptions(jsonResponse)
     const allLegends = document.getElementsByClassName("buildLegend");
     const jsonOptions = JSON.parse(jsonResponse);
 
-    let changeEvent = new Event('change');
-
-    let coverageArray = [];
-
     //iterate through all legends (so all option sections)
     for(let i = 0; i!= allLegends.length; i++)
     {
@@ -312,10 +308,8 @@ function setupOptions(jsonResponse)
                     }
 
                     coverageLabel.appendChild(coverageButton);
-                    //coverageLabel.innerHTML += coverageIcons[y];
+                    coverageLabel.insertAdjacentHTML("::after", coverageIcons[y]);
                     coverageDiv.appendChild(coverageLabel);
-
-                    coverageArray.push(coverageButton);
                 }
 
                 singleTopping.appendChild(label);
@@ -344,8 +338,6 @@ function setupOptions(jsonResponse)
             }
         });
     }
-
-    document.getElementById("cheddarCovL").dispatchEvent(changeEvent);
 }
 //output object details
 function outputDetails(object, doHideNulls)
