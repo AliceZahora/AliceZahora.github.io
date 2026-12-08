@@ -305,7 +305,6 @@ legend:has(+ label :required)::after {
     flex-direction: row;
     align-items: center;
     overflow: hidden;
-    display: none;
 }
 .coverageButtonLabel i {
     padding: 0;
@@ -327,7 +326,7 @@ legend:has(+ label :required)::after {
     cursor: pointer;
 }
 .coverageButton {
-   
+    appearance: none;
 }
 .coverageButtonLabel:has(.coverageButton:checked) {
     background-color: #255672;
