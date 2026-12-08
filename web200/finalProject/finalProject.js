@@ -338,13 +338,10 @@ function setupOptions(jsonResponse)
             {
                 allLegends[i].parentElement.appendChild(label);
             }
-
-            if(document.getElementById("cheddarCovL") != null)
-            {
-                document.getElementById("cheddarCovL").dispatchEvent(changeEvent);
-            }
         });
     }
+
+    document.getElementById("cheddarCovL").dispatchEvent(changeEvent);
 }
 //output object details
 function outputDetails(object, doHideNulls)
