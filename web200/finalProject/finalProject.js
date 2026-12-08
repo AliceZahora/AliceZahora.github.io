@@ -312,8 +312,8 @@ function setupOptions(jsonResponse)
                     }
 
                     coverageLabel.appendChild(coverageButton);
-                    coverageLabel.innerHTML += coverageIcons[y];
-                    coverageDiv.appendChild(coverageLabel);
+                    //coverageLabel.innerHTML += coverageIcons[y];
+                    //coverageDiv.appendChild(coverageLabel);
 
                     coverageArray.push(coverageButton);
                 }
@@ -344,11 +344,6 @@ function setupOptions(jsonResponse)
             }
         });
     }
-
-    coverageArray.forEach(element => {
-        console.log(element.isConnected);
-        element.dispatchEvent(changeEvent);
-    });
 
     document.getElementById("cheddarCovL").dispatchEvent(changeEvent);
 }
