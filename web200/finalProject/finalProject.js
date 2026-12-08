@@ -331,7 +331,7 @@ function setupOptions(jsonResponse)
                 }
                 //if row doesn't fill up but its the last topping,
                 //append it
-                else if(index == jsonOptions[field].length)
+                else if(index == jsonOptions[field].length - 1)
                 {
                     allLegends[i].parentElement.appendChild(toppingRow);
                 }
