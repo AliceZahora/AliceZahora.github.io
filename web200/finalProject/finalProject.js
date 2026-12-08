@@ -556,8 +556,6 @@ function processInput()
 {
     let input = event.currentTarget;
 
-    alert(input.name);
-
     if(input.name == "toppings")
     {
         //if topping was selected
