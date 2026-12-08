@@ -312,6 +312,8 @@ function setupOptions(jsonResponse)
                     coverageLabel.appendChild(coverageButton);
                     coverageLabel.innerHTML += coverageIcons[y];
                     coverageDiv.appendChild(coverageLabel);
+
+                    coverageDiv.firstChild.firstChild.dispatchEvent(changeEvent);
                 }
 
                 coverageDiv.firstChild.firstChild.dispatchEvent(changeEvent);
