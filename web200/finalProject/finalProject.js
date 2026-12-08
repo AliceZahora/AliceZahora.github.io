@@ -312,18 +312,14 @@ function setupOptions(jsonResponse)
                     coverageLabel.appendChild(coverageButton);
                     coverageLabel.innerHTML += coverageIcons[y];
                     coverageDiv.appendChild(coverageLabel);
-
-                    coverageDiv.firstChild.firstChild.dispatchEvent(changeEvent);
                 }
-
-                coverageDiv.firstChild.firstChild.dispatchEvent(changeEvent);
 
                 singleTopping.appendChild(label);
                 singleTopping.appendChild(coverageDiv);
                 toppingRow.appendChild(singleTopping);
 
                 //if columns matches max, start new row
-                if(currentColumns == maxColumns)
+                if(true)
                 {
                     //increment how many rows there are
                     currentRows++;
