@@ -5,8 +5,6 @@
     Date: 11/14/2026
 */
 
-alert("currently testing json, so some functionality offline");
-
 let xhttp = new XMLHttpRequest();
 
 xhttp.onload = function ()
