@@ -262,6 +262,8 @@ function setupOptions(jsonResponse)
                 label.appendChild(textNode);
             }
 
+            let coverageArray = [];
+
             if(field == "toppings")
             {
                 input.required = false;
@@ -285,8 +287,6 @@ function setupOptions(jsonResponse)
                     '<i class="fa-solid fa-circle-half-stroke fa-rotate-180 coverageDetail"></i>',
                     '<i class="fa-solid fa-circle coverageDetail"></i>'
                 ];
-
-                let coverageArray = [];
 
                 for(let y = 0; y!= possibleCoverage.length; y++)
                 {
@@ -331,9 +331,10 @@ function setupOptions(jsonResponse)
                     currentColumns = 0;
 
                     allLegends[i].parentElement.appendChild(toppingRow);
-                                    coverageArray.forEach(element => {
-                    element.dispatchEvent(changeEvent);
-                });
+                    coverageArray.forEach(element => {
+                        console.log(element);
+                        element.dispatchEvent(changeEvent);
+                    });
 
                     //create new row for toppings
                     toppingRow = document.createElement("div");
