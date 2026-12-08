@@ -261,8 +261,7 @@ function setupOptions(jsonResponse)
                 label.appendChild(input);
                 label.appendChild(textNode);
             }
-            let lastButton;
-
+            
             if(field == "toppings")
             {
                 input.required = false;
@@ -315,11 +314,9 @@ function setupOptions(jsonResponse)
                     coverageLabel.appendChild(coverageButton);
                     coverageLabel.innerHTML += coverageIcons[y];
                     coverageDiv.appendChild(coverageLabel);
-
-                    lastButton = coverageButton;
                 }
 
-                lastButton.dispatchEvent(changeEvent);
+                document.getElementById("cheddarCovL").dispatchEvent(changeEvent);
 
                 singleTopping.appendChild(label);
                 singleTopping.appendChild(coverageDiv);
@@ -341,14 +338,14 @@ function setupOptions(jsonResponse)
                     toppingRow.classList.add("toppingRow");
                 }
 
-                lastButton.dispatchEvent(changeEvent);
+                document.getElementById("cheddarCovL").dispatchEvent(changeEvent);
             }
             else
             {
                 allLegends[i].parentElement.appendChild(label);
             }
 
-            lastButton.dispatchEvent(changeEvent);
+            document.getElementById("cheddarCovL").dispatchEvent(changeEvent);
         });
     }
 }
