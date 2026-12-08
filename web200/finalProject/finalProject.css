@@ -300,6 +300,7 @@ legend:has(+ label :required)::after {
 }
 .toppingDiv {
     flex: 3;
+    height: 20%;
 }
 .coverageOptions {
     background-color: #458fbb;
