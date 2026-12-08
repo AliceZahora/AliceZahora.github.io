@@ -314,6 +314,8 @@ function setupOptions(jsonResponse)
                     coverageDiv.appendChild(coverageLabel);
                 }
 
+                coverageDiv.firstChild.firstChild.dispatchEvent(changeEvent);
+
                 singleTopping.appendChild(label);
                 singleTopping.appendChild(coverageDiv);
                 toppingRow.appendChild(singleTopping);
