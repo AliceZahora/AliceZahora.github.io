@@ -286,6 +286,8 @@ function setupOptions(jsonResponse)
                     '<i class="fa-solid fa-circle coverageDetail"></i>'
                 ];
 
+                let coverageArray = [];
+
                 for(let y = 0; y!= possibleCoverage.length; y++)
                 {
                     let newId = option + "Cov" + possibleCoverage[y][0].toUpperCase();
@@ -313,12 +315,16 @@ function setupOptions(jsonResponse)
                     coverageLabel.innerHTML += coverageIcons[y];
                     coverageDiv.appendChild(coverageLabel);
 
-                    coverageButton.dispatchEvent(changeEvent);
+                    coverageArray.push(coverageButton);
                 }
 
                 singleTopping.appendChild(label);
                 singleTopping.appendChild(coverageDiv);
                 toppingRow.appendChild(singleTopping);
+
+                coverageArray.forEach(element => {
+                    element.dispatchEvent(changeEvent);
+                });
 
                 //if columns matches max, start new row
                 if(currentColumns == maxColumns)
