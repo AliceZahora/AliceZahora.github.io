@@ -332,9 +332,9 @@ function setupOptions(jsonResponse)
                     toppingRow = document.createElement("div");
                     toppingRow.id = "toppings" + currentRows;
                     toppingRow.classList.add("toppingRow");
-                }
 
-                document.getElementById("cheddarCovL").dispatchEvent(changeEvent);
+                    document.getElementById("cheddarCovL").dispatchEvent(changeEvent);
+                }
             }
             else
             {
