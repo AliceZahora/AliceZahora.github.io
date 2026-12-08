@@ -1,0 +1,87 @@
+#main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+#video {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: black;
+    border-radius: 10px;
+    width: 90vw;
+    height: 50vh;
+}
+#underVideo {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    width: 90vw;
+}
+#videoTitle, #commentHeader {
+    font-family: "Roboto", sans-serif;
+    font-size: x-large;
+}
+#commentHeader {
+    margin-bottom: 0;
+}
+#reactionSection {
+    display: flex;
+    flex-direction: row;
+    width: 8%;
+    justify-content: space-between;
+}
+#commentSection {
+    display: flex;
+    flex-direction: column;
+    width: 90vw;
+    height: fit-content;
+    border-radius: 10px;
+    gap: 2vh;
+}
+.reaction {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+.reaction * {
+    font-size: x-large;
+}
+.reaction i:hover {
+    cursor: pointer;
+}
+.thumbsInput {
+    appearance: none;
+}
+.divider {
+    color: black;
+    width: 90vw;
+    border: none;
+    border-top: 1px solid black;
+}
+.comment {
+    box-shadow: 2px 2px 3px rgba(0, 0, 0, 0.49);
+    width: 45%;
+    min-height: 10%;
+    height: fit-content;
+    background-color: aliceblue;
+    padding: 1%;
+    font-family: "Roboto", sans-serif;
+}
+.commentDetails {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: bold;
+}
+.invisibleFrame {
+    border: none;
+    padding: 0;
+    margin: 0;
+}
+.fa-play {
+    color: white;
+    font-size: xx-large;
+}
