@@ -308,7 +308,7 @@ function setupOptions(jsonResponse)
                     }
 
                     coverageLabel.appendChild(coverageButton);
-                    coverageLabel.insertAdjacentHTML("::after", coverageIcons[y]);
+                    coverageLabel.insertAdjacentHTML("beforeEnd", coverageIcons[y]);
                     coverageDiv.appendChild(coverageLabel);
                 }
 
