@@ -314,8 +314,6 @@ function setupOptions(jsonResponse)
                     coverageDiv.appendChild(coverageLabel);
                 }
 
-                document.getElementById("cheddarCovL").dispatchEvent(changeEvent);
-
                 singleTopping.appendChild(label);
                 singleTopping.appendChild(coverageDiv);
                 toppingRow.appendChild(singleTopping);
@@ -335,6 +333,8 @@ function setupOptions(jsonResponse)
                     toppingRow.id = "toppings" + currentRows;
                     toppingRow.classList.add("toppingRow");
                 }
+
+                document.getElementById("cheddarCovL").dispatchEvent(changeEvent);
             }
             else
             {
