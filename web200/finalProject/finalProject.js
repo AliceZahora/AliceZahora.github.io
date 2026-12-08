@@ -261,7 +261,7 @@ function setupOptions(jsonResponse)
                 label.appendChild(input);
                 label.appendChild(textNode);
             }
-            
+
             if(field == "toppings")
             {
                 input.required = false;
@@ -345,7 +345,7 @@ function setupOptions(jsonResponse)
                 allLegends[i].parentElement.appendChild(label);
             }
 
-            document.getElementById("cheddarCovL").dispatchEvent(changeEvent);
+            //document.getElementById("cheddarCovL").dispatchEvent(changeEvent);
         });
     }
 }
