@@ -316,7 +316,7 @@ function setupOptions(jsonResponse)
                     coverageDiv.appendChild(coverageLabel);
                 }
 
-                document.getElementById("cheddarCovL").dispatchEvent(changeEvent);
+                //document.getElementById("cheddarCovL").dispatchEvent(changeEvent);
 
                 singleTopping.appendChild(label);
                 singleTopping.appendChild(coverageDiv);
@@ -337,15 +337,11 @@ function setupOptions(jsonResponse)
                     toppingRow.id = "toppings" + currentRows;
                     toppingRow.classList.add("toppingRow");
                 }
-
-                document.getElementById("cheddarCovL").dispatchEvent(changeEvent);
             }
             else
             {
                 allLegends[i].parentElement.appendChild(label);
             }
-
-            //document.getElementById("cheddarCovL").dispatchEvent(changeEvent);
         });
     }
 }
