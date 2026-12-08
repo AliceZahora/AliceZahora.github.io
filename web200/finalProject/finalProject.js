@@ -332,14 +332,19 @@ function setupOptions(jsonResponse)
                 allLegends[i].parentElement.appendChild(label);
             }
         });
+
+        //after all topping options are iterated through, append what was created
+        if(field == "toppings")
+        {
+            //add all columns to row, then add it to DOM
+            for(let i = 0; i!= maxColumns; i++)
+            {
+                toppingRow.appendChild(columnArray[i]);
+            }
+            allLegends[i].parentElement.appendChild(toppingRow);
+        }
     }
 
-    //add all columns to row, then add it to DOM
-    for(let i = 0; i!= maxColumns; i++)
-    {
-        toppingRow.appendChild(columnArray[i]);
-    }
-    allLegends[i].parentElement.appendChild(toppingRow);
 }
 //output object details
 function outputDetails(object, doHideNulls)
