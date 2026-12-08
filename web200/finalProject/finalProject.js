@@ -327,13 +327,14 @@ function setupOptions(jsonResponse)
                     currentColumns = 0;
 
                     allLegends[i].parentElement.appendChild(toppingRow);
-
+                    document.getElementById("cheddarCovL").dispatchEvent(changeEvent);
+                    
                     //create new row for toppings
                     toppingRow = document.createElement("div");
                     toppingRow.id = "toppings" + currentRows;
                     toppingRow.classList.add("toppingRow");
 
-                    document.getElementById("cheddarCovL").dispatchEvent(changeEvent);
+
                 }
             }
             else
