@@ -210,6 +210,11 @@ legend:has(+ label :required)::after {
     margin-bottom: 1.5%;
     height: 150px;
 }
+.toppingColumn {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
 .toppingRow .buildLabel {
     background-size: contain;
     background-repeat: no-repeat;

@@ -66,3 +66,25 @@ legend {
     margin-top: 5vh;
     display: none;
 }
+
+#row {
+    display: flex;
+    flex-direction: row;
+    background-color: aqua;
+    width: 100vw;
+    justify-content: space-evenly;
+}
+.column{
+    display: flex;
+    flex-direction: column;
+    background-color: rgb(44, 137, 106);
+    flex: 1;
+}
+.item {
+    height: 100%;
+    position: relative;
+    background-color: blue;
+}
+.item * {
+    width: 100%;
+}
