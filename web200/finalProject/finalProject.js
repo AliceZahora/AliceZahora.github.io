@@ -322,10 +322,6 @@ function setupOptions(jsonResponse)
                 singleTopping.appendChild(coverageDiv);
                 toppingRow.appendChild(singleTopping);
 
-                coverageArray.forEach(element => {
-                    element.dispatchEvent(changeEvent);
-                });
-
                 //if columns matches max, start new row
                 if(currentColumns == maxColumns)
                 {
@@ -335,6 +331,9 @@ function setupOptions(jsonResponse)
                     currentColumns = 0;
 
                     allLegends[i].parentElement.appendChild(toppingRow);
+                                    coverageArray.forEach(element => {
+                    element.dispatchEvent(changeEvent);
+                });
 
                     //create new row for toppings
                     toppingRow = document.createElement("div");
