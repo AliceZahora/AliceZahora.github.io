@@ -313,7 +313,7 @@ function setupOptions(jsonResponse)
 
                     coverageLabel.appendChild(coverageButton);
                     //coverageLabel.innerHTML += coverageIcons[y];
-                    //coverageDiv.appendChild(coverageLabel);
+                    coverageDiv.appendChild(coverageLabel);
 
                     coverageArray.push(coverageButton);
                 }
