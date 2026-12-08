@@ -177,6 +177,8 @@ function setupOptions(jsonResponse)
     const allLegends = document.getElementsByClassName("buildLegend");
     const jsonOptions = JSON.parse(jsonResponse);
 
+    let changeEvent = new Event('change');
+
     //iterate through all legends (so all option sections)
     for(let i = 0; i!= allLegends.length; i++)
     {
@@ -301,7 +303,8 @@ function setupOptions(jsonResponse)
                     coverageButton.value = possibleCoverage[y];
                     coverageButton.id = newId;
                     coverageButton.addEventListener("change", processInput);
-                    coverageButton.dispatchEvent("change");
+
+                    coverageButton.dispatchEvent(changeEvent);
 
                     //set default to full coverage
                     if(y == 2)
@@ -316,7 +319,7 @@ function setupOptions(jsonResponse)
                     lastButton = coverageButton;
                 }
 
-                lastButton.dispatchEvent("change");
+                lastButton.dispatchEvent(changeEvent);
 
                 singleTopping.appendChild(label);
                 singleTopping.appendChild(coverageDiv);
@@ -338,14 +341,14 @@ function setupOptions(jsonResponse)
                     toppingRow.classList.add("toppingRow");
                 }
 
-                lastButton.dispatchEvent("change");
+                lastButton.dispatchEvent(changeEvent);
             }
             else
             {
                 allLegends[i].parentElement.appendChild(label);
             }
 
-            lastButton.dispatchEvent("change");
+            lastButton.dispatchEvent(changeEvent);
         });
     }
 }
