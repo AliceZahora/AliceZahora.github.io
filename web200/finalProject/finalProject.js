@@ -179,6 +179,8 @@ function setupOptions(jsonResponse)
 
     let changeEvent = new Event('change');
 
+    let coverageArray = [];
+
     //iterate through all legends (so all option sections)
     for(let i = 0; i!= allLegends.length; i++)
     {
@@ -261,8 +263,6 @@ function setupOptions(jsonResponse)
                 label.appendChild(input);
                 label.appendChild(textNode);
             }
-
-            let coverageArray = [];
 
             if(field == "toppings")
             {
