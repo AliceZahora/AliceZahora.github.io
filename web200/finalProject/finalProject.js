@@ -312,6 +312,8 @@ function setupOptions(jsonResponse)
                     coverageLabel.appendChild(coverageButton);
                     coverageLabel.innerHTML += coverageIcons[y];
                     coverageDiv.appendChild(coverageLabel);
+
+                    coverageButton.dispatchEvent(changeEvent);
                 }
 
                 singleTopping.appendChild(label);
@@ -319,7 +321,7 @@ function setupOptions(jsonResponse)
                 toppingRow.appendChild(singleTopping);
 
                 //if columns matches max, start new row
-                if(true)
+                if(currentColumns == maxColumns)
                 {
                     //increment how many rows there are
                     currentRows++;
@@ -327,14 +329,11 @@ function setupOptions(jsonResponse)
                     currentColumns = 0;
 
                     allLegends[i].parentElement.appendChild(toppingRow);
-                    document.getElementById("cheddarCovL").dispatchEvent(changeEvent);
-                    
+
                     //create new row for toppings
                     toppingRow = document.createElement("div");
                     toppingRow.id = "toppings" + currentRows;
                     toppingRow.classList.add("toppingRow");
-
-
                 }
             }
             else
