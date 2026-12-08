@@ -1,0 +1,18 @@
+{
+    "size": [
+        {"small": 5.99},
+        {"medium": 6.99},
+        {"large": 7.99}
+    ],
+    "crust": ["thin", "normal", {"cheesy bread": 1.00}, {"deep-dish": 1.00}],
+    "sauce": ["none", "thin", "normal", "heavy"],
+    "cheese": [
+        "none",
+        {"1/2 left": "<i class='fa-solid fa-circle-half-stroke coverageDetail'></i>"},
+        {"1/2 right": "<i class='fa-solid fa-circle-half-stroke fa-rotate-180 coverageDetail'></i>"},
+        {"full": "<i class='fa-solid fa-circle coverageDetail'></i>"},
+        {"extra": "<i class='fa-solid fa-circle coverageDetail'><i class='fa-solid fa-circle coverageDetail'></i></i>"}
+    ],
+    "toppings": ["cheddar", "mushrooms", "peppers", "olives",
+    "pepperoni", "sausage", "bacon", "ham"]
+}

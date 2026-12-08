@@ -131,26 +131,6 @@ legend:has(+ label :required)::after {
     display: none;
     z-index: 2000;
 }
-#toppings1, #toppings2 {
-    display: flex;
-    flex-direction: row;
-    gap: 1%;
-    margin-bottom: 1.5%;
-    height: 150px;
-}
-#toppings1 .buildLabel, #toppings2 .buildLabel {
-    background-size: contain;
-    background-repeat: no-repeat;
-    background-position: center;
-    height: 80%;
-    padding-left: 3%;
-    padding-right: 3%;
-}
-#toppings1 .buildLabel:has(input:checked), #toppings2 .buildLabel:has(input:checked)
-{
-    border-bottom-left-radius: 0px;
-    border-bottom-right-radius: 0px;
-}
 #sidecart {
     position: fixed;
     height: 100vh;
@@ -222,6 +202,26 @@ legend:has(+ label :required)::after {
     text-align: left;
     font-family: "Roboto", sans-serif;
     font-size: 2.2em;
+}
+.toppingRow {
+    display: flex;
+    flex-direction: row;
+    gap: 1%;
+    margin-bottom: 1.5%;
+    height: 150px;
+}
+.toppingRow .buildLabel {
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    height: 80%;
+    padding-left: 3%;
+    padding-right: 3%;
+}
+.toppingRow .buildLabel:has(input:checked)
+{
+    border-bottom-left-radius: 0px;
+    border-bottom-right-radius: 0px;
 }
 .cartItem {
     display: flex;
@@ -302,7 +302,6 @@ legend:has(+ label :required)::after {
     height: 20%;
     border-bottom-left-radius: 10px;
     border-bottom-right-radius: 10px;
-    display: flex;
     flex-direction: row;
     align-items: center;
     overflow: hidden;
@@ -368,30 +367,6 @@ legend:has(+ label :required)::after {
 .subtitle {
     padding: 0;
     margin-top: 0;
-}
-.cheeseImage {
-    background-image: url(images/CheeseGrate1.webp);
-}
-.mushroomImage {
-    background-image: url(images/Mushrooms2.webp);
-}
-.peppersImage {
-    background-image: url(images/Peppers2.webp);
-}
-.olivesImage {
-    background-image: url(images/Olives2.webp);
-}
-.pepperoniImage {
-    background-image: url(images/blurryPeps.webp);
-}
-.sausageImage {
-    background-image: url(images/Sausage.webp);
-}
-.baconImage {
-    background-image: url(images/Bacon.webp);
-}
-.hamImage {
-    background-image: url(images/Ham.webp);
 }
 .toppingField {
     display: flex;

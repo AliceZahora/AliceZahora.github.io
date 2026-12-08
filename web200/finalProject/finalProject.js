@@ -5,6 +5,22 @@
     Date: 11/14/2026
 */
 
+let xhttp = new XMLHttpRequest();
+
+xhttp.onload = function ()
+{
+    //if no errors
+    if(this.readyState == 4 && this.status == 200)
+    {
+        //call function to populate each field with proper options using json
+        //(ie size with small, medium, large, etc.)
+        setupOptions(this.responseText);
+    }
+}
+
+xhttp.open("GET", "pizzaSelection.json");
+xhttp.send();
+
 // ELEMENTS FROM HTML //
 //array of all toppings
 const toppings = document.getElementsByName("toppings");
@@ -41,54 +57,6 @@ let idNumber = 0;
 customPizza.changeOne("toppings", customToppings);
 
 // ADDING EVENT LISTENERS //
-for(let i = 0; i!= toppings.length; i++)
-{
-    toppings[i].addEventListener("change", coverageSelectDisplay);
-}
-//object setup
-for(let i = 0; i!= inputs.length; i++)
-{
-    inputs[i].addEventListener("change", function ()
-    {
-        if(this.name == "toppings")
-        {
-            //if topping was selected
-            if(this.checked)
-            {
-                //name of coverage input is topping+Coverage
-                let coverageName = this.value + "Coverage";
-                //get the checked radio button for the coverage selection of the topping
-                let thisCoverage = document.querySelector("input[name='" + coverageName + "']:checked").value;
-                //set this topping to the coverage level retrieved above
-                customToppings.changeOne(this.value, thisCoverage);
-                toppingCount ++;
-            }
-            //if topping was deselected
-            else
-            {
-                //unset topping in object
-                customToppings.changeOne(this.value, "");
-                toppingCount--;
-            }
-        }
-        else if(this.name.includes("Coverage"))
-        {
-            let toppingName = this.getAttribute("data-coverageFor");
-            customToppings.changeOne(toppingName, this.value);
-        }
-        else
-        {
-            customPizza.changeOne(this.name, this.value);
-        }
-
-        pizzaOject.innerHTML = "";
-        //calculate new price
-        customPizza.updatePrice();
-        //calculate new name
-        customPizza.updateName();
-        outputDetails(customPizza, 0);
-    });
-}
 openStatus.addEventListener("click", function()
 {
     pizzaStatus.style.display = "flex";
@@ -200,6 +168,173 @@ function Toppings(cheddar, mushrooms, peppers, olives, pepperoni, sausage, bacon
     this.changeOne = function (keyName, value)
     {
         this[keyName] = value;
+    }
+}
+function setupOptions(jsonResponse)
+{
+    const allLegends = document.getElementsByClassName("buildLegend");
+    const jsonOptions = JSON.parse(jsonResponse);
+
+    //iterate through all legends (so all option sections)
+    for(let i = 0; i!= allLegends.length; i++)
+    {
+        //retrieve field name from legend and format to match
+        let field = allLegends[i].innerHTML.trim().toLowerCase();
+
+        let maxColumns = 4;
+        let currentColumns = 0;
+        let currentRows = 0;
+
+        let toppingRow = document.createElement("div");
+        toppingRow.id = "toppings" + currentRows;
+        toppingRow.classList.add("toppingRow");
+
+        jsonOptions[field].forEach(option => {
+            let newDetail = "";
+            let hasDetail = false;
+
+            //if option has extra details aka is an object with more info
+            //adjust accordingly
+            if(typeof(option) == "object")
+            {
+                newDetail = Object.values(option)[0];
+                option = Object.keys(option)[0];
+                hasDetail = true;
+            }
+
+            //create label
+            let label = document.createElement("label");
+            label.classList.add("buildLabel");
+            label.htmlFor = field + option;
+
+            let labelText = option.toUpperCase();
+
+            //create radio input field for option
+            let input = document.createElement("input");
+
+            input.type = "radio";
+            input.name = field;
+            input.id = label.htmlFor;
+            input.value = option;
+            input.required = true;
+            input.addEventListener("change", processInput);
+
+            if(field == "crust" && hasDetail)
+            {
+                labelText = labelText + " (+ $" + newDetail.toFixed(2) + ")";
+            }
+            else if(field == "cheese")
+            {
+                input.classList.add("noRadio");
+                //append icon to cheese choices
+                label.innerHTML = newDetail;
+            }
+
+            let textNode = document.createTextNode(labelText);
+
+            //adjust elements/format based on field
+            if(field == "size")
+            {
+                //adjust detail to match desired format
+                newDetail = "$ " + newDetail;
+
+                let div = document.createElement("div");
+                div.classList.add("leftRadio");
+
+                let priceP = document.createElement("p");
+                priceP.classList.add("buildPrice");
+                priceP.innerHTML = newDetail;
+
+                //add new elements to DOM
+                div.appendChild(input);
+                div.appendChild(textNode);
+                label.appendChild(div);
+                label.appendChild(priceP);
+            }
+            else
+            {
+                //add new elements to DOM
+                label.appendChild(input);
+                label.appendChild(textNode);
+            }
+
+            if(field == "toppings")
+            {
+                input.required = false;
+                input.type = "checkbox";
+                input.addEventListener("change", coverageSelectDisplay);
+
+                //increment how many columns there are
+                currentColumns++;
+
+                let imageURL = "url(images/" + option + ".webp)";
+                label.style.backgroundImage = imageURL;
+
+                let singleTopping = document.createElement("div");
+                singleTopping.classList.add("toppingDiv");
+
+                let coverageDiv = document.createElement("div");
+                coverageDiv.classList.add("coverageOptions");
+
+                let possibleCoverage = ["left", "right", "full"];
+                let coverageIcons = ['<i class="fa-solid fa-circle-half-stroke coverageDetail"></i>',
+                    '<i class="fa-solid fa-circle-half-stroke fa-rotate-180 coverageDetail"></i>',
+                    '<i class="fa-solid fa-circle coverageDetail"></i>'
+                ];
+
+                for(let y = 0; y!= possibleCoverage.length; y++)
+                {
+                    let newId = option + "Cov" + possibleCoverage[y][0].toUpperCase();
+
+                    let coverageLabel = document.createElement("label");
+                    coverageLabel.classList.add("coverageButtonLabel");
+                    coverageLabel.htmlFor = newId;
+
+                    let coverageButton = document.createElement("input");
+                    coverageButton.type = "radio";
+                    coverageButton.name = option + "Coverage";
+                    coverageButton.classList.add("coverageButton");
+                    coverageButton.setAttribute("data-coverage-for", option);
+                    coverageButton.value = possibleCoverage[y];
+                    coverageButton.id = newId;
+                    coverageButton.addEventListener("change", processInput);
+
+                    //set default to full coverage
+                    if(y == 2)
+                    {
+                        coverageButton.defaultChecked = true;
+                    }
+
+                    coverageLabel.appendChild(coverageButton);
+                    coverageLabel.insertAdjacentHTML("beforeEnd", coverageIcons[y]);
+                    coverageDiv.appendChild(coverageLabel);
+                }
+
+                singleTopping.appendChild(label);
+                singleTopping.appendChild(coverageDiv);
+                toppingRow.appendChild(singleTopping);
+
+                //if columns matches max, start new row
+                if(currentColumns == maxColumns)
+                {
+                    //increment how many rows there are
+                    currentRows++;
+                    //reset columns
+                    currentColumns = 0;
+
+                    allLegends[i].parentElement.appendChild(toppingRow);
+
+                    //create new row for toppings
+                    toppingRow = document.createElement("div");
+                    toppingRow.id = "toppings" + currentRows;
+                    toppingRow.classList.add("toppingRow");
+                }
+            }
+            else
+            {
+                allLegends[i].parentElement.appendChild(label);
+            }
+        });
     }
 }
 //output object details
@@ -414,4 +549,46 @@ function changeQty()
     console.log(cart);
 
     calculatePrices();
+}
+function processInput()
+{
+    let input = event.currentTarget;
+
+    if(input.name == "toppings")
+    {
+        //if topping was selected
+        if(input.checked)
+        {
+            //name of coverage input is topping+Coverage
+            let coverageName = input.value + "Coverage";
+            //get the checked radio button for the coverage selection of the topping
+            let inputCoverage = document.querySelector("input[name='" + coverageName + "']:checked").value;
+            //set input topping to the coverage level retrieved above
+            customToppings.changeOne(input.value, inputCoverage);
+            toppingCount ++;
+        }
+        //if topping was deselected
+        else
+        {
+            //unset topping in object
+            customToppings.changeOne(input.value, "");
+            toppingCount--;
+        }
+    }
+    else if(input.name.includes("Coverage"))
+    {
+        let toppingName = input.getAttribute("data-coverage-for");
+        customToppings.changeOne(toppingName, input.value);
+    }
+    else
+    {
+        customPizza.changeOne(input.name, input.value);
+    }
+
+    pizzaOject.innerHTML = "";
+    //calculate new price
+    customPizza.updatePrice();
+    //calculate new name
+    customPizza.updateName();
+    outputDetails(customPizza, 0);
 }
