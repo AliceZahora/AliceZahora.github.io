@@ -299,7 +299,7 @@ legend:has(+ label :required)::after {
     font-size: 1.5em;
 }
 .toppingDiv {
-    height: 23vh;
+    height: 25vh;
 }
 .coverageOptions {
     background-color: #458fbb;
