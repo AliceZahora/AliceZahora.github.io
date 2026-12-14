@@ -90,7 +90,7 @@ legend:has(+ label :required)::after {
 #main {
     position: relative;
 }
-#content {
+#buildContent, #checkoutPage {
     position: relative;
     display: flex;
     flex-direction: column;
@@ -99,6 +99,9 @@ legend:has(+ label :required)::after {
     margin: auto;
 }
 
+#checkoutPage {
+    display: none;
+}
 #buildForm {
     display: flex;
     flex-direction: column;

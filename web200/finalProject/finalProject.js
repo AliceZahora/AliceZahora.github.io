@@ -2,7 +2,7 @@
     Alice Zahora
     Class: Web 200
     Assignment: Final Project
-    Date: 11/14/2026
+    Date: 12/18/2026
 */
 
 let xhttp = new XMLHttpRequest();
@@ -46,6 +46,7 @@ const delivery = document.getElementById("deliveryAmount");
 const tax = document.getElementById("taxAmount");
 const total = document.getElementById("totalAmount");
 const emptyCart = document.getElementById("emptyCart");
+const checkoutButton = document.getElementById("checkoutButton");
 
 let cart = {};
 let toppingCount = 0;
@@ -66,6 +67,7 @@ closeStatus.addEventListener("click", function()
     pizzaStatus.style.display = "none";
 });
 addToCart.addEventListener("click", triggerCart);
+checkoutButton.addEventListener("click", triggerCheckout);
 
 //Pizza object constructor
 function Pizza(premade = false, name, size, sauce, crust, cheese, toppingsObject)
@@ -428,7 +430,7 @@ function createCartItem(item)
     image.classList.add("pizzaImage");
     cartItem.appendChild(image);
 
-    //create container for pizza name, special requests, toppings, and qty
+    //create container for pizza name, toppings, and qty
     let detailsAndNum = document.createElement("div");
     detailsAndNum.classList.add("detailsAndNum");
 
@@ -591,4 +593,75 @@ function processInput()
     //calculate new name
     customPizza.updateName();
     outputDetails(customPizza, 0);
+}
+//hide buildPage and sidecart, show checkout page
+function triggerCheckout()
+{
+    const buildPage = document.getElementById("buildPage");
+    const checkoutPage = document.getElementById("checkoutPage");
+
+    setupOrderForm();
+
+    buildPage.style.display = "none";
+    sidecart.close();
+    checkoutPage.style.display = "flex";
+}
+//add event listeners to order form
+function setupOrderForm()
+{
+    let phone = document.getElementById("phone");
+    let country = document.getElementById("country");
+    let zip = document.getElementById("zip");
+    let form = document.getElementById("fullForm");
+
+    phone.addEventListener("keydown", editInput);
+    country.addEventListener("blur", checkStateView);
+    zip.addEventListener("input", checkInput);
+
+    form.addEventListener("submit", submitSuccess);
+}
+//validate input
+function checkInput()
+{
+    let input = event.currentTarget;
+
+    if(!input.validity.patternMismatch)
+    {
+        input.setCustomValidity("");
+    }
+    else
+    {
+        input.setCustomValidity(input.getAttribute("data-message"));
+    }
+}
+//trigger state input if applicable (if user from US)
+function checkStateView()
+{
+    let country = event.currentTarget.value.toLowerCase();
+
+    //only ask for state if in the usa
+    if(country == "usa" || country == "us" || country == "united states" ||
+        country == "united states of america" || country == "united states (us)")
+    {
+        document.getElementById("stateDiv").style.display = "flex";
+    }
+    else {
+        document.getElementById("stateDiv").style.display = "none";
+    }
+}
+//auto set up formatting for phone field
+function editInput()
+{
+    let input = event.currentTarget;
+
+    //auto add - for phone number formatting
+    if((input.value.length == 1 || input.value.length == 5 || input.value.length == 9) &&
+        (event.key != "Backspace"))
+    {
+        input.value += "-";
+    }
+}
+function submitSuccess()
+{
+    alert("Order Confirmed");
 }

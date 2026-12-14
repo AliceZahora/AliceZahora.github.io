@@ -5,7 +5,7 @@
             Alice Zahora
             Class: Web 200
             Assignment: Final Project
-            Date: 11/15/2026
+            Date: 12/18/2026
         -->
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -58,71 +58,190 @@
             <div id="bannerWrap">
                 <img id="banner" src="images/pizzaBanner.jpg" alt="Pizza with one slice being taken">
             </div>
-            <div id="pizzaStatus">
-                <button type="button" id="closeStatus"> X </button>
-                <p id="pizzaObject"> </p>
-            </div>
-            <div id="content" class="centeredFlex">
-                <div id="buildTopLine">
-                    <h2 id="buildHeader" class="h2"> BUILD YOUR PIZZA </h2>
-                    <button type="button" id="openStatus" class="rectangleButton focusButtonEffect"> See Pizza While Building </button>
+
+            <div id="buildPage">
+                <div id="pizzaStatus">
+                    <button type="button" id="closeStatus"> X </button>
+                    <p id="pizzaObject"> </p>
                 </div>
-                <form method="post" id="buildForm">
-                    <fieldset id="sizeField" class="buildField">
-                        <legend id="sizeLegend" class="buildLegend"> SIZE </legend>
-                    </fieldset>
-                    <fieldset id="crustField" class="buildField">
-                        <legend id="crustLegend" class="buildLegend"> CRUST </legend>
-                    </fieldset>
-                    <fieldset id="sauceField" class="buildField">
-                        <legend id="sauceLegend" class="buildLegend"> SAUCE </legend>
-                    </fieldset>
-                    <fieldset id="cheeseField" class="buildField">
-                        <legend id="cheeseLegend" class="buildLegend"> CHEESE </legend>
-                    </fieldset>
-                    <fieldset id="toppingField" class="toppingField">
-                        <legend id="toppingLegend" class="buildLegend"> TOPPINGS </legend>
-                        <p id="toppingSubtitle" class="subtitle"> 2 Free (select size to see extra charge) </p>
-                    </fieldset>
-                    <button type="button" id="addToCart" value="ADD TO CART" class="roundedButton focusButtonEffect"> ADD TO CART </button>
-                </form>
-            </div>
-            <dialog id="sidecart">
-                <button type="button" id="closeCart" command="close" commandFor="sidecart"> X </button>
-                <div id="mainCart">
-                    <h3 id="reviewCart"> REVIEW CART </h3>
-                    <div id="emptyCart">
-                        <p> Your Cart Is Hungry </p>
-                        <i class="fa-regular fa-face-sad-tear"></i>
+                <div id="buildContent" class="centeredFlex">
+                    <div id="buildTopLine">
+                        <h2 id="buildHeader" class="h2"> BUILD YOUR PIZZA </h2>
+                        <button type="button" id="openStatus" class="rectangleButton focusButtonEffect"> See Pizza While Building </button>
                     </div>
-                    <div id="allCartItems">
-                    </div>
-                    <div id="cartSummary">
-                        <hr>
-                        <div class="summaryDetails">
-                            <p id="subtotalLabel"> SUBTOTAL </p>
-                            <p id="subtotalAmount"></p>
+                    <form method="post" id="buildForm">
+                        <fieldset id="sizeField" class="buildField">
+                            <legend id="sizeLegend" class="buildLegend"> SIZE </legend>
+                        </fieldset>
+                        <fieldset id="crustField" class="buildField">
+                            <legend id="crustLegend" class="buildLegend"> CRUST </legend>
+                        </fieldset>
+                        <fieldset id="sauceField" class="buildField">
+                            <legend id="sauceLegend" class="buildLegend"> SAUCE </legend>
+                        </fieldset>
+                        <fieldset id="cheeseField" class="buildField">
+                            <legend id="cheeseLegend" class="buildLegend"> CHEESE </legend>
+                        </fieldset>
+                        <fieldset id="toppingField" class="toppingField">
+                            <legend id="toppingLegend" class="buildLegend"> TOPPINGS </legend>
+                            <p id="toppingSubtitle" class="subtitle"> 2 Free (select size to see extra charge) </p>
+                        </fieldset>
+                        <button type="button" id="addToCart" value="ADD TO CART" class="roundedButton focusButtonEffect"> ADD TO CART </button>
+                    </form>
+                </div>
+                <dialog id="sidecart">
+                    <button type="button" id="closeCart" command="close" commandFor="sidecart"> X </button>
+                    <div id="mainCart">
+                        <h3 id="reviewCart"> REVIEW CART </h3>
+                        <div id="emptyCart">
+                            <p> Your Cart Is Hungry </p>
+                            <i class="fa-regular fa-face-sad-tear"></i>
                         </div>
-                        <div class="summaryDetails">
-                            <p id="deliveryLabel"> DELIVERY </p>
-                            <p id="deliveryAmount"> 1.99 </p>
+                        <div id="allCartItems">
                         </div>
-                        <div class="summaryDetails">
-                            <p id="taxLabel"> TAXES </p>
-                            <p id="taxAmount"></p>
+                        <div id="cartSummary">
+                            <hr>
+                            <div class="summaryDetails">
+                                <p id="subtotalLabel"> SUBTOTAL </p>
+                                <p id="subtotalAmount"></p>
+                            </div>
+                            <div class="summaryDetails">
+                                <p id="deliveryLabel"> DELIVERY </p>
+                                <p id="deliveryAmount"> 1.99 </p>
+                            </div>
+                            <div class="summaryDetails">
+                                <p id="taxLabel"> TAXES </p>
+                                <p id="taxAmount"></p>
+                            </div>
+                            <div class="summaryDetails">
+                                <p id="totalLabel"> TOTAL </p>
+                                <p id="totalAmount"></p>
+                            </div>
                         </div>
-                        <div class="summaryDetails">
-                            <p id="totalLabel"> TOTAL </p>
-                            <p id="totalAmount"></p>
-                        </div>
-                    </div>
-                    <a href="checkout.html">
                         <button value="CHECKOUT" id="checkoutButton" class="rectangleButton focusButtonEffect">
                             CHECKOUT
                         </button>
-                    </a>
+                    </div>
+                </dialog>
+            </div>
+
+            <div id="checkoutPage">
+                <h2 class="h2"> CHECKOUT </h2>
+                <div id="checkoutArea">
+                    <form method="post" id="fullForm">
+                        <h3> Customer Information </h3>
+                        <fieldset id="personalInfo" class="formFieldset">
+                            <legend> Personal Details </legend>
+                            <div class="groupedInputs">
+                                <div>
+                                    <label for="fname"> First Name </label>
+                                    <input type="text" name="fname" id="fname" class="contactInput" autocomplete="given-name" placeholder="John" pattern="^[A-Za-z ]{1,}(?:-[A-Za-z ]{1,}|$)" required>
+                                </div>
+                                <div>
+                                    <label for="middleInitial"> MI </label>
+                                    <input type="text" name="middleInitial" id="middleInitial" class="flexrowShort contactInput" autocomplete="additional-name" placeholder="D" pattern="[A-Za-z]{1}" maxlength="1">
+                                </div>
+                                <div>
+                                    <label for="lname"> Last Name </label>
+                                    <input type="text" name="lname" id="lname" class="contactInput" autocomplete="family-name" placeholder="Doe" pattern="^[A-Za-z ]{1,}(?:-[A-Za-z ]{1,}|$)" required>
+                                </div>
+                            </div>
+                            <label for="addrLine"> Address </label>
+                            <input type="text" name="addrLine" id="addrLine" class="inputBoxLong contactInput" autocomplete="address-line1" placeholder="123 Sample Street" required>
+                            <div class="groupedInputs">
+                                <div>
+                                    <label for="country"> Country </label>
+                                    <input type="text" name="country" id="country" class="contactInput" autocomplete="country" pattern="[A-Za-z ]{2,}" placeholder="Country" required>
+                                </div>
+                                <div>
+                                    <label for="city"> City </label>
+                                    <input type="text" name="city" id="city" class="contactInput" autocomplete="address-level2"  pattern="[A-Za-z ]{2,}" placeholder="City" required>
+                                </div>
+                                <div id="stateDiv">
+                                    <label for="state"> State </label>
+                                    <select name="state" name="state" id="state" class="flexrowShort" autocomplete="address-level1" required>
+                                        <option value="alabama"> AL </option>
+                                        <option value="alaska"> AK </option>
+                                        <option value="arizona"> AZ </option>
+                                        <option value="arkansas"> AR </option>
+                                        <option value="california"> CA </option>
+                                        <option value="colorado"> CO </option>
+                                        <option value="connecticut"> CT </option>
+                                        <option value="delaware"> DE </option>
+                                        <option value="florida"> FL </option>
+                                        <option value="georgia"> GA </option>
+                                        <option value="hawaii"> HI </option>
+                                        <option value="idaho"> ID </option>
+                                        <option value="illinois"> IL </option>
+                                        <option value="indiana"> IN </option>
+                                        <option value="iowa"> IA </option>
+                                        <option value="kansas"> KS </option>
+                                        <option value="kentucky"> KY </option>
+                                        <option value="louisiana"> LA </option>
+                                        <option value="maine"> ME </option>
+                                        <option value="maryland"> MD </option>
+                                        <option value="massachusetts"> MA </option>
+                                        <option value="michigan"> MI </option>
+                                        <option value="minnesota"> MN </option>
+                                        <option value="mississippi"> MS </option>
+                                        <option value="missouri"> MO </option>
+                                        <option value="montana"> MT </option>
+                                        <option value="nebraska"> NE </option>
+                                        <option value="nevada"> NV </option>
+                                        <option value="newHampshire"> NH </option>
+                                        <option value="newJersey"> NJ </option>
+                                        <option value="newMexico"> NM </option>
+                                        <option value="newYork"> NY </option>
+                                        <option value="northCarolina"> NC </option>
+                                        <option value="northDakota"> ND </option>
+                                        <option value="ohio"> OH </option>
+                                        <option value="oklahoma"> OK </option>
+                                        <option value="oregon"> OR </option>
+                                        <option value="pennsylvania"> PA </option>
+                                        <option value="rhodeIsland"> RI </option>
+                                        <option value="southCarolina"> SC </option>
+                                        <option value="southDakota"> SD </option>
+                                        <option value="tennessee"> TN </option>
+                                        <option value="texas"> TX </option>
+                                        <option value="utah"> UT </option>
+                                        <option value="vermont"> VT </option>
+                                        <option value="virginia"> VA </option>
+                                        <option value="washington"> WA </option>
+                                        <option value="westVirginia"> WV </option>
+                                        <option value="wisconsin"> WI </option>
+                                        <option value="wyoming"> WY </option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="zip"> Zip </label>
+                                    <input type="num" name="zip" id="zip" class="flexrowShort contactInput" maxlength="5" autocomplete="postal-code" placeholder="12345" pattern="[0-9]{5}" data-message="Must be 5 digits" required>
+                                </div>
+                            </div>
+                        </fieldset>
+                        <fieldset id="contactInfo" class="formFieldset">
+                            <legend> Contact Information </legend>
+                            <label for="email"> Email </label>
+                            <input type="email" name="email" id="email" class="inputBoxMedium contactInput" autocomplete="email" placeholder="sample@email.com" pattern="[A-Za-z._%+\-]+@[A-Za-z0-9.\-]+\.[a-zA-Z]{2,}$" required>
+
+                            <label for="phone"> Phone Number </label>
+                            <input type="tel" name="phone" id="phone" class="inputBoxMedium contactInput" autocomplete="tel" placeholder="1-444-555-6789" pattern="1-{1}[0-9]{3}-{1}[0-9]{3}-{1}[0-9]{4}" maxlength="14" required>
+                        </fieldset>
+                        <button id="submitButton" class="rectangleButton focusButtonEffect"> Complete Order </button>
+                    </form>
+                    <div id="orderSummary">
+                        <h3> Order Summary </h3>
+                        <div id="orderDetails">
+                            <fieldset>
+                                <legend> Order </legend>
+                            </fieldset>
+                            <fieldset>
+                                <legend> Special Notes/Delivery Instructions </legend>
+                                <input type="textarea" id="specialNotes">
+                            </fieldset>
+                        </div>
+                    </div>
                 </div>
-            </dialog>
+            </div>
         </main>
         <footer id="footer">
             <p> This is a fake website made for a Harper College final </p>
