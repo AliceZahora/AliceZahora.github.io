@@ -530,8 +530,8 @@ function calculatePrices()
 
     //set totals for sidecart and checkout
     subtotal[0].innerHTML = sub.toFixed(2);
-    tax[0].innerHTML = ((Math.round((.10 * parseFloat(sub + delivery.innerHTML)) * 100))/100).toFixed(2);
-    total[0].innerHTML = "$ " + ((Math.round((sub + parseFloat(delivery.innerHTML) + parseFloat(tax.innerHTML)) * 100))/100).toFixed(2);
+    tax[0].innerHTML = ((Math.round((.10 * parseFloat(sub + delivery[0].innerHTML)) * 100))/100).toFixed(2);
+    total[0].innerHTML = "$ " + ((Math.round((sub + parseFloat(delivery[0].innerHTML) + parseFloat(tax[0].innerHTML)) * 100))/100).toFixed(2);
 }
 function deleteItem()
 {
