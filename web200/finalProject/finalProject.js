@@ -530,11 +530,8 @@ function calculatePrices()
 
     //set totals for sidecart and checkout
     subtotal[0].innerHTML = sub.toFixed(2);
-    subtotal[1].innerHTML = subtotal[0].innerHTML;
     tax[0].innerHTML = ((Math.round((.10 * parseFloat(sub + delivery.innerHTML)) * 100))/100).toFixed(2);
-    tax[1].innerHTML = tax[0].innerHTML;
     total[0].innerHTML = "$ " + ((Math.round((sub + parseFloat(delivery.innerHTML) + parseFloat(tax.innerHTML)) * 100))/100).toFixed(2);
-    total[1].innerHTML = total[0].innerHTML
 }
 function deleteItem()
 {
@@ -629,6 +626,11 @@ function triggerCheckout()
         if (!Object.hasOwn(cart, item)) continue;
         createCartItem(cart[item], orderSummaryItems);
     }
+
+    //output price summary
+    subtotal[1].innerHTML = subtotal[0].innerHTML;
+    tax[1].innerHTML = tax[0].innerHTML;
+    total[1].innerHTML = total[0].innerHTML
 }
 //add event listeners to order form
 function setupOrderForm()
