@@ -41,10 +41,14 @@ const addToCart = document.getElementById("addToCart");
 const buildForm = document.getElementById("buildForm");
 const sidecart = document.getElementById("sidecart");
 const allCartItems = document.getElementById("allCartItems");
-const subtotal = document.getElementById("subtotalAmount");
-const delivery = document.getElementById("deliveryAmount");
-const tax = document.getElementById("taxAmount");
-const total = document.getElementById("totalAmount");
+const subtotal = [document.getElementById("subtotalAmount"),
+                  document.getElementById("subtotalAmountFinal")];
+const delivery = [document.getElementById("deliveryAmount"),
+                  document.getElementById("deliveryAmountFinal")];
+const tax = [document.getElementById("taxAmount"),
+                  document.getElementById("taxAmountFinal")];
+const total = [document.getElementById("totalAmount"),
+                  document.getElementById("totalAmountFinal")];
 const emptyCart = document.getElementById("emptyCart");
 const checkoutButton = document.getElementById("checkoutButton");
 
@@ -524,9 +528,13 @@ function calculatePrices()
         sub += Math.round(((cart[item].price) * cart[item].qty) * 100)/100;
     }
 
-    subtotal.innerHTML = sub.toFixed(2);
-    tax.innerHTML = ((Math.round((.10 * parseFloat(sub + delivery.innerHTML)) * 100))/100).toFixed(2);
-    total.innerHTML = "$ " + ((Math.round((sub + parseFloat(delivery.innerHTML) + parseFloat(tax.innerHTML)) * 100))/100).toFixed(2);
+    //set totals for sidecart and checkout
+    subtotal[0].innerHTML = sub.toFixed(2);
+    subtotal[1].innerHTML = subtotal[0].innerHTML;
+    tax[0].innerHTML = ((Math.round((.10 * parseFloat(sub + delivery.innerHTML)) * 100))/100).toFixed(2);
+    tax[1].innerHTML = tax[0].innerHTML;
+    total[0].innerHTML = "$ " + ((Math.round((sub + parseFloat(delivery.innerHTML) + parseFloat(tax.innerHTML)) * 100))/100).toFixed(2);
+    total[1].innerHTML = total[0].innerHTML
 }
 function deleteItem()
 {
