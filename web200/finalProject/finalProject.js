@@ -480,7 +480,7 @@ function createCartItem(item, container)
     pizzaQty.type = "number";
     pizzaQty.min = "1";
     pizzaQty.max = "99";
-    pizzaQty.value = "1";
+    pizzaQty.value = item.qty;
     pizzaQty.classList.add("pizzaQty");
     pizzaQty.myParam = cartItem.id;
     pizzaQty.addEventListener("change", changeQty);
