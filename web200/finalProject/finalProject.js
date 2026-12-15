@@ -392,7 +392,7 @@ function triggerCart()
         emptyCart.style.display = "none";
 
         //add pizza to sidecart output
-        createCartItem(customPizza);
+        createCartItem(customPizza, allCartItems);
         calculatePrices();
 
         //reset input fields
@@ -416,13 +416,13 @@ function triggerCart()
         window.scrollTo(0,0);
     }
 }
-function createCartItem(item)
+function createCartItem(item, container)
 {
     let cartItem = document.createElement("div");
     cartItem.id = "cartItem" + (idNumber);
     cartItem.classList.add("cartItem");
 
-    //add pizza object to cart array with id of html element
+    //add pizza object to cart dictionary with id of html element
     cart[cartItem.id] = customPizza;
 
     //add image of pizza div
@@ -502,7 +502,7 @@ function createCartItem(item)
     cartItem.appendChild(deleteAndPrice);
 
     //append item card to cart div
-    allCartItems.appendChild(cartItem);
+    container.appendChild(cartItem);
 
     idNumber++;
 }
@@ -599,12 +599,19 @@ function triggerCheckout()
 {
     const buildPage = document.getElementById("buildPage");
     const checkoutPage = document.getElementById("checkoutPage");
+    const orderSummaryItems = document.getElementById("orderSummaryItems");
 
     setupOrderForm();
 
     buildPage.style.display = "none";
     sidecart.close();
     checkoutPage.style.display = "flex";
+
+    //output each item in cart in order summary
+    for (const item in cart) {
+        if (!Object.hasOwn(cart, item)) continue;
+        createCartItem(cart[item], orderSummaryItems);
+    }
 }
 //add event listeners to order form
 function setupOrderForm()
@@ -612,7 +619,7 @@ function setupOrderForm()
     let phone = document.getElementById("phone");
     let country = document.getElementById("country");
     let zip = document.getElementById("zip");
-    let form = document.getElementById("fullForm");
+    let form = document.getElementById("contactForm");
 
     phone.addEventListener("keydown", editInput);
     country.addEventListener("blur", checkStateView);

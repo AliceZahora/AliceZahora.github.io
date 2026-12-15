@@ -168,11 +168,32 @@ legend:has(+ label :required)::after {
     background-color: white;
     font-size: x-large;
 }
-#allCartItems {
+#allCartItems, #orderSummaryItems {
     display: flex;
     flex-direction: column;
     margin-top: 5%;
     gap: 1vh;
+}
+#orderDetails {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    overflow: hidden;
+    gap: 3vh;
+}
+#summaryFieldset {
+    flex: 3;
+    overflow-y: scroll;
+}
+#notesFieldset {
+    flex: 1;
+}
+#specialNotes {
+    height: 100%;
+    width: 100%;
+}
+#orderSummaryItems {
+    height: 90%;
 }
 #cartSummary {
     margin-top: auto;
@@ -410,22 +431,23 @@ legend:has(+ label :required)::after {
     flex: 1;
 }
 #orderSummary {
+    position: relative;
     display: flex;
     flex-direction: column;
     height: 70vh;
     gap: 5%;
 }
-#fullForm label:has(+ :required)::after {
+#contactForm label:has(+ :required)::after {
     content: "*";
     color: red;
 }
-#fullForm label {
+#contactForm label {
     width: fit-content;
 }
-#fullForm legend, #orderSummary legend {
+#contactForm legend, #orderSummary legend {
     font-weight: bold;
 }
-#fullForm {
+#contactForm {
     position: relative;
     height: 70vh;
     gap: 5%;
@@ -450,6 +472,7 @@ legend:has(+ label :required)::after {
     width: 10vw;
     height: 5vh;
     font-size: 100%;
+    margin-top: 3vh;
 }
 .contactInput:focus {
     background-color: aliceblue;
