@@ -58,7 +58,7 @@ let toppingCount = 0;
 //create pizza base for customer
 let customPizza = new Pizza();
 let customToppings = new Toppings();
-let idNumber = 0;
+let itemCount = 0;
 
 customPizza.changeOne("toppings", customToppings);
 
@@ -433,14 +433,14 @@ function triggerCart()
 function createCartItem(item, container, type)
 {
     let cartItem = document.createElement("div");
-    let cartItemID = "cartItem" + (idNumber);
+    let sku = "cartItem" + (itemCount);
     cartItem.classList.add("cartItem");
 
     //only add pizza to array if this is the inital cart, not final order cart
     if(type == "cartPizzaQty")
     {
        //add pizza object to cart dictionary with id of html element
-        cart[cartItemID] = customPizza;
+        cart[sku] = customPizza;
     }
 
     //add image of pizza div
@@ -481,13 +481,13 @@ function createCartItem(item, container, type)
 
     //create number input for quantity
     let pizzaQty = document.createElement("input");
-    pizzaQty.id = type + idNumber;
+    pizzaQty.id = type + itemCount;
     pizzaQty.type = "number";
     pizzaQty.min = "1";
     pizzaQty.max = "99";
     pizzaQty.value = item.qty;
     pizzaQty.classList.add("pizzaQty");
-    pizzaQty.myParam = cartItemID;
+    pizzaQty.myParam = sku;
     pizzaQty.addEventListener("change", changeQty);
 
     //append children to container div
@@ -503,7 +503,7 @@ function createCartItem(item, container, type)
     let deletePizza = document.createElement("button");
     deletePizza.classList.add("deletePizza");
     deletePizza.innerHTML = "X";
-    deletePizza.myParam = cartItemID;
+    deletePizza.myParam = sku;
     deletePizza.addEventListener("click", deleteItem);
 
     //create price element and set it to object - price
@@ -522,7 +522,7 @@ function createCartItem(item, container, type)
     //append item card to cart div
     container.appendChild(cartItem);
 
-    idNumber++;
+    itemCount++;
 }
 function calculatePrices()
 {
@@ -541,13 +541,13 @@ function calculatePrices()
 function deleteItem()
 {
     //id of item this delete is associated with
-    let itemId = event.currentTarget.myParam;
+    let skuNum = event.currentTarget.myParam;
 
     //remove pizza from cart
-    delete cart[itemId];
+    delete cart[skuNum];
 
     //delete element from DOM
-    document.getElementById(itemId).remove();
+    document.getElementById(skuNum).remove();
 
     //if cart is empty, display overlay
     if(allCartItems.children.length == 0)
@@ -563,9 +563,9 @@ function deleteItem()
 function changeQty()
 {
     //id of item this qty input is associated with
-    let itemId = event.currentTarget.myParam;
+    let skuNum = event.currentTarget.myParam;
 
-    cart[itemId].qty = event.currentTarget.value;
+    cart[skuNum].qty = event.currentTarget.value;
 
     console.log(cart);
 
@@ -625,6 +625,9 @@ function triggerCheckout()
     buildPage.style.display = "none";
     sidecart.close();
     checkoutPage.style.display = "flex";
+
+    //reset item count because re-outputting items from before
+    itemCount = 0;
 
     //output each item in cart in order summary
     for (const item in cart) {
