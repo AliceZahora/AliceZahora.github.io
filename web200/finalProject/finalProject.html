@@ -69,7 +69,7 @@
                         <h2 id="buildHeader" class="h2"> BUILD YOUR PIZZA </h2>
                         <button type="button" id="openStatus" class="rectangleButton focusButtonEffect"> See Pizza While Building </button>
                     </div>
-                    <form method="post" id="buildForm">
+                    <form id="buildForm">
                         <fieldset id="sizeField" class="buildField">
                             <legend id="sizeLegend" class="buildLegend"> SIZE </legend>
                         </fieldset>
@@ -226,7 +226,6 @@
                             <label for="phone"> Phone Number </label>
                             <input type="tel" name="phone" id="phone" class="inputBoxMedium contactInput" autocomplete="tel" placeholder="1-444-555-6789" pattern="1-{1}[0-9]{3}-{1}[0-9]{3}-{1}[0-9]{4}" maxlength="14" required>
                         </fieldset>
-                        <button id="submitButton" class="rectangleButton focusButtonEffect"> Complete Order </button>
                     </form>
                     <div id="orderSummary">
                         <h3> Order Summary </h3>
@@ -260,6 +259,7 @@
                         </div>
                     </div>
                 </div>
+                <button type="submit" form="contactForm" id="submitButton" class="rectangleButton focusButtonEffect"> Complete Order </button>
             </div>
         </main>
         <footer id="footer">

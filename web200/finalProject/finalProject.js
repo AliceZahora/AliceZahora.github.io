@@ -708,5 +708,5 @@ async function submitSuccess()
     };
 
     console.log(order);
-    await new Promise(r => setTimeout(r, 5000));
+    event.preventDefault();
 }
