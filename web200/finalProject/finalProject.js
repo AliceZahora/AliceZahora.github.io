@@ -699,9 +699,9 @@ function submitSuccess()
         if (!Object.hasOwn(contactForm, field)) continue;
         if (field.type == "button") continue;
 
-        const userInput = contactForm[field].value;
+        const userInput = contactForm[field];
 
-        customer[field.name] = userInput;
+        customer[field] = userInput;
     }
 
     //order object with all order details (customer + cart)
