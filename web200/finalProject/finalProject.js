@@ -406,7 +406,7 @@ function triggerCart()
         emptyCart.style.display = "none";
 
         //add pizza to sidecart output
-        createCartItem(customPizza, allCartItems,  "cartPizzaQty");
+        createCartItems(customPizza, allCartItems,  "cartPizzaQty");
         calculatePrices();
 
         //reset input fields
@@ -430,7 +430,7 @@ function triggerCart()
         window.scrollTo(0,0);
     }
 }
-function createCartItem(item, container, type)
+function createCartItems(item, container, type)
 {
     let cartItem = document.createElement("div");
     let sku = "cartItem" + (itemCount);
@@ -554,11 +554,9 @@ function deleteItem()
     {
         emptyCart.style.display = "flex";
     }
-    else
-    {
-        //update prices to match current cart
-        calculatePrices();
-    }
+
+    //update prices to match current cart
+    calculatePrices();
 }
 function changeQty()
 {
@@ -566,8 +564,6 @@ function changeQty()
     let skuNum = event.currentTarget.myParam;
 
     cart[skuNum].qty = event.currentTarget.value;
-
-    console.log(cart);
 
     calculatePrices();
 }
@@ -632,7 +628,7 @@ function triggerCheckout()
     //output each item in cart in order summary
     for (const item in cart) {
         if (!Object.hasOwn(cart, item)) continue;
-        createCartItem(cart[item], orderSummaryItems, "finalPizzaQty");
+        createCartItems(cart[item], orderSummaryItems, "finalPizzaQty");
     }
 
     //output price summary
