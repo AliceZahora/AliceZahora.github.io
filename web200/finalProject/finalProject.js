@@ -533,15 +533,19 @@ function calculatePrices()
         sub += Math.round(((cart[item].price) * cart[item].qty) * 100)/100;
     }
 
-    //set totals for sidecart
-    subtotal[0].innerHTML = sub.toFixed(2);
-    tax[0].innerHTML = ((Math.round((.10 * parseFloat(sub + delivery[0].innerHTML)) * 100))/100).toFixed(2);
-    total[0].innerHTML = "$ " + ((Math.round((sub + parseFloat(delivery[0].innerHTML) + parseFloat(tax[0].innerHTML)) * 100))/100).toFixed(2);
+    let subtotalAmount = sub.toFixed(2);
+    let taxAmount = ((Math.round((.10 * parseFloat(sub + delivery[0].innerHTML)) * 100))/100).toFixed(2);
+    let totalAmount = "$ " + ((Math.round((sub + parseFloat(delivery[0].innerHTML) + parseFloat(tax[0].innerHTML)) * 100))/100).toFixed(2);
 
     //set totals for sidecart
-    subtotal[1].innerHTML = subtotal[0].innerHTML;
-    tax[1].innerHTML = tax[0].innerHTML;
-    total[1].innerHTML = total[0].innerHTML
+    subtotal[0].innerHTML = subtotalAmount;
+    tax[0].innerHTML = taxAmount;
+    total[0].innerHTML = totalAmount;
+
+    //set totals for checkout
+    subtotal[1].innerHTML = subtotalAmount;
+    tax[1].innerHTML = taxAmount;
+    total[1].innerHTML = totalAmount;
 }
 function deleteItem()
 {
