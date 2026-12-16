@@ -707,5 +707,6 @@ function submitSuccess()
         customerInfo: customer
     };
 
-    alert(order);
+    console.log(order);
+    alert("hi");
 }
