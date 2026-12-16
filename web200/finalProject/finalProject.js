@@ -698,6 +698,8 @@ function submitSuccess()
 
     for(let i = 0; i!= contactElements.length; i++)
     {
+        if(element.type == "button") continue;
+        
         let element = contactElements[i];
         customer[element.name] = element.value;
     }
