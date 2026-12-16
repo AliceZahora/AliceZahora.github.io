@@ -529,12 +529,12 @@ function calculatePrices()
 
     let subtotalAmount = sub.toFixed(2);
     let taxAmount = ((Math.round((.10 * parseFloat(sub + delivery.innerHTML)) * 100))/100).toFixed(2);
-    let totalAmount = "$ " + ((Math.round((sub + parseFloat(delivery.innerHTML) + parseFloat(tax.innerHTML)) * 100))/100).toFixed(2);
+    let totalAmount = ((Math.round((sub + parseFloat(delivery.innerHTML) + parseFloat(tax.innerHTML)) * 100))/100).toFixed(2);
 
     //set totals for sidecart
     subtotal.innerHTML = subtotalAmount;
     tax.innerHTML = taxAmount;
-    total.innerHTML = totalAmount;
+    total.innerHTML = "$ " + totalAmount;
 }
 function deleteItem()
 {
