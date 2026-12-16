@@ -695,10 +695,8 @@ function submitSuccess()
     //customer object with customer details from form
     let customer = {};
 
-    for (const field of contactForm.elements) {
+    for (const [field, userInput] of contactForm.elements) {
         if (field.type == "button") continue;
-
-        const userInput = contactForm[field];
 
         customer[field] = userInput;
     }
