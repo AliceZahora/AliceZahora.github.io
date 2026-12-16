@@ -51,6 +51,7 @@ const total = [document.getElementById("totalAmount"),
                   document.getElementById("totalAmountFinal")];
 const emptyCart = document.getElementById("emptyCart");
 const checkoutButton = document.getElementById("checkoutButton");
+const contactForm = document.getElementById("contactForm");
 
 let cart = {};
 let toppingCount = 0;
@@ -638,13 +639,12 @@ function setupOrderForm()
     let phone = document.getElementById("phone");
     let country = document.getElementById("country");
     let zip = document.getElementById("zip");
-    let form = document.getElementById("contactForm");
 
     phone.addEventListener("keydown", editInput);
     country.addEventListener("blur", checkStateView);
     zip.addEventListener("input", checkInput);
 
-    form.addEventListener("submit", submitSuccess);
+    contactForm.addEventListener("submit", submitSuccess);
 }
 //validate input
 function checkInput()
@@ -687,7 +687,25 @@ function editInput()
         input.value += "-";
     }
 }
+//function for final order submission
 function submitSuccess()
 {
-    alert("Order Confirmed");
+    //customer object with customer details from form
+    let customer = {};
+
+    for (const field in contactForm) {
+        if (!Object.hasOwn(contactForm, field)) continue;
+
+        const userInput = contactForm[field];
+
+        customer[field] = userInput;
+    }
+
+    //order object with all order details (customer + cart)
+    let order = {
+        finalCart: cart,
+        customerInfo: customer
+    };
+
+    alert(order);
 }
