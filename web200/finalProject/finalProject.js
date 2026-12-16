@@ -548,7 +548,17 @@ function deleteItem()
     //if cart is empty, display overlay
     if(allCartItems.children.length == 0)
     {
-        emptyCart.style.display = "flex";
+        //if currently in sidecart
+        if(sidecart.style.display != "none")
+        {
+            emptyCart.style.display = "flex";
+        }
+        //if currently in final order page, empty cart should take you back to build
+        //(can't buy zero items)
+        else
+        {
+            location.reload();
+        }
     }
 
     //update prices to match current cart
@@ -611,7 +621,6 @@ function triggerCheckout()
     const buildPage = document.getElementById("buildPage");
     const checkoutPage = document.getElementById("checkoutPage");
     const summaryFieldset = document.getElementById("summaryFieldset");
-    const orderSummaryItems = document.getElementById("orderSummaryItems");
     const cartSummary = document.getElementById("cartSummary");
 
     setupOrderForm();
@@ -623,7 +632,6 @@ function triggerCheckout()
     //copy sidecart to order summary
     summaryFieldset.appendChild(allCartItems);
     summaryFieldset.appendChild(cartSummary);
-
 }
 //add event listeners to order form
 function setupOrderForm()
