@@ -48,6 +48,7 @@ const total = document.getElementById("totalAmount");
 const emptyCart = document.getElementById("emptyCart");
 const checkoutButton = document.getElementById("checkoutButton");
 const contactForm = document.getElementById("contactForm");
+const buildPage = document.getElementById("buildPage");
 
 let cart = {};
 let toppingCount = 0;
@@ -407,6 +408,7 @@ function triggerCart()
 
         //reset input fields
         buildForm.reset();
+
         sidecart.showModal();
 
         //reset variables to prepare for another pizza
@@ -548,8 +550,8 @@ function deleteItem()
     //if cart is empty, display overlay
     if(allCartItems.children.length == 0)
     {
-        //if currently in sidecart
-        if(sidecart.style.display != "none")
+        //if currently on build page
+        if(buildPage.style.display != "none")
         {
             emptyCart.style.display = "flex";
         }
@@ -618,7 +620,6 @@ function processInput()
 //hide buildPage and sidecart, show checkout page
 function triggerCheckout()
 {
-    const buildPage = document.getElementById("buildPage");
     const checkoutPage = document.getElementById("checkoutPage");
     const summaryFieldset = document.getElementById("summaryFieldset");
     const cartSummary = document.getElementById("cartSummary");
