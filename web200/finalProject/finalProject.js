@@ -547,7 +547,7 @@ function deleteItem()
     delete cart[skuNum];
 
     //delete element from DOM
-    currentTarget.closest(".cartItem").remove();
+    event.currentTarget.closest(".cartItem").remove();
 
     //if cart is empty, display overlay
     if(allCartItems.children.length == 0)
