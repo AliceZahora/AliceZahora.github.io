@@ -697,7 +697,7 @@ function submitSuccess()
 
     for (const field in contactForm) {
         if (!Object.hasOwn(contactForm, field)) continue;
-        if (field.type == "fieldset" || field.type == "button") continue;
+        if (field.type == "button") continue;
 
         const userInput = contactForm[field].value;
 
