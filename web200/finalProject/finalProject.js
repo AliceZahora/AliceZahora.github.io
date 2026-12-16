@@ -436,8 +436,12 @@ function createCartItem(item, container, type)
     let cartItemID = "cartItem" + (idNumber);
     cartItem.classList.add("cartItem");
 
-    //add pizza object to cart dictionary with id of html element
-    cart[cartItemID] = customPizza;
+    //only add pizza to array if this is the inital cart, not final order cart
+    if(type == "cartPizzaQty")
+    {
+       //add pizza object to cart dictionary with id of html element
+        cart[cartItemID] = customPizza;
+    }
 
     //add image of pizza div
     let image = document.createElement("div");
@@ -696,11 +700,12 @@ function submitSuccess()
     let customer = {};
     let contactElements = contactForm.elements;
 
+    //store all form inputs in new customer object
     for(let i = 0; i!= contactElements.length; i++)
     {
         let element = contactElements[i];
 
-        if(element.type == "button") continue;
+        if(element.type != "input" || element.type != "selection") continue;
         customer[element.name] = element.value;
     }
 
