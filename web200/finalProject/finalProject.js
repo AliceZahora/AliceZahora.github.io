@@ -701,7 +701,7 @@ function submitSuccess()
 
         const userInput = contactForm[field].value;
 
-        customer[field].name = userInput;
+        customer[field] = userInput.name;
     }
 
     //order object with all order details (customer + cart)
