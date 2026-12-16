@@ -688,8 +688,10 @@ function editInput()
     }
 }
 //function for final order submission
-async function submitSuccess()
+function submitSuccess()
 {
+    event.preventDefault();
+
     //customer object with customer details from form
     let customer = {};
 
@@ -709,5 +711,4 @@ async function submitSuccess()
     };
 
     console.log(order);
-    event.preventDefault();
 }
