@@ -170,11 +170,14 @@ legend:has(+ label :required)::after {
 }
 #allCartItems {
     margin-top: 5%;
-}
-#allCartItems, #orderSummaryItems {
     display: flex;
     flex-direction: column;
     gap: 1vh;
+}
+#summaryFieldset #allCartItems {
+    margin-top: none;
+    max-height: 20vh;
+    overflow-y: scroll;
 }
 #orderDetails {
     display: flex;
@@ -185,10 +188,6 @@ legend:has(+ label :required)::after {
 }
 #summaryFieldset {
     flex: 3;
-}
-#orderSummaryItems {
-    max-height: 20vh;
-    overflow-y: scroll;
 }
 #notesFieldset {
     flex: 1;
@@ -261,7 +260,7 @@ legend:has(+ label :required)::after {
     height: fit-content;
     padding-bottom: 1vh;
 }
-#allCartItems .cartItem {
+#sidecart #allCartItems .cartItem {
     min-height: 20vh;
 }
 .noRadio {
@@ -278,7 +277,7 @@ legend:has(+ label :required)::after {
     margin: auto;
     margin-left: 2%;
 }
-#orderSummaryItems .pizzaImage {
+#summaryFieldset .pizzaImage {
     height: 4vw;
     width: 4vw;
 }

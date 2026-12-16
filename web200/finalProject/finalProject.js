@@ -41,14 +41,10 @@ const addToCart = document.getElementById("addToCart");
 const buildForm = document.getElementById("buildForm");
 const sidecart = document.getElementById("sidecart");
 const allCartItems = document.getElementById("allCartItems");
-const subtotal = [document.getElementById("subtotalAmount"),
-                  document.getElementById("subtotalAmountFinal")];
-const delivery = [document.getElementById("deliveryAmount"),
-                  document.getElementById("deliveryAmountFinal")];
-const tax = [document.getElementById("taxAmount"),
-                  document.getElementById("taxAmountFinal")];
-const total = [document.getElementById("totalAmount"),
-                  document.getElementById("totalAmountFinal")];
+const subtotal = document.getElementById("subtotalAmount");
+const delivery = document.getElementById("deliveryAmount");
+const tax = document.getElementById("taxAmount");
+const total = document.getElementById("totalAmount");
 const emptyCart = document.getElementById("emptyCart");
 const checkoutButton = document.getElementById("checkoutButton");
 const contactForm = document.getElementById("contactForm");
@@ -406,7 +402,7 @@ function triggerCart()
         emptyCart.style.display = "none";
 
         //add pizza to sidecart output
-        createCartItems(customPizza, allCartItems,  "cartPizzaQty");
+        createCartItems(customPizza);
         calculatePrices();
 
         //reset input fields
@@ -430,18 +426,14 @@ function triggerCart()
         window.scrollTo(0,0);
     }
 }
-function createCartItems(item, container, type)
+function createCartItems(item)
 {
     let cartItem = document.createElement("div");
-    let sku = "cartItem" + (itemCount);
+    let itemId = "cartItem" + (itemCount);
     cartItem.classList.add("cartItem");
 
-    //only add pizza to array if this is the inital cart, not final order cart
-    if(type == "cartPizzaQty")
-    {
-       //add pizza object to cart dictionary with id of html element
-        cart[sku] = customPizza;
-    }
+    //add pizza object to cart dictionary with id of html element
+    cart[itemId] = customPizza;
 
     //add image of pizza div
     let image = document.createElement("div");
@@ -481,13 +473,13 @@ function createCartItems(item, container, type)
 
     //create number input for quantity
     let pizzaQty = document.createElement("input");
-    pizzaQty.id = type + itemCount;
+    pizzaQty.id = "pizzaQty" + itemCount;
     pizzaQty.type = "number";
     pizzaQty.min = "1";
     pizzaQty.max = "99";
     pizzaQty.value = item.qty;
     pizzaQty.classList.add("pizzaQty");
-    pizzaQty.myParam = sku;
+    pizzaQty.myParam = itemId;
     pizzaQty.addEventListener("change", changeQty);
 
     //append children to container div
@@ -503,7 +495,7 @@ function createCartItems(item, container, type)
     let deletePizza = document.createElement("button");
     deletePizza.classList.add("deletePizza");
     deletePizza.innerHTML = "X";
-    deletePizza.myParam = sku;
+    deletePizza.myParam = itemId;
     deletePizza.addEventListener("click", deleteItem);
 
     //create price element and set it to object - price
@@ -520,7 +512,7 @@ function createCartItems(item, container, type)
     cartItem.appendChild(deleteAndPrice);
 
     //append item card to cart div
-    container.appendChild(cartItem);
+    allCartItems.appendChild(cartItem);
 
     itemCount++;
 }
@@ -534,26 +526,21 @@ function calculatePrices()
     }
 
     let subtotalAmount = sub.toFixed(2);
-    let taxAmount = ((Math.round((.10 * parseFloat(sub + delivery[0].innerHTML)) * 100))/100).toFixed(2);
-    let totalAmount = "$ " + ((Math.round((sub + parseFloat(delivery[0].innerHTML) + parseFloat(tax[0].innerHTML)) * 100))/100).toFixed(2);
+    let taxAmount = ((Math.round((.10 * parseFloat(sub + delivery.innerHTML)) * 100))/100).toFixed(2);
+    let totalAmount = "$ " + ((Math.round((sub + parseFloat(delivery.innerHTML) + parseFloat(tax.innerHTML)) * 100))/100).toFixed(2);
 
     //set totals for sidecart
-    subtotal[0].innerHTML = subtotalAmount;
-    tax[0].innerHTML = taxAmount;
-    total[0].innerHTML = totalAmount;
-
-    //set totals for checkout
-    subtotal[1].innerHTML = subtotalAmount;
-    tax[1].innerHTML = taxAmount;
-    total[1].innerHTML = totalAmount;
+    subtotal.innerHTML = subtotalAmount;
+    tax.innerHTML = taxAmount;
+    total.innerHTML = totalAmount;
 }
 function deleteItem()
 {
     //id of item this delete is associated with
-    let skuNum = event.currentTarget.myParam;
+    let itemId = event.currentTarget.myParam;
 
     //remove pizza from cart
-    delete cart[skuNum];
+    delete cart[itemId];
 
     //delete element from DOM
     event.currentTarget.closest(".cartItem").remove();
@@ -570,9 +557,9 @@ function deleteItem()
 function changeQty()
 {
     //sku of item this qty input is associated with
-    let skuNum = event.currentTarget.myParam;
+    let itemId = event.currentTarget.myParam;
 
-    cart[skuNum].qty = event.currentTarget.value;
+    cart[itemId].qty = event.currentTarget.value;
 
     calculatePrices();
 }
@@ -623,7 +610,9 @@ function triggerCheckout()
 {
     const buildPage = document.getElementById("buildPage");
     const checkoutPage = document.getElementById("checkoutPage");
+    const summaryFieldset = document.getElementById("summaryFieldset");
     const orderSummaryItems = document.getElementById("orderSummaryItems");
+    const cartSummary = document.getElementById("cartSummary");
 
     setupOrderForm();
 
@@ -631,14 +620,10 @@ function triggerCheckout()
     sidecart.close();
     checkoutPage.style.display = "flex";
 
-    //reset item count because re-outputting items from before
-    itemCount = 0;
+    //copy sidecart to order summary
+    summaryFieldset.appendChild(allCartItems);
+    summaryFieldset.appendChild(cartSummary);
 
-    //output each item in cart in order summary
-    for (const item in cart) {
-        if (!Object.hasOwn(cart, item)) continue;
-        createCartItems(cart[item], orderSummaryItems, "finalPizzaQty");
-    }
 }
 //add event listeners to order form
 function setupOrderForm()
