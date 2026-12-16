@@ -405,7 +405,7 @@ function triggerCart()
         emptyCart.style.display = "none";
 
         //add pizza to sidecart output
-        createCartItem(customPizza, allCartItems);
+        createCartItem(customPizza, allCartItems,  "cartPizzaQty");
         calculatePrices();
 
         //reset input fields
@@ -429,14 +429,14 @@ function triggerCart()
         window.scrollTo(0,0);
     }
 }
-function createCartItem(item, container)
+function createCartItem(item, container, type)
 {
     let cartItem = document.createElement("div");
-    cartItem.id = "cartItem" + (idNumber);
+    let cartItemID = "cartItem" + (idNumber);
     cartItem.classList.add("cartItem");
 
     //add pizza object to cart dictionary with id of html element
-    cart[cartItem.id] = customPizza;
+    cart[cartItemID] = customPizza;
 
     //add image of pizza div
     let image = document.createElement("div");
@@ -476,13 +476,13 @@ function createCartItem(item, container)
 
     //create number input for quantity
     let pizzaQty = document.createElement("input");
-    pizzaQty.id = "pizzaQty" + idNumber;
+    pizzaQty.id = type + idNumber;
     pizzaQty.type = "number";
     pizzaQty.min = "1";
     pizzaQty.max = "99";
     pizzaQty.value = item.qty;
     pizzaQty.classList.add("pizzaQty");
-    pizzaQty.myParam = cartItem.id;
+    pizzaQty.myParam = cartItemID;
     pizzaQty.addEventListener("change", changeQty);
 
     //append children to container div
@@ -498,7 +498,7 @@ function createCartItem(item, container)
     let deletePizza = document.createElement("button");
     deletePizza.classList.add("deletePizza");
     deletePizza.innerHTML = "X";
-    deletePizza.myParam = cartItem.id;
+    deletePizza.myParam = cartItemID;
     deletePizza.addEventListener("click", deleteItem);
 
     //create price element and set it to object - price
@@ -624,7 +624,7 @@ function triggerCheckout()
     //output each item in cart in order summary
     for (const item in cart) {
         if (!Object.hasOwn(cart, item)) continue;
-        createCartItem(cart[item], orderSummaryItems);
+        createCartItem(cart[item], orderSummaryItems, "finalPizzaQty");
     }
 
     //output price summary
