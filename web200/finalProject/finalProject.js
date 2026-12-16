@@ -694,15 +694,12 @@ function submitSuccess()
 
     //customer object with customer details from form
     let customer = {};
-
     let contactElements = contactForm.elements;
 
-    for (const field of contactElements) {
-        if (field.type == "button") continue;
-
-        let userInput = contactElements[field];
-        
-        customer[field] = userInput;
+    for(let i = 0; i!= contactElements.length; i++)
+    {
+        let element = contactElements[i];
+        customer[element.name] = element.value;
     }
 
     //order object with all order details (customer + cart)
