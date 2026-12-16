@@ -226,18 +226,16 @@
                             <label for="phone"> Phone Number </label>
                             <input type="tel" name="phone" id="phone" class="inputBoxMedium contactInput" autocomplete="tel" placeholder="1-444-555-6789" pattern="1-{1}[0-9]{3}-{1}[0-9]{3}-{1}[0-9]{4}" maxlength="14" required>
                         </fieldset>
+                        <fieldset id="notesFieldset" class="formFieldset">
+                            <legend> Special Notes/Delivery Instructions </legend>
+                            <textarea id="specialNotes"></textarea>
+                        </fieldset>
                     </form>
                     <div id="orderSummary">
                         <h3> Order Summary </h3>
-                        <div id="orderDetails">
-                            <fieldset id="summaryFieldset">
+                        <fieldset id="summaryFieldset">
                                 <legend> Order </legend>
-                            </fieldset>
-                            <fieldset id="notesFieldset">
-                                <legend> Special Notes/Delivery Instructions </legend>
-                                <textarea id="specialNotes"></textarea>
-                            </fieldset>
-                        </div>
+                        </fieldset>
                     </div>
                 </div>
                 <button type="submit" form="contactForm" id="submitButton" class="rectangleButton focusButtonEffect"> Complete Order </button>

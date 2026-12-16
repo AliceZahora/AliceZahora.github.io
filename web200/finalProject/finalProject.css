@@ -176,21 +176,14 @@ legend:has(+ label :required)::after {
 }
 #summaryFieldset #allCartItems {
     margin-top: none;
-    max-height: 20vh;
+    height: 50%;
     overflow-y: scroll;
-}
-#orderDetails {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    min-height: fit-content;
-    gap: 3vh;
 }
 #summaryFieldset {
     flex: 3;
-}
-#notesFieldset {
-    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
 }
 #specialNotes {
     height: 100%;
@@ -464,6 +457,9 @@ legend:has(+ label :required)::after {
 }
 #personalInfo {
     flex: 2.5;
+}
+#personalInfo *, #contactInfo * {
+    margin-top: 1%;
 }
 #contactInfo {
     flex: 2;
