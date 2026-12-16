@@ -688,7 +688,7 @@ function editInput()
     }
 }
 //function for final order submission
-function submitSuccess()
+async function submitSuccess()
 {
     //customer object with customer details from form
     let customer = {};
@@ -708,5 +708,5 @@ function submitSuccess()
     };
 
     console.log(order);
-    alert("hi");
+    await new Promise(r => setTimeout(r, 5000));
 }
