@@ -533,10 +533,15 @@ function calculatePrices()
         sub += Math.round(((cart[item].price) * cart[item].qty) * 100)/100;
     }
 
-    //set totals for sidecart and checkout
+    //set totals for sidecart
     subtotal[0].innerHTML = sub.toFixed(2);
     tax[0].innerHTML = ((Math.round((.10 * parseFloat(sub + delivery[0].innerHTML)) * 100))/100).toFixed(2);
     total[0].innerHTML = "$ " + ((Math.round((sub + parseFloat(delivery[0].innerHTML) + parseFloat(tax[0].innerHTML)) * 100))/100).toFixed(2);
+
+    //set totals for sidecart
+    subtotal[1].innerHTML = subtotal[0].innerHTML;
+    tax[1].innerHTML = tax[0].innerHTML;
+    total[1].innerHTML = total[0].innerHTML
 }
 function deleteItem()
 {
@@ -560,7 +565,7 @@ function deleteItem()
 }
 function changeQty()
 {
-    //id of item this qty input is associated with
+    //sku of item this qty input is associated with
     let skuNum = event.currentTarget.myParam;
 
     cart[skuNum].qty = event.currentTarget.value;
@@ -630,11 +635,6 @@ function triggerCheckout()
         if (!Object.hasOwn(cart, item)) continue;
         createCartItems(cart[item], orderSummaryItems, "finalPizzaQty");
     }
-
-    //output price summary
-    subtotal[1].innerHTML = subtotal[0].innerHTML;
-    tax[1].innerHTML = tax[0].innerHTML;
-    total[1].innerHTML = total[0].innerHTML
 }
 //add event listeners to order form
 function setupOrderForm()
