@@ -495,6 +495,10 @@ function createCartItems(item)
                     side = "right";
                 }
             }
+            else if(toppingValue == "left")
+            {
+                image.classList.add("toppingLeft");
+            }
 
             imageString = "url('images/graphics/" + topping + "Graphic_" + side + ".webp')";
 

@@ -277,6 +277,9 @@ legend:has(+ label :required)::after {
 .toppingWhole {
     background-repeat: repeat;
 }
+.toppingLeft {
+    background-position: left;
+}
 #summaryFieldset .pizzaImage {
     height: 4vw;
     width: 4vw;
