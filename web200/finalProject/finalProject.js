@@ -483,8 +483,6 @@ function createCartItems(item)
 
             if(toppingValue == "whole")
             {
-                image.classList.add("toppingWhole");
-
                 //cheddar has special graphic for full coverage
                 if(topping == "cheddar")
                 {
@@ -493,6 +491,7 @@ function createCartItems(item)
                 }
                 else
                 {
+                    image.classList.add("toppingWhole");
                     side = "right";
                 }
             }

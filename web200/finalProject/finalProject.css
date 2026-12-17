@@ -176,7 +176,7 @@ legend:has(+ label :required)::after {
 }
 #summaryFieldset #allCartItems {
     margin-top: 0;
-    height: 40vh;
+    max-height: 40vh;
     overflow-y: scroll;
 }
 #summaryFieldset {
