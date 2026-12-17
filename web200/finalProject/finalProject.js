@@ -496,8 +496,7 @@ function createCartItems(item)
             }
 
             imageString += ".webp')";
-            alert(imageString);
-            image.style.backgroundImage = imageString;
+            image.style.backgroundImage += imageString;
         }
     }
 
