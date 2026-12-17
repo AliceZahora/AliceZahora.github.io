@@ -511,7 +511,7 @@ function createCartItems(item)
             imageArray.push(imageString);
         }
     }
-    
+
     //if there was cheddar, move it to the end of the array
     if(cheddarIndex != -1)
     {
@@ -519,6 +519,8 @@ function createCartItems(item)
         imageArray.splice(cheddarIndex, 1);
         imageArray.push(cheddarString);
     }
+
+    alert(imageArray.toString());
 
     image.style.backgroundImage = imageArray.toString();
 
