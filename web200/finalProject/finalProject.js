@@ -283,7 +283,7 @@ function setupOptions(jsonResponse)
                 let coverageDiv = document.createElement("div");
                 coverageDiv.classList.add("coverageOptions");
 
-                let possibleCoverage = ["left", "right", "full"];
+                let possibleCoverage = ["left", "right", "whole"];
                 let coverageIcons = ['<i class="fa-solid fa-circle-half-stroke coverageDetail"></i>',
                     '<i class="fa-solid fa-circle-half-stroke fa-rotate-180 coverageDetail"></i>',
                     '<i class="fa-solid fa-circle coverageDetail"></i>'
@@ -460,16 +460,40 @@ function createCartItems(item)
     //for each topping
     for (const topping in toppingsObject) {
         if (!Object.hasOwn(toppingsObject, topping)) continue;
+
+        let toppingValue = toppingsObject[topping];
+
         //ignore methods
-        if(typeof(toppingsObject[topping]) == "function") continue;
+        if(typeof(toppingValue) == "function") continue;
 
         //if topping was chosen, create list item for said topping
-        if(toppingsObject[topping] != null && toppingsObject[topping] != "")
+        if(toppingValue != null && toppingValue != "")
         {
             let listItem = document.createElement("li");
             listItem.classList.add("toppingListItem");
-            listItem.innerHTML = topping + ": " + toppingsObject[topping];
+            listItem.innerHTML = topping + ": " + toppingValue;
             toppingsList.appendChild(listItem);
+
+            image.backgroundImage += "url(images/graphics/" + topping + "Graphic";
+
+            //position toppings according to choice
+            if(toppingValue == "left")
+            {
+                image.classList.add("toppingLeft");
+            }
+            else if(toppingValue == "whole")
+            {
+                //cheddar has special graphic for full coverage
+                if(topping == "cheddar")
+                {
+                    image.backgroundImage += "Whole";
+                }
+                else {
+                    image.classList.add("toppingWhole");
+                }
+            }
+
+            image.backgroundImage += ")";
         }
     }
 

@@ -175,7 +175,7 @@ legend:has(+ label :required)::after {
     gap: 1vh;
 }
 #summaryFieldset #allCartItems {
-    margin-top: none;
+    margin-top: 0;
     height: 50%;
     overflow-y: scroll;
 }
@@ -263,12 +263,22 @@ legend:has(+ label :required)::after {
     font-size: x-large;
 }
 .pizzaImage {
-    background-color: orange;
+    background-color: rgb(255, 182, 47);
     height: 8vw;
     width: 8vw;
     border-radius: 50%;
-    margin: auto;
+    border: thick solid #ffcc79;
     margin-left: 2%;
+    margin-top: 2%;
+    background-size: contain;
+    background-position: right;
+}
+.toppingWhole {
+    background-repeat: repeat;
+}
+.toppingLeft {
+    background-repeat: no-repeat;
+    transform: scaleX(-1);
 }
 #summaryFieldset .pizzaImage {
     height: 4vw;
