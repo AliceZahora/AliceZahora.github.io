@@ -456,6 +456,7 @@ function createCartItems(item)
     toppingsList.classList.add("toppingsList");
 
     let toppingsObject = item.toppings;
+    let imageString = "";
 
     //for each topping
     for (const topping in toppingsObject) {
