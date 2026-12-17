@@ -505,8 +505,8 @@ function createCartItems(item)
 
             imageString += ".webp')";
 
-            alert(imageArray.length);
-            
+            alert(topping);
+
             //if currently cheddar topping, mark its index in the array
             cheddarIndex = (topping == "cheddar")? imageArray.length : -1;
 
