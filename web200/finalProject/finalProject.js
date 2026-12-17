@@ -731,7 +731,7 @@ async function submitSuccess()
         }
 
         let received = await response.json();
-        alert(received.json);
+        alert("Order Successfully Placed!");
     }
     //output error message
     catch(error)
@@ -740,5 +740,5 @@ async function submitSuccess()
     }
 
     //mimic submission since cannot POST with Github
-    //location.reload();
+    location.reload();
 }
