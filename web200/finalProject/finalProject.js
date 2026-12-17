@@ -487,14 +487,14 @@ function createCartItems(item)
             //position toppings according to choice
             if(toppingValue == "left")
             {
-                //image.classList.add("toppingLeft");
+                image.classList.add("toppingLeft");
             }
             else if(toppingValue == "whole")
             {
                 //cheddar has special graphic for full coverage
                 if(topping == "cheddar")
                 {
-                    //imageString += "Whole";
+                    imageString += "Whole";
                 }
                 else {
                     image.classList.add("toppingWhole");
