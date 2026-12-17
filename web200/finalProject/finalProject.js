@@ -515,12 +515,12 @@ function createCartItems(item)
     //if there was cheddar, move it to the end of the array
     if(cheddarIndex != -1)
     {
+        alert(imageArray);
         let cheddarString = imageArray[cheddarIndex];
         imageArray.splice(cheddarIndex, 1);
         imageArray.push(cheddarString);
+        alert(imageArray);
     }
-
-    alert(imageArray.toString());
 
     image.style.backgroundImage = imageArray.toString();
 
