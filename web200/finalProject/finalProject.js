@@ -374,7 +374,7 @@ function outputDetails(object, doHideNulls)
         //if value not set yet, make it empty instead of undefined
         value = (value == null)? "" : value;
 
-        //TEMPORARY FOR OUTPUTING TOPPINGS, WILL CHANGE WHEN OUTPUT
+        //ALERT: TEMPORARY FOR OUTPUTING TOPPINGS, WILL CHANGE WHEN OUTPUT
         //STYLING IS REFINED
         //////////////////////////////////////////////////////////
         if(doHideNulls)
@@ -499,6 +499,7 @@ function createCartItems(item)
             }
             else
             {
+                //ALERT: REMEMBER TO FIX THIS, ADDING CLASS DOES NOT WORK WITH MULTIPLE TOPPINGS
                 image.classList.add("toppingRight");
             }
 
@@ -508,13 +509,9 @@ function createCartItems(item)
             cheddarIndex = (topping == "cheddar")? imageArray.length : -1;
 
             imageArray.push(imageString);
-
-            console.log(imageArray);
         }
     }
-
-    alert(imageString.toString());
-
+    
     //if there was cheddar, move it to the end of the array
     if(cheddarIndex != -1)
     {
@@ -523,7 +520,7 @@ function createCartItems(item)
         imageArray.push(cheddarString);
     }
 
-    image.style.backgroundImage = imageString.toString();
+    image.style.backgroundImage = imageArray.toString();
 
     //create number input for quantity
     let pizzaQty = document.createElement("input");
