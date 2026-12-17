@@ -500,6 +500,10 @@ function createCartItems(item)
                     image.classList.add("toppingWhole");
                 }
             }
+            else
+            {
+                image.classList.add("toppingRight");
+            }
 
             imageString += ".webp')";
         }
