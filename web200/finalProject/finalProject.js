@@ -457,6 +457,10 @@ function createCartItems(item)
 
     let toppingsObject = item.toppings;
     let imageString = "";
+    let imageArray = [];
+
+    //default = no Cheddar topping
+    let cheddarIndex = -1;
 
     //for each topping
     for (const topping in toppingsObject) {
@@ -470,19 +474,12 @@ function createCartItems(item)
         //if topping was chosen, create list item for said topping
         if(toppingValue != null && toppingValue != "")
         {
-            //if there are already background graphics, use "," to combine
-            if(imageString != "")
-            {
-                imageString += ", ";
-            }
-            imageString += "url('images/graphics/";
-
             let listItem = document.createElement("li");
             listItem.classList.add("toppingListItem");
             listItem.innerHTML = topping + ": " + toppingValue;
             toppingsList.appendChild(listItem);
 
-            imageString += topping + "Graphic";
+            imageString = "url('images/graphics/" + topping + "Graphic";
 
             //position toppings according to choice
             if(toppingValue == "left")
@@ -506,10 +503,23 @@ function createCartItems(item)
             }
 
             imageString += ".webp')";
+
+            //if currently cheddar topping, mark its index in the array
+            cheddarIndex = (topping == "cheddar")? imageArray.length : -1;
+
+            imageArray.push(imageString);
         }
     }
 
-    image.style.backgroundImage = imageString;
+    //if there was cheddar, move it to the end of the array
+    if(cheddarIndex != -1)
+    {
+        let cheddarString = imageArray[cheddarIndex];
+        imageArray.splice(cheddarIndex, 1);
+        imageArray.push(cheddarString);
+    }
+
+    image.style.backgroundImage = imageString.toString();
 
     //create number input for quantity
     let pizzaQty = document.createElement("input");
