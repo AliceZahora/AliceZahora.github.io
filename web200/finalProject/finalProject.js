@@ -484,13 +484,16 @@ function createCartItems(item)
             if(toppingValue == "whole")
             {
                 image.classList.add("toppingWhole");
-                side = "right";
 
                 //cheddar has special graphic for full coverage
                 if(topping == "cheddar")
                 {
                     //if currently cheddar topping, mark its index in the array
                     cheddarIndex = imageArray.length;
+                }
+                else
+                {
+                    side = "right";
                 }
             }
 
