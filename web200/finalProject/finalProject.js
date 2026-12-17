@@ -508,6 +508,8 @@ function createCartItems(item)
             cheddarIndex = (topping == "cheddar")? imageArray.length : -1;
 
             imageArray.push(imageString);
+
+            console.log(imageArray);
         }
     }
 
