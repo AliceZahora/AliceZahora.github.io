@@ -740,5 +740,5 @@ async function submitSuccess()
     }
 
     //mimic submission since cannot POST with Github
-    location.reload();
+    //location.reload();
 }
