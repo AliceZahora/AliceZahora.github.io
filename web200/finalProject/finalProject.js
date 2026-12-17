@@ -715,13 +715,29 @@ async function submitSuccess()
     //send order to server using json and ajax
     let jsonOrder = JSON.stringify(order);
 
-    const status = await fetch({
-        method: "POST",
-        body: jsonOrder
-    });
+    //try catch structure from assign12
+    try
+    {
+        //post info to fake api to mimic real world scenario
+        const status = await fetch("https://jsonplaceholder.typicode.com/posts", {
+            method: "POST",
+            body: jsonOrder
+        });
 
-    let received = await status.json();
-    alert(received.json);
+        //throw error if fetch returns error
+        if(!fetchResponse.ok)
+        {
+            throw new Error("Error: " + fetchResponse.status);
+        }
+
+        let received = await status.json();
+        alert(received.json);
+    }
+    //output error message
+    catch(error)
+    {
+        console.error(error);
+    }
 
     //mimic submission since cannot POST with Github
     location.reload();
