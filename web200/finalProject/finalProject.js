@@ -689,10 +689,8 @@ function editInput()
     }
 }
 //function for final order submission
-function submitSuccess()
+async function submitSuccess()
 {
-    event.preventDefault();
-
     //customer object with customer details from form
     let customer = {};
     let contactElements = contactForm.elements;
@@ -712,5 +710,13 @@ function submitSuccess()
         customerInfo: customer
     };
 
-    console.log(order);
+    let jsonOrder = JSON.stringify(order);
+
+    const status = await fetch({
+        method: "POST",
+        body: jsonOrder
+    });
+
+    let received = await status.json();
+    alert(received.json);
 }
