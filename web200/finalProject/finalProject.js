@@ -474,7 +474,7 @@ function createCartItems(item)
             listItem.innerHTML = topping + ": " + toppingValue;
             toppingsList.appendChild(listItem);
 
-            image.backgroundImage += "url(images/graphics/" + topping + "Graphic";
+            image.style.backgroundImage += "url(images/graphics/" + topping + "Graphic";
 
             //position toppings according to choice
             if(toppingValue == "left")
@@ -486,14 +486,14 @@ function createCartItems(item)
                 //cheddar has special graphic for full coverage
                 if(topping == "cheddar")
                 {
-                    image.backgroundImage += "Whole";
+                    image.style.backgroundImage += "Whole";
                 }
                 else {
                     image.classList.add("toppingWhole");
                 }
             }
 
-            image.backgroundImage += ")";
+            image.style.backgroundImage += "), ";
         }
     }
 
