@@ -469,12 +469,14 @@ function createCartItems(item)
         //if topping was chosen, create list item for said topping
         if(toppingValue != null && toppingValue != "")
         {
+            let imageString = "url('images/graphics/";
+
             let listItem = document.createElement("li");
             listItem.classList.add("toppingListItem");
             listItem.innerHTML = topping + ": " + toppingValue;
             toppingsList.appendChild(listItem);
 
-            image.style.backgroundImage += "url(images/graphics/" + topping + "Graphic";
+            imageString += topping + "Graphic";
 
             //position toppings according to choice
             if(toppingValue == "left")
@@ -486,14 +488,15 @@ function createCartItems(item)
                 //cheddar has special graphic for full coverage
                 if(topping == "cheddar")
                 {
-                    image.style.backgroundImage += "Whole";
+                    imageString += "Whole";
                 }
                 else {
                     image.classList.add("toppingWhole");
                 }
             }
 
-            image.style.backgroundImage += ".webp), ";
+            imageString += ".webp'), ";
+            image.style.backgroundImage += imageString;
         }
     }
 
