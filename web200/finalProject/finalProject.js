@@ -481,7 +481,7 @@ function createCartItems(item)
 
             let side = toppingValue;
 
-            if(toppingValue = "whole")
+            if(toppingValue == "whole")
             {
                 image.classList.add("toppingWhole");
                 side = "right";
