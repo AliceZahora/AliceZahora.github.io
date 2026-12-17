@@ -719,18 +719,18 @@ async function submitSuccess()
     try
     {
         //post info to fake api to mimic real world scenario
-        const status = await fetch("https://jsonplaceholder.typicode.com/posts", {
+        const response = await fetch("https://jsonplaceholder.typicode.com/posts", {
             method: "POST",
             body: jsonOrder
         });
 
         //throw error if fetch returns error
-        if(!fetchResponse.ok)
+        if(!response.ok)
         {
-            throw new Error("Error: " + fetchResponse.status);
+            throw new Error("Error: " + response.status);
         }
 
-        let received = await status.json();
+        let received = await response.json();
         alert(received.json);
     }
     //output error message
