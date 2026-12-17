@@ -511,6 +511,8 @@ function createCartItems(item)
         }
     }
 
+    alert(imageString.toString());
+
     //if there was cheddar, move it to the end of the array
     if(cheddarIndex != -1)
     {
