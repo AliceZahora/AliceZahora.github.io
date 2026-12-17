@@ -479,37 +479,22 @@ function createCartItems(item)
             listItem.innerHTML = topping + ": " + toppingValue;
             toppingsList.appendChild(listItem);
 
-            imageString = "url('images/graphics/" + topping + "Graphic";
+            let side = toppingValue;
 
-            //position toppings according to choice
-            if(toppingValue == "left")
+            if(toppingValue = "whole")
             {
-                image.classList.add("toppingLeft");
-            }
-            else if(toppingValue == "whole")
-            {
+                image.classList.add("toppingWhole");
+                side = "right";
+
                 //cheddar has special graphic for full coverage
                 if(topping == "cheddar")
                 {
-                    imageString += "Whole";
-                }
-                else {
-                    image.classList.add("toppingWhole");
+                    //if currently cheddar topping, mark its index in the array
+                    cheddarIndex = imageArray.length;
                 }
             }
-            else
-            {
-                //ALERT: REMEMBER TO FIX THIS, ADDING CLASS DOES NOT WORK WITH MULTIPLE TOPPINGS
-                image.classList.add("toppingRight");
-            }
 
-            imageString += ".webp')";
-
-            //if currently cheddar topping, mark its index in the array
-            if(topping == "cheddar")
-            {
-                cheddarIndex = imageArray.length;
-            }
+            imageString = "url('images/graphics/" + topping + "Graphic_" + side + ".webp')";
 
             imageArray.push(imageString);
         }

@@ -176,7 +176,7 @@ legend:has(+ label :required)::after {
 }
 #summaryFieldset #allCartItems {
     margin-top: 0;
-    height: 50%;
+    height: 40vh;
     overflow-y: scroll;
 }
 #summaryFieldset {
@@ -272,16 +272,10 @@ legend:has(+ label :required)::after {
     margin-top: 2%;
     background-size: contain;
     background-position: right;
+    background-repeat: no-repeat;
 }
 .toppingWhole {
     background-repeat: repeat;
-}
-.toppingLeft {
-    background-repeat: no-repeat;
-    transform: scaleX(-1);
-}
-.toppingRight {
-    background-repeat: no-repeat;
 }
 #summaryFieldset .pizzaImage {
     height: 4vw;
