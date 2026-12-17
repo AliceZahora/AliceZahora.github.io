@@ -710,6 +710,7 @@ async function submitSuccess()
         customerInfo: customer
     };
 
+    //send order to server using json and ajax
     let jsonOrder = JSON.stringify(order);
 
     const status = await fetch({
@@ -719,4 +720,8 @@ async function submitSuccess()
 
     let received = await status.json();
     alert(received.json);
+
+    //mimic submission since cannot POST with Github
+    event.preventDefault();
+    location.reload();
 }
