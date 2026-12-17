@@ -691,6 +691,8 @@ function editInput()
 //function for final order submission
 async function submitSuccess()
 {
+    event.preventDefault();
+
     //customer object with customer details from form
     let customer = {};
     let contactElements = contactForm.elements;
@@ -722,6 +724,5 @@ async function submitSuccess()
     alert(received.json);
 
     //mimic submission since cannot POST with Github
-    event.preventDefault();
     location.reload();
 }
