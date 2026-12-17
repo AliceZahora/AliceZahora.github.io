@@ -505,10 +505,11 @@ function createCartItems(item)
 
             imageString += ".webp')";
 
-            alert(topping);
-
             //if currently cheddar topping, mark its index in the array
-            cheddarIndex = (topping == "cheddar")? imageArray.length : -1;
+            if(topping == "cheddar")
+            {
+                cheddarIndex = imageArray.length;
+            }
 
             imageArray.push(imageString);
         }
@@ -517,11 +518,9 @@ function createCartItems(item)
     //if there was cheddar, move it to the end of the array
     if(cheddarIndex != -1)
     {
-        alert(imageArray);
         let cheddarString = imageArray[cheddarIndex];
         imageArray.splice(cheddarIndex, 1);
         imageArray.push(cheddarString);
-        alert(imageArray);
     }
 
     image.style.backgroundImage = imageArray.toString();
