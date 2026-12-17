@@ -470,7 +470,12 @@ function createCartItems(item)
         //if topping was chosen, create list item for said topping
         if(toppingValue != null && toppingValue != "")
         {
-            let imageString = "url('images/graphics/";
+            //if there are already background graphics, use "," to combine
+            if(imageString != "")
+            {
+                imageString += ", ";
+            }
+            imageString += "url('images/graphics/";
 
             let listItem = document.createElement("li");
             listItem.classList.add("toppingListItem");
@@ -496,7 +501,7 @@ function createCartItems(item)
                 }
             }
 
-            imageString += ".webp'), ";
+            imageString += ".webp')";
         }
     }
 
