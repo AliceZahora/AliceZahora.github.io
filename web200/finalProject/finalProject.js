@@ -493,7 +493,7 @@ function createCartItems(item)
                 }
             }
 
-            image.style.backgroundImage += "), ";
+            image.style.backgroundImage += ".webp), ";
         }
     }
 
