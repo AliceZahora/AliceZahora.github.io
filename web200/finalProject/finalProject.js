@@ -496,9 +496,10 @@ function createCartItems(item)
             }
 
             imageString += ".webp'), ";
-            image.style.backgroundImage += imageString;
         }
     }
+
+    image.style.backgroundImage = imageString;
 
     //create number input for quantity
     let pizzaQty = document.createElement("input");
