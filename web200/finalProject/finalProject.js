@@ -556,6 +556,7 @@ function deleteItem()
         else
         {
             location.reload();
+            return;
         }
     }
 
