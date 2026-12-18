@@ -467,10 +467,12 @@ function createCartItems(item)
         let toppingImage = document.createElement("img");
         toppingImage.classList.add("toppingImage");
 
+        let sideClass = "topping_" + toppingValue;
+
         //whole is default so no extra class needed
         if(toppingValue != "whole")
         {
-            toppingImage.classList.add("topping_" + toppingValue);
+            toppingImage.classList.add(sideClass);
         }
 
         toppingImage.src = "images/graphics/" + topping + "Graphic.webp";
