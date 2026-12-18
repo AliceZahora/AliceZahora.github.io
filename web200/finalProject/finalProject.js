@@ -625,7 +625,7 @@ function processInput()
 
             alert("[name='" + input.value + "Graphic']");
             //remove topping image if topping removed
-            previewImage.querySelector("[name=" + input.value + "Graphic']")[0].remove();
+            previewImage.querySelector("[name='" + input.value + "Graphic']")[0].remove();
         }
     }
     else if(input.name.includes("Coverage"))
