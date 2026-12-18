@@ -49,6 +49,7 @@ const emptyCart = document.getElementById("emptyCart");
 const checkoutButton = document.getElementById("checkoutButton");
 const contactForm = document.getElementById("contactForm");
 const buildPage = document.getElementById("buildPage");
+const previewImage = document.getElementById("previewImage");
 
 let cart = {};
 let toppingCount = 0;
@@ -440,9 +441,9 @@ function createCartItems(item)
     //add pizza object to cart dictionary with id of html element
     cart[itemId] = customPizza;
 
-    //add image of pizza div
-    let image = document.createElement("div");
-    image.classList.add("pizzaImage");
+    //clone pizza image from preview to cart
+    let image = previewImage.cloneNode();
+    delete image.id;
     cartItem.appendChild(image);
 
     //create container for pizza name, toppings, and qty
@@ -475,25 +476,6 @@ function createCartItems(item)
             listItem.classList.add("toppingListItem");
             listItem.innerHTML = topping + ": " + toppingValue;
             toppingsList.appendChild(listItem);
-
-             //add topping image to pizza image div, adjust class for pizza side
-            let toppingImage = document.createElement("img");
-            toppingImage.classList.add("toppingImage");
-
-            //whole is default so no extra class needed
-            if(toppingValue == "left" || toppingValue == "right")
-            {
-                toppingImage.classList.add(toppingValue + "Side");
-            }
-
-            //put cheddar on bottom or it will cover everything
-            if(topping != "cheddar")
-            {
-                toppingImage.style.zIndex = "10";
-            }
-
-            toppingImage.src = "images/graphics/" + topping + "Graphic.webp";
-            image.appendChild(toppingImage);
         }
     }
 
@@ -612,6 +594,26 @@ function processInput()
             //set input topping to the coverage level retrieved above
             customToppings.changeOne(input.value, inputCoverage);
             toppingCount ++;
+
+
+            //add topping image to pizza image div, adjust class for pizza side
+            let toppingImage = document.createElement("img");
+            toppingImage.classList.add("toppingImage");
+
+            //whole is default so no extra class needed
+            if(inputCoverage == "left" || inputCoverage == "right")
+            {
+                toppingImage.classList.add(inputCoverage + "Side");
+            }
+
+            //put cheddar on bottom or it will cover everything
+            if(input.value != "cheddar")
+            {
+                toppingImage.style.zIndex = "10";
+            }
+
+            toppingImage.src = "images/graphics/" + input.value + "Graphic.webp";
+            previewImage.appendChild(toppingImage);
         }
         //if topping was deselected
         else
