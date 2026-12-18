@@ -624,7 +624,7 @@ function processInput()
             toppingCount--;
 
             //remove image if topping removed
-            previewImage.getElementsByName(input.value)[0];
+            previewImage.querySelector("[name=" + input.value + "]")[0].remove();
         }
     }
     else if(input.name.includes("Coverage"))

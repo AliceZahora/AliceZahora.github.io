@@ -130,6 +130,7 @@ legend:has(+ label :required)::after {
     grid-template-rows: 1fr 4fr 3fr;
     grid-template-columns: auto auto;
     justify-content: center;
+    align-content: center;
     height: 35vh;
     width: 20vw;
     margin-top: -35vh;
