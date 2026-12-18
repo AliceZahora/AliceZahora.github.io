@@ -289,8 +289,8 @@ legend:has(+ label :required)::after {
     clip-path: inset(0px 0px 0px 50%);
 }
 #summaryFieldset .pizzaImage {
-    height: 4vw;
-    width: 4vw;
+    height: 5vw;
+    width: 5vw;
 }
 .detailsAndNum {
     width: 15vw;
