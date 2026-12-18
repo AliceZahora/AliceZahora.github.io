@@ -456,17 +456,25 @@ function createCartItems(item)
     toppingsList.classList.add("toppingsList");
 
     let toppingsObject = item.toppings;
-    let imageString = "";
-    let imageArray = [];
-
-    //default = no Cheddar topping
-    let cheddarIndex = -1;
 
     //for each topping
     for (const topping in toppingsObject) {
         if (!Object.hasOwn(toppingsObject, topping)) continue;
 
-        let toppingValue = toppingsObject[topping];
+        const toppingValue = toppingsObject[topping];
+
+        //add topping image to pizza image div, adjust class for pizza side
+        let toppingImage = document.createElement("img");
+        toppingImage.classList.add("toppingImage");
+
+        //whole is default so no extra class needed
+        if(toppingValue != "whole")
+        {
+            toppingImage.classList.add("topping_" + toppingValue);
+        }
+
+        toppingImage.src = "images/graphics/" + topping + "Graphic.webp";
+        image.appendChild(toppingImage);
 
         //ignore methods
         if(typeof(toppingValue) == "function") continue;
@@ -478,43 +486,8 @@ function createCartItems(item)
             listItem.classList.add("toppingListItem");
             listItem.innerHTML = topping + ": " + toppingValue;
             toppingsList.appendChild(listItem);
-
-            let side = toppingValue;
-
-            if(toppingValue == "whole")
-            {
-                //cheddar has special graphic for full coverage
-                if(topping == "cheddar")
-                {
-                    //if currently cheddar topping, mark its index in the array
-                    cheddarIndex = imageArray.length;
-                }
-                else
-                {
-                    image.classList.add("toppingWhole");
-                    side = "right";
-                }
-            }
-            else if(toppingValue == "left")
-            {
-                image.classList.add("toppingLeft");
-            }
-
-            imageString = "url('images/graphics/" + topping + "Graphic_" + side + ".webp')";
-
-            imageArray.push(imageString);
         }
     }
-
-    //if there was cheddar, move it to the end of the array
-    if(cheddarIndex != -1)
-    {
-        let cheddarString = imageArray[cheddarIndex];
-        imageArray.splice(cheddarIndex, 1);
-        imageArray.push(cheddarString);
-    }
-
-    image.style.backgroundImage = imageArray.toString();
 
     //create number input for quantity
     let pizzaQty = document.createElement("input");

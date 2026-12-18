@@ -273,12 +273,17 @@ legend:has(+ label :required)::after {
     background-size: contain;
     background-position: right;
     background-repeat: no-repeat;
+    overflow: hidden;
 }
-.toppingWhole {
-    background-repeat: repeat;
+.toppingImage {
+    width: 100%;
+    height: 100%;
 }
-.toppingLeft {
-    background-position: left;
+.topping_left {
+    clip-path: inset(0px 50% 0px 0px);
+}
+.topping_right {
+    clip-path: inset(0px 0px 0px 50%);
 }
 #summaryFieldset .pizzaImage {
     height: 4vw;
