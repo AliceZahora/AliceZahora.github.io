@@ -462,6 +462,8 @@ function createCartItems(item)
         if (!Object.hasOwn(toppingsObject, topping)) continue;
 
         const toppingValue = toppingsObject[topping];
+        //ignore methods
+        if(typeof(toppingValue) == "function") continue;
 
         //add topping image to pizza image div, adjust class for pizza side
         let toppingImage = document.createElement("img");
@@ -475,9 +477,6 @@ function createCartItems(item)
 
         toppingImage.src = "images/graphics/" + topping + "Graphic.webp";
         image.appendChild(toppingImage);
-
-        //ignore methods
-        if(typeof(toppingValue) == "function") continue;
 
         //if topping was chosen, create list item for said topping
         if(toppingValue != null && toppingValue != "")
