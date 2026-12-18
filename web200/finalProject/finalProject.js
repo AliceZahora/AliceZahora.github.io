@@ -599,6 +599,7 @@ function processInput()
             //add topping image to pizza image div, adjust class for pizza side
             let toppingImage = document.createElement("img");
             toppingImage.classList.add("toppingImage");
+            toppingImage.name = input.value;
 
             //whole is default so no extra class needed
             if(inputCoverage == "left" || inputCoverage == "right")
@@ -621,6 +622,9 @@ function processInput()
             //unset topping in object
             customToppings.changeOne(input.value, "");
             toppingCount--;
+
+            //remove image if topping removed
+            previewImage.getElementsByName(input.value)[0];
         }
     }
     else if(input.name.includes("Coverage"))
