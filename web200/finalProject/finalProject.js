@@ -137,6 +137,9 @@ function Pizza(premade = false, name, size, sauce, crust, cheese, toppingsObject
             this.name = (this.crust == "cheesy bread" || this.crust == "deep-dish")? this.size + " " + this.crust : this.size;
             this.name += " pizza";
         }
+
+        //title case
+        this.name = this.name.charAt(0).toUpperCase() + this.name.slice(1);
     }
 
     this.premade = premade;
