@@ -279,10 +279,10 @@ legend:has(+ label :required)::after {
     width: 100%;
     height: 100%;
 }
-.topping_left {
+.leftSide {
     clip-path: inset(0px 50% 0px 0px);
 }
-.topping_right {
+.rightSide {
     clip-path: inset(0px 0px 0px 50%);
 }
 #summaryFieldset .pizzaImage {
