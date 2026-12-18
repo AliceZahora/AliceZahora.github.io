@@ -264,8 +264,10 @@ legend:has(+ label :required)::after {
 }
 .pizzaImage {
     background-color: rgb(255, 182, 47);
-    height: 8vw;
+    flex: 1;
     width: 8vw;
+    height: 8vw;
+    align-self: center;
     border-radius: 50%;
     border: thick solid #ffcc79;
     margin-left: 2%;
@@ -278,7 +280,7 @@ legend:has(+ label :required)::after {
 }
 .toppingImage {
     width: 100%;
-    height: 100%;
+    height: auto;
     position: absolute;
 }
 .leftSide {
