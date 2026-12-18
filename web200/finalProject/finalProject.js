@@ -465,19 +465,6 @@ function createCartItems(item)
         //ignore methods
         if(typeof(toppingValue) == "function") continue;
 
-        //add topping image to pizza image div, adjust class for pizza side
-        let toppingImage = document.createElement("img");
-        toppingImage.classList.add("toppingImage");
-
-        //whole is default so no extra class needed
-        if(toppingValue != "whole")
-        {
-            toppingImage.classList.add(toppingValue + "Side");
-        }
-
-        toppingImage.src = "images/graphics/" + topping + "Graphic.webp";
-        image.appendChild(toppingImage);
-
         //if topping was chosen, create list item for said topping
         if(toppingValue != null && toppingValue != "")
         {
@@ -485,6 +472,25 @@ function createCartItems(item)
             listItem.classList.add("toppingListItem");
             listItem.innerHTML = topping + ": " + toppingValue;
             toppingsList.appendChild(listItem);
+
+             //add topping image to pizza image div, adjust class for pizza side
+            let toppingImage = document.createElement("img");
+            toppingImage.classList.add("toppingImage");
+
+            //whole is default so no extra class needed
+            if(toppingValue == "left" || toppingValue == "right")
+            {
+                toppingImage.classList.add(toppingValue + "Side");
+            }
+
+            //put cheddar on bottom or it will cover everything
+            if(topping == "cheddar")
+            {
+                image.style.zIndex = "-10";
+            }
+
+            toppingImage.src = "images/graphics/" + topping + "Graphic.webp";
+            image.appendChild(toppingImage);
         }
     }
 
