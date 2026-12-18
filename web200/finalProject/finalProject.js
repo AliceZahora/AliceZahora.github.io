@@ -623,7 +623,6 @@ function processInput()
             customToppings.changeOne(input.value, "");
             toppingCount--;
 
-            alert("[name='" + input.value + "Graphic']");
             //remove topping image if topping removed
             previewImage.querySelector("[name='" + input.value + "Graphic']").remove();
         }
@@ -632,6 +631,15 @@ function processInput()
     {
         let toppingName = input.getAttribute("data-coverage-for");
         customToppings.changeOne(toppingName, input.value);
+
+        //add proper class, remove old to change side of topping
+        let currentImage = previewImage.querySelector("[name='" + input.value + "Graphic']");
+        //whole coverage doesnt have special class, no need to remove
+        if(inputCoverage == "left" || inputCoverage == "right")
+        {
+            currentImage.classList.remove(customToppings.toppingName + "Side");
+        }
+        currentImage.classList.add(input.value + "Side");
     }
     else
     {
