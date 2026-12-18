@@ -279,7 +279,8 @@ legend:has(+ label :required)::after {
 }
 .toppingImage {
     width: 95%;
-    height: 95%;
+    height: 100%;
+    margin: auto;
     position: absolute;
 }
 .leftSide {
