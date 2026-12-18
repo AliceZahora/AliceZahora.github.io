@@ -41,23 +41,21 @@ const addToCart = document.getElementById("addToCart");
 const buildForm = document.getElementById("buildForm");
 const sidecart = document.getElementById("sidecart");
 const allCartItems = document.getElementById("allCartItems");
-const subtotal = [document.getElementById("subtotalAmount"),
-                  document.getElementById("subtotalAmountFinal")];
-const delivery = [document.getElementById("deliveryAmount"),
-                  document.getElementById("deliveryAmountFinal")];
-const tax = [document.getElementById("taxAmount"),
-                  document.getElementById("taxAmountFinal")];
-const total = [document.getElementById("totalAmount"),
-                  document.getElementById("totalAmountFinal")];
+const subtotal = document.getElementById("subtotalAmount");
+const delivery = document.getElementById("deliveryAmount");
+const tax = document.getElementById("taxAmount");
+const total = document.getElementById("totalAmount");
 const emptyCart = document.getElementById("emptyCart");
 const checkoutButton = document.getElementById("checkoutButton");
+const contactForm = document.getElementById("contactForm");
+const buildPage = document.getElementById("buildPage");
 
 let cart = {};
 let toppingCount = 0;
 //create pizza base for customer
 let customPizza = new Pizza();
 let customToppings = new Toppings();
-let idNumber = 0;
+let itemCount = 0;
 
 customPizza.changeOne("toppings", customToppings);
 
@@ -139,6 +137,9 @@ function Pizza(premade = false, name, size, sauce, crust, cheese, toppingsObject
             this.name = (this.crust == "cheesy bread" || this.crust == "deep-dish")? this.size + " " + this.crust : this.size;
             this.name += " pizza";
         }
+
+        //title case
+        this.name = this.name.charAt(0).toUpperCase() + this.name.slice(1);
     }
 
     this.premade = premade;
@@ -285,7 +286,7 @@ function setupOptions(jsonResponse)
                 let coverageDiv = document.createElement("div");
                 coverageDiv.classList.add("coverageOptions");
 
-                let possibleCoverage = ["left", "right", "full"];
+                let possibleCoverage = ["left", "right", "whole"];
                 let coverageIcons = ['<i class="fa-solid fa-circle-half-stroke coverageDetail"></i>',
                     '<i class="fa-solid fa-circle-half-stroke fa-rotate-180 coverageDetail"></i>',
                     '<i class="fa-solid fa-circle coverageDetail"></i>'
@@ -376,7 +377,7 @@ function outputDetails(object, doHideNulls)
         //if value not set yet, make it empty instead of undefined
         value = (value == null)? "" : value;
 
-        //TEMPORARY FOR OUTPUTING TOPPINGS, WILL CHANGE WHEN OUTPUT
+        //ALERT: TEMPORARY FOR OUTPUTING TOPPINGS, WILL CHANGE WHEN OUTPUT
         //STYLING IS REFINED
         //////////////////////////////////////////////////////////
         if(doHideNulls)
@@ -405,11 +406,12 @@ function triggerCart()
         emptyCart.style.display = "none";
 
         //add pizza to sidecart output
-        createCartItem(customPizza, allCartItems);
+        createCartItems(customPizza);
         calculatePrices();
 
         //reset input fields
         buildForm.reset();
+
         sidecart.showModal();
 
         //reset variables to prepare for another pizza
@@ -429,14 +431,14 @@ function triggerCart()
         window.scrollTo(0,0);
     }
 }
-function createCartItem(item, container)
+function createCartItems(item)
 {
     let cartItem = document.createElement("div");
-    cartItem.id = "cartItem" + (idNumber);
+    let itemId = "cartItem" + (itemCount);
     cartItem.classList.add("cartItem");
 
     //add pizza object to cart dictionary with id of html element
-    cart[cartItem.id] = customPizza;
+    cart[itemId] = customPizza;
 
     //add image of pizza div
     let image = document.createElement("div");
@@ -461,28 +463,49 @@ function createCartItem(item, container)
     //for each topping
     for (const topping in toppingsObject) {
         if (!Object.hasOwn(toppingsObject, topping)) continue;
+
+        const toppingValue = toppingsObject[topping];
         //ignore methods
-        if(typeof(toppingsObject[topping]) == "function") continue;
+        if(typeof(toppingValue) == "function") continue;
 
         //if topping was chosen, create list item for said topping
-        if(toppingsObject[topping] != null && toppingsObject[topping] != "")
+        if(toppingValue != null && toppingValue != "")
         {
             let listItem = document.createElement("li");
             listItem.classList.add("toppingListItem");
-            listItem.innerHTML = topping + ": " + toppingsObject[topping];
+            listItem.innerHTML = topping + ": " + toppingValue;
             toppingsList.appendChild(listItem);
+
+             //add topping image to pizza image div, adjust class for pizza side
+            let toppingImage = document.createElement("img");
+            toppingImage.classList.add("toppingImage");
+
+            //whole is default so no extra class needed
+            if(toppingValue == "left" || toppingValue == "right")
+            {
+                toppingImage.classList.add(toppingValue + "Side");
+            }
+
+            //put cheddar on bottom or it will cover everything
+            if(topping != "cheddar")
+            {
+                toppingImage.style.zIndex = "10";
+            }
+
+            toppingImage.src = "images/graphics/" + topping + "Graphic.webp";
+            image.appendChild(toppingImage);
         }
     }
 
     //create number input for quantity
     let pizzaQty = document.createElement("input");
-    pizzaQty.id = "pizzaQty" + idNumber;
+    pizzaQty.id = "pizzaQty" + itemCount;
     pizzaQty.type = "number";
     pizzaQty.min = "1";
     pizzaQty.max = "99";
     pizzaQty.value = item.qty;
     pizzaQty.classList.add("pizzaQty");
-    pizzaQty.myParam = cartItem.id;
+    pizzaQty.myParam = itemId;
     pizzaQty.addEventListener("change", changeQty);
 
     //append children to container div
@@ -498,7 +521,7 @@ function createCartItem(item, container)
     let deletePizza = document.createElement("button");
     deletePizza.classList.add("deletePizza");
     deletePizza.innerHTML = "X";
-    deletePizza.myParam = cartItem.id;
+    deletePizza.myParam = itemId;
     deletePizza.addEventListener("click", deleteItem);
 
     //create price element and set it to object - price
@@ -515,9 +538,9 @@ function createCartItem(item, container)
     cartItem.appendChild(deleteAndPrice);
 
     //append item card to cart div
-    container.appendChild(cartItem);
+    allCartItems.appendChild(cartItem);
 
-    idNumber++;
+    itemCount++;
 }
 function calculatePrices()
 {
@@ -528,10 +551,10 @@ function calculatePrices()
         sub += Math.round(((cart[item].price) * cart[item].qty) * 100)/100;
     }
 
-    //set totals for sidecart and checkout
-    subtotal[0].innerHTML = sub.toFixed(2);
-    tax[0].innerHTML = ((Math.round((.10 * parseFloat(sub + delivery[0].innerHTML)) * 100))/100).toFixed(2);
-    total[0].innerHTML = "$ " + ((Math.round((sub + parseFloat(delivery[0].innerHTML) + parseFloat(tax[0].innerHTML)) * 100))/100).toFixed(2);
+    //set totals for sidecart
+    subtotal.innerHTML = sub.toFixed(2);
+    tax.innerHTML = ((Math.round((.10 * parseFloat(sub + delivery.innerHTML)) * 100))/100).toFixed(2);
+    total.innerHTML = "$ " + ((Math.round((sub + parseFloat(delivery.innerHTML) + parseFloat(tax.innerHTML)) * 100))/100).toFixed(2);
 }
 function deleteItem()
 {
@@ -542,27 +565,34 @@ function deleteItem()
     delete cart[itemId];
 
     //delete element from DOM
-    document.getElementById(itemId).remove();
+    event.currentTarget.closest(".cartItem").remove();
 
     //if cart is empty, display overlay
     if(allCartItems.children.length == 0)
     {
-        emptyCart.style.display = "flex";
+        //if currently on build page
+        if(buildPage.style.display != "none")
+        {
+            emptyCart.style.display = "flex";
+        }
+        //if currently in final order page, empty cart should take you back to build
+        //(can't buy zero items)
+        else
+        {
+            location.reload();
+            return;
+        }
     }
-    else
-    {
-        //update prices to match current cart
-        calculatePrices();
-    }
+
+    //update prices to match current cart
+    calculatePrices();
 }
 function changeQty()
 {
-    //id of item this qty input is associated with
+    //sku of item this qty input is associated with
     let itemId = event.currentTarget.myParam;
 
     cart[itemId].qty = event.currentTarget.value;
-
-    console.log(cart);
 
     calculatePrices();
 }
@@ -611,9 +641,9 @@ function processInput()
 //hide buildPage and sidecart, show checkout page
 function triggerCheckout()
 {
-    const buildPage = document.getElementById("buildPage");
     const checkoutPage = document.getElementById("checkoutPage");
-    const orderSummaryItems = document.getElementById("orderSummaryItems");
+    const summaryFieldset = document.getElementById("summaryFieldset");
+    const cartSummary = document.getElementById("cartSummary");
 
     setupOrderForm();
 
@@ -621,16 +651,9 @@ function triggerCheckout()
     sidecart.close();
     checkoutPage.style.display = "flex";
 
-    //output each item in cart in order summary
-    for (const item in cart) {
-        if (!Object.hasOwn(cart, item)) continue;
-        createCartItem(cart[item], orderSummaryItems);
-    }
-
-    //output price summary
-    subtotal[1].innerHTML = subtotal[0].innerHTML;
-    tax[1].innerHTML = tax[0].innerHTML;
-    total[1].innerHTML = total[0].innerHTML
+    //copy sidecart to order summary
+    summaryFieldset.appendChild(allCartItems);
+    summaryFieldset.appendChild(cartSummary);
 }
 //add event listeners to order form
 function setupOrderForm()
@@ -638,13 +661,12 @@ function setupOrderForm()
     let phone = document.getElementById("phone");
     let country = document.getElementById("country");
     let zip = document.getElementById("zip");
-    let form = document.getElementById("contactForm");
 
     phone.addEventListener("keydown", editInput);
     country.addEventListener("blur", checkStateView);
     zip.addEventListener("input", checkInput);
 
-    form.addEventListener("submit", submitSuccess);
+    contactForm.addEventListener("submit", submitSuccess);
 }
 //validate input
 function checkInput()
@@ -687,7 +709,57 @@ function editInput()
         input.value += "-";
     }
 }
-function submitSuccess()
+//function for final order submission
+async function submitSuccess()
 {
-    alert("Order Confirmed");
+    event.preventDefault();
+
+    //customer object with customer details from form
+    let customer = {};
+    let contactElements = contactForm.elements;
+
+    //store all form inputs in new customer object
+    for(let i = 0; i!= contactElements.length; i++)
+    {
+        let element = contactElements[i];
+
+        if(element.type != "input" || element.type != "selection") continue;
+        customer[element.name] = element.value;
+    }
+
+    //order object with all order details (customer + cart)
+    let order = {
+        finalCart: cart,
+        customerInfo: customer
+    };
+
+    //send order to server using json and ajax
+    let jsonOrder = JSON.stringify(order);
+
+    //try catch structure from assign12
+    try
+    {
+        //post info to fake api to mimic real world scenario
+        const response = await fetch("https://jsonplaceholder.typicode.com/posts", {
+            method: "POST",
+            body: jsonOrder
+        });
+
+        //throw error if fetch returns error
+        if(!response.ok)
+        {
+            throw new Error("Error: " + response.status);
+        }
+
+        let received = await response.json();
+        alert("Order Successfully Placed!");
+    }
+    //output error message
+    catch(error)
+    {
+        console.error(error);
+    }
+
+    //mimic submission since cannot POST with Github
+    location.reload();
 }

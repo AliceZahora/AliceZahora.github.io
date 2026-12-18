@@ -221,42 +221,21 @@
                         <fieldset id="contactInfo" class="formFieldset">
                             <legend> Contact Information </legend>
                             <label for="email"> Email </label>
-                            <input type="email" name="email" id="email" class="inputBoxMedium contactInput" autocomplete="email" placeholder="sample@email.com" pattern="[A-Za-z._%+\-]+@[A-Za-z0-9.\-]+\.[a-zA-Z]{2,}$" required>
+                            <input type="email" name="email" id="email" class="inputBoxMedium contactInput" autocomplete="email" placeholder="sample@email.com" pattern="[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[a-zA-Z]{2,}$" required>
 
                             <label for="phone"> Phone Number </label>
                             <input type="tel" name="phone" id="phone" class="inputBoxMedium contactInput" autocomplete="tel" placeholder="1-444-555-6789" pattern="1-{1}[0-9]{3}-{1}[0-9]{3}-{1}[0-9]{4}" maxlength="14" required>
                         </fieldset>
+                        <fieldset id="notesFieldset" class="formFieldset">
+                            <legend> Special Notes/Delivery Instructions </legend>
+                            <textarea id="specialNotes"></textarea>
+                        </fieldset>
                     </form>
                     <div id="orderSummary">
                         <h3> Order Summary </h3>
-                        <div id="orderDetails">
-                            <fieldset id="summaryFieldset">
+                        <fieldset id="summaryFieldset">
                                 <legend> Order </legend>
-                                <div id="orderSummaryItems"></div>
-                                <hr>
-                                <div class="summaryDetails">
-                                    <p> SUBTOTAL </p>
-                                    <p id="subtotalAmountFinal"></p>
-                                </div>
-                                <div class="summaryDetails">
-                                    <p> DELIVERY </p>
-                                    <p id="deliveryAmountFinal"> 1.99 </p>
-                                </div>
-                                <div class="summaryDetails">
-                                    <p> TAXES </p>
-                                    <p id="taxAmountFinal"></p>
-                                </div>
-                                <hr>
-                                <div class="summaryDetails">
-                                    <p> TOTAL </p>
-                                    <p id="totalAmountFinal"></p>
-                                </div>
-                            </fieldset>
-                            <fieldset id="notesFieldset">
-                                <legend> Special Notes/Delivery Instructions </legend>
-                                <textarea id="specialNotes"></textarea>
-                            </fieldset>
-                        </div>
+                        </fieldset>
                     </div>
                 </div>
                 <button type="submit" form="contactForm" id="submitButton" class="rectangleButton focusButtonEffect"> Complete Order </button>
