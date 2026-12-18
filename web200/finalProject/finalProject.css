@@ -130,7 +130,7 @@ legend:has(+ label :required)::after {
     grid-template-rows: 1fr 4fr 3fr;
     grid-template-columns: auto auto;
     justify-content: center;
-    align-content: center;
+    align-items: center;
     height: 35vh;
     width: 20vw;
     margin-top: -35vh;
@@ -141,6 +141,9 @@ legend:has(+ label :required)::after {
     box-shadow: 2px 2px 7px rgba(0, 0, 0, 0.505);
     border: none;
     z-index: 2000;
+}
+#previewImage {
+    grid-area: image;
 }
 #pizzaObject {
     grid-area: key;
@@ -297,7 +300,6 @@ legend:has(+ label :required)::after {
     align-self: center;
     margin: auto;
     justify-self: center;
-    grid-area: image;
     border-radius: 50%;
     border: thick solid #ffcc79;
     margin-left: 2%;
