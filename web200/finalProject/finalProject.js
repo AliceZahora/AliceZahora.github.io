@@ -486,7 +486,7 @@ function createCartItems(item)
             //put cheddar on bottom or it will cover everything
             if(topping == "cheddar")
             {
-                image.style.zIndex = "-10";
+                toppingImage.style.zIndex = "-10";
             }
 
             toppingImage.src = "images/graphics/" + topping + "Graphic.webp";
