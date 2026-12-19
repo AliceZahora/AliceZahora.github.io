@@ -28,8 +28,6 @@ const toppings = document.getElementsByName("toppings");
 const inputs = document.getElementsByTagName("input");
 //popup with dynamic pizza information as customer chooses
 const pizzaStatus = document.getElementById("pizzaStatus");
-//output of pizza object details
-const pizzaOject = document.getElementById("pizzaObject");
 //open button for pizzaStatus
 const openStatus = document.getElementById("openStatus");
 //close button for pizzaStatus
@@ -362,10 +360,12 @@ function outputDetails(object, doHideNulls)
         //ignore methods
         if(typeof(object[key]) == "function") continue;
 
+        let detailKey = document.createElement("p");
+
         //if value is object, iterate through it hiding "none"s
         if(typeof(object[key]) == "object")
         {
-            pizzaOject.innerHTML += "toppings: <br>";
+            detailKey.innerHTML = "toppings: ";
             outputDetails(object[key], 1);
             continue;
         }
@@ -378,15 +378,19 @@ function outputDetails(object, doHideNulls)
         //if value not set yet, make it empty instead of undefined
         value = (value == null)? "" : value;
 
-        //ALERT: TEMPORARY FOR OUTPUTING TOPPINGS, WILL CHANGE WHEN OUTPUT
-        //STYLING IS REFINED
-        //////////////////////////////////////////////////////////
+        // if iterating through toppings
         if(doHideNulls)
         {
-            pizzaOject.innerHTML += "&emsp;";
+            detailKey.innerHTML += "&emsp;";
         }
+
         //output key value pair
-        pizzaOject.innerHTML += key + ": " + value + "<br>";
+        detailKey.innerHTML += key + ": ";
+        document.getElementById("pizzaObjectKeys").append(detailKey);
+
+        let detailValue = document.createElement("p");
+        detailValue = value;
+        document.getElementById("pizzaObjectValues").append(detailValue);
     }
 }
 //expands coverage selection if topping is selected

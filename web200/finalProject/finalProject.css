@@ -146,7 +146,7 @@ legend:has(+ label :required)::after {
     margin: auto;
     grid-column: span 2;
 }
-#pizzaObject {
+#pizzaObjectKeys {
     grid-area: key;
     text-align: center;
     display: flex;
@@ -163,7 +163,7 @@ legend:has(+ label :required)::after {
     flex-direction: column;
 }
 #pizzaObjectValues > * {
-    grid-area: key;
+    grid-area: value;
     text-align: center;
 }
 #sidecart {
