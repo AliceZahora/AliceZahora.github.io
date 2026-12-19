@@ -48,6 +48,8 @@ const checkoutButton = document.getElementById("checkoutButton");
 const contactForm = document.getElementById("contactForm");
 const buildPage = document.getElementById("buildPage");
 const previewImage = document.getElementById("previewImage");
+const pizzaObjectKeys = document.getElementById("pizzaObjectKeys");
+const pizzaObjectValues = document.getElementById("pizzaObjectValues")
 
 let cart = {};
 let toppingCount = 0;
@@ -386,11 +388,11 @@ function outputDetails(object, doHideNulls)
 
         //output key value pair
         detailKey.innerHTML += key + ": ";
-        document.getElementById("pizzaObjectKeys").append(detailKey);
+        piizaObjectKeys.append(detailKey);
 
         let detailValue = document.createElement("p");
         detailValue = value;
-        document.getElementById("pizzaObjectValues").append(detailValue);
+        pizzaObjectValues.append(detailValue);
     }
 }
 //expands coverage selection if topping is selected
@@ -426,7 +428,8 @@ function triggerCart()
         toppingCount = 0;
 
         //reset HTML to prepare for new inputs
-        pizzaOject.innerHTML = "";
+        pizzaObjectKeys.innerHTML = "";
+        pizzaObjectValues.innerHTML = "";
 
         let allCoverage = document.querySelectorAll(".coverageOptions");
         for(let i = 0; i!= allCoverage.length; i++)
