@@ -124,10 +124,10 @@ legend:has(+ label :required)::after {
     position: sticky;
     display: none;
     grid-template-areas:
-        "header close"
-        "image image"
-        "key value";
-    grid-template-columns: 1fr 1fr;
+        "header"
+        "image"
+        "details";
+    grid-template-columns: auto;
     justify-content: center;
     height: 35vh;
     width: 20vw;
@@ -145,31 +145,8 @@ legend:has(+ label :required)::after {
     margin: auto;
     grid-column: span 2;
 }
-#pizzaObjectKeys {
-    grid-area: key;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-}
-#pizzaObjectKeys > * {
-    grid-area: key;
-    text-align: left;
-    height: fit-content;
-    padding: none;
-    margin: 0px auto 0px auto;
-}
-#pizzaObjectValues {
-    grid-area: value;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-}
-#pizzaObjectValues > * {
-    grid-area: value;
-    text-align: left;
-    height: fit-content;
-    padding: none;
-    margin: 0px auto 0px auto;
+#pizzaObject {
+    grid-area: details;
 }
 #sidecart {
     position: fixed;

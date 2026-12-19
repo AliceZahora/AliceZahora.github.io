@@ -48,8 +48,7 @@ const checkoutButton = document.getElementById("checkoutButton");
 const contactForm = document.getElementById("contactForm");
 const buildPage = document.getElementById("buildPage");
 const previewImage = document.getElementById("previewImage");
-const pizzaObjectKeys = document.getElementById("pizzaObjectKeys");
-const pizzaObjectValues = document.getElementById("pizzaObjectValues")
+const pizzaObject = document.getElementById("pizzaObject");
 
 let cart = {};
 let toppingCount = 0;
@@ -357,41 +356,38 @@ function setupOptions(jsonResponse)
 //output object details
 function outputDetails(object, doHideNulls)
 {
+    let header = document.createElement("th");
+    header.innerHTML = "Custom Pizza";
+    pizzaObject.append(header);
+
     for (const key in object) {
         if (!Object.hasOwn(object, key)) continue;
         //ignore methods
         if(typeof(object[key]) == "function") continue;
 
-        let detailKey = document.createElement("p");
+        let row = document.createElement("tr");
+        let objectKey = document.createElement("td");
+        let objectValue = document.createElement("td");
 
         let value = object[key];
 
         //skip row if value is null and nulls should be hidden
         if(doHideNulls && (value == null || value == "")) continue;
 
-        // if iterating through toppings
-        if(doHideNulls)
-        {
-            detailKey.innerHTML += "&emsp;";
-        }
-
-        //if value not set yet, make it empty instead of undefined
-        value = (value == null)? "&emsp;" : value;
-
         //output key value pair
-        detailKey.innerHTML += key + ": ";
-        pizzaObjectKeys.append(detailKey);
+        objectKey.innerHTML = key + ": ";
 
         //if value is object, iterate through it for all toppings + details
         if(typeof(object[key]) == "object")
         {
             outputDetails(object[key], 1);
-            value = "&emsp;";
+            continue;
         }
 
-        let detailValue = document.createElement("p");
-        detailValue.innerHTML = value;
-        pizzaObjectValues.append(detailValue);
+        objectValue.innerHTML = value;
+        row.append(objectKey);
+        row.append(objectValue);
+        pizzaObject.append(row);
     }
 }
 //expands coverage selection if topping is selected
