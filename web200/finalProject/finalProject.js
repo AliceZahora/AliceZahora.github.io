@@ -636,6 +636,7 @@ function processInput()
 
         //get PREVIOUS topping coverage before its adjusted
         //whole coverage doesnt have special class, no need to remove
+        alert(customToppings.toppingName);
         if(customToppings.toppingName == "left" || customToppings.toppingName == "right")
         {
             currentImage.classList.remove(customToppings.toppingName + "Side");
