@@ -3,6 +3,22 @@
     Class: Web 200
     Assignment: Final Project
     Date: 12/18/2026
+
+    INSTRUCTIONS
+
+        Create a functional pizza order application using HTML, JavaScript, AJAX, and JSON.
+
+            - Include fields for name, address, and phone number.
+            - Allow for multiple toppings per pizza, with at least six toppings to choose from.
+            - Allow for multiple pizzas per order.
+            - Include support for at least three pizza sizes, with different prices for toppings based on pizza size.
+                i.e. $.75 per topping for small pizz and $1.50 per topping on large pizza
+            - Dynamically display order information and price total as pizzas and toppings are added.
+            - Include 10% sales tax.
+            - Include a comments section for special notes and/or delivery instructions.
+            - Your solution will include an Order object, which contains a Customer object, an array of
+                Pizza objects, and a nested array of toppings for each pizza.
+            - Use AJAX and JSON to submit order information.
 */
 
 let xhttp = new XMLHttpRequest();
@@ -28,8 +44,6 @@ const toppings = document.getElementsByName("toppings");
 const inputs = document.getElementsByTagName("input");
 //popup with dynamic pizza information as customer chooses
 const pizzaStatus = document.getElementById("pizzaStatus");
-//output of pizza object details
-const pizzaOject = document.getElementById("pizzaObject");
 //open button for pizzaStatus
 const openStatus = document.getElementById("openStatus");
 //close button for pizzaStatus
@@ -49,6 +63,8 @@ const emptyCart = document.getElementById("emptyCart");
 const checkoutButton = document.getElementById("checkoutButton");
 const contactForm = document.getElementById("contactForm");
 const buildPage = document.getElementById("buildPage");
+const previewImage = document.getElementById("previewImage");
+const pizzaObject = document.getElementById("pizzaObject");
 
 let cart = {};
 let toppingCount = 0;
@@ -62,7 +78,7 @@ customPizza.changeOne("toppings", customToppings);
 // ADDING EVENT LISTENERS //
 openStatus.addEventListener("click", function()
 {
-    pizzaStatus.style.display = "flex";
+    pizzaStatus.style.display = "grid";
 });
 closeStatus.addEventListener("click", function()
 {
@@ -361,31 +377,46 @@ function outputDetails(object, doHideNulls)
         //ignore methods
         if(typeof(object[key]) == "function") continue;
 
-        //if value is object, iterate through it hiding "none"s
-        if(typeof(object[key]) == "object")
-        {
-            pizzaOject.innerHTML += "toppings: <br>";
-            outputDetails(object[key], 1);
-            continue;
-        }
+        let row = document.createElement("tr");
+        let objectKey = document.createElement("td");
+        let objectValue = document.createElement("td");
+        objectValue.style.textAlign = "right";
 
         let value = object[key];
 
         //skip row if value is null and nulls should be hidden
-        if(doHideNulls && (value == null || value == "")) continue;
+        //or if row itself should be hidden
+        if((doHideNulls && (value == null || value == "")) ||
+            (key == "premade" || key == "qty")) continue;
 
         //if value not set yet, make it empty instead of undefined
         value = (value == null)? "" : value;
 
-        //ALERT: TEMPORARY FOR OUTPUTING TOPPINGS, WILL CHANGE WHEN OUTPUT
-        //STYLING IS REFINED
-        //////////////////////////////////////////////////////////
         if(doHideNulls)
         {
-            pizzaOject.innerHTML += "&emsp;";
+            //output key value pair
+            objectKey.innerHTML = "&emsp;" + key + ": ";
         }
-        //output key value pair
-        pizzaOject.innerHTML += key + ": " + value + "<br>";
+        else
+        {
+             //output key value pair
+            objectKey.innerHTML = key + ": ";
+        }
+
+        //if value is object, iterate through it for all toppings + details
+        if(typeof(object[key]) == "object")
+        {
+            objectValue.innerHTML = value;
+            row.append(objectKey);
+            pizzaObject.append(row);
+            outputDetails(object[key], 1);
+            continue;
+        }
+
+        objectValue.innerHTML = value;
+        row.append(objectKey);
+        row.append(objectValue);
+        pizzaObject.append(row);
     }
 }
 //expands coverage selection if topping is selected
@@ -419,9 +450,10 @@ function triggerCart()
         customToppings = new Toppings();
         customPizza.changeOne("toppings", customToppings);
         toppingCount = 0;
+        previewImage.innerHTML = "";
 
         //reset HTML to prepare for new inputs
-        pizzaOject.innerHTML = "";
+        pizzaObject.innerHTML = "";
 
         let allCoverage = document.querySelectorAll(".coverageOptions");
         for(let i = 0; i!= allCoverage.length; i++)
@@ -440,9 +472,9 @@ function createCartItems(item)
     //add pizza object to cart dictionary with id of html element
     cart[itemId] = customPizza;
 
-    //add image of pizza div
-    let image = document.createElement("div");
-    image.classList.add("pizzaImage");
+    //clone pizza image from preview to cart
+    let image = previewImage.cloneNode(true);
+    delete image.id;
     cartItem.appendChild(image);
 
     //create container for pizza name, toppings, and qty
@@ -475,25 +507,6 @@ function createCartItems(item)
             listItem.classList.add("toppingListItem");
             listItem.innerHTML = topping + ": " + toppingValue;
             toppingsList.appendChild(listItem);
-
-             //add topping image to pizza image div, adjust class for pizza side
-            let toppingImage = document.createElement("img");
-            toppingImage.classList.add("toppingImage");
-
-            //whole is default so no extra class needed
-            if(toppingValue == "left" || toppingValue == "right")
-            {
-                toppingImage.classList.add(toppingValue + "Side");
-            }
-
-            //put cheddar on bottom or it will cover everything
-            if(topping != "cheddar")
-            {
-                toppingImage.style.zIndex = "10";
-            }
-
-            toppingImage.src = "images/graphics/" + topping + "Graphic.webp";
-            image.appendChild(toppingImage);
         }
     }
 
@@ -612,6 +625,27 @@ function processInput()
             //set input topping to the coverage level retrieved above
             customToppings.changeOne(input.value, inputCoverage);
             toppingCount ++;
+
+
+            //add topping image to pizza image div, adjust class for pizza side
+            let toppingImage = document.createElement("img");
+            toppingImage.classList.add("toppingImage");
+            toppingImage.name = input.value + "Graphic";
+
+            //whole is default so no extra class needed
+            if(inputCoverage == "left" || inputCoverage == "right")
+            {
+                toppingImage.classList.add(inputCoverage + "Side");
+            }
+
+            //put cheddar on bottom or it will cover everything
+            if(input.value != "cheddar")
+            {
+                toppingImage.style.zIndex = "10";
+            }
+
+            toppingImage.src = "images/graphics/" + input.value + "Graphic.webp";
+            previewImage.appendChild(toppingImage);
         }
         //if topping was deselected
         else
@@ -619,11 +653,31 @@ function processInput()
             //unset topping in object
             customToppings.changeOne(input.value, "");
             toppingCount--;
+
+            //remove topping image if topping removed
+            previewImage.querySelector("[name='" + input.value + "Graphic']").remove();
         }
     }
     else if(input.name.includes("Coverage"))
     {
         let toppingName = input.getAttribute("data-coverage-for");
+
+        //add proper class, remove old to change side of topping
+        let currentImage = previewImage.querySelector("[name='" + toppingName + "Graphic']");
+
+        //get PREVIOUS topping coverage before its adjusted
+        //whole coverage doesnt have special class, no need to remove
+        if(customToppings[toppingName] == "left" || customToppings[toppingName] == "right")
+        {
+            currentImage.classList.remove(customToppings[toppingName] + "Side");
+        }
+
+        //whole coverage doesnt have special class, no need to add
+        if(input.value != "whole")
+        {
+            currentImage.classList.add(input.value + "Side");
+        }
+
         customToppings.changeOne(toppingName, input.value);
     }
     else
@@ -631,7 +685,7 @@ function processInput()
         customPizza.changeOne(input.name, input.value);
     }
 
-    pizzaOject.innerHTML = "";
+    pizzaObject.innerHTML = "";
     //calculate new price
     customPizza.updatePrice();
     //calculate new name
