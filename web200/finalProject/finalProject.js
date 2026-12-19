@@ -442,7 +442,7 @@ function createCartItems(item)
     cart[itemId] = customPizza;
 
     //clone pizza image from preview to cart
-    let image = previewImage.cloneNode();
+    let image = previewImage.cloneNode(true);
     delete image.id;
     cartItem.appendChild(image);
 
@@ -630,15 +630,18 @@ function processInput()
     else if(input.name.includes("Coverage"))
     {
         let toppingName = input.getAttribute("data-coverage-for");
-        customToppings.changeOne(toppingName, input.value);
 
-        //add proper class, remove old to change side of topping
-        let currentImage = previewImage.querySelector("[name='" + input.value + "Graphic']");
         //whole coverage doesnt have special class, no need to remove
-        if(inputCoverage == "left" || inputCoverage == "right")
+        if(input.value == "left" || input.value == "right")
         {
             currentImage.classList.remove(customToppings.toppingName + "Side");
         }
+
+        customToppings.changeOne(toppingName, input.value);
+
+        //add proper class, remove old to change side of topping
+        let currentImage = previewImage.querySelector("[name='" + toppingName + "Graphic']");
+
         currentImage.classList.add(input.value + "Side");
     }
     else
