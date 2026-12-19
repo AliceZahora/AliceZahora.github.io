@@ -376,7 +376,7 @@ function outputDetails(object, doHideNulls)
         }
 
         //if value not set yet, make it empty instead of undefined
-        //value = (value == null)? " " : value;
+        value = (value == null)? "&emsp;" : value;
 
         //output key value pair
         detailKey.innerHTML += key + ": ";
@@ -386,7 +386,7 @@ function outputDetails(object, doHideNulls)
         if(typeof(object[key]) == "object")
         {
             outputDetails(object[key], 1);
-            continue;
+            value = "&emsp;";
         }
 
         let detailValue = document.createElement("p");
