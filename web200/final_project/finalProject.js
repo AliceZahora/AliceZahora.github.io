@@ -157,16 +157,13 @@ function Pizza(premade = false, name, size, sauce, crust, cheese, toppingsObject
     {
         if (this.size == null)
         {
-            this.name = "pizza";
+            this.name = "Pizza";
         }
         else
         {
-            this.name = (this.crust == "cheesy bread" || this.crust == "deep-dish")? this.size + " " + this.crust : this.size;
-            this.name += " pizza";
+            this.name = (this.crust == "cheesy bread" || this.crust == "deep-dish")? toTitle(this.size) + " " + toTitle(this.crust) : toTitle(this.size);
+            this.name += " Pizza";
         }
-
-        //title case
-        this.name = this.name.charAt(0).toUpperCase() + this.name.slice(1);
     }
 
     this.premade = premade;
@@ -203,6 +200,10 @@ function Toppings(cheddar, mushrooms, peppers, olives, pepperoni, sausage, bacon
     {
         this[keyName] = value;
     }
+}
+function toTitle(str)
+{
+    return str.charAt(0).toUpperCase() + str.slice(1);
 }
 function setupOptions(jsonResponse)
 {
