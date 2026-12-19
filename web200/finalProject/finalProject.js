@@ -3,6 +3,22 @@
     Class: Web 200
     Assignment: Final Project
     Date: 12/18/2026
+
+    INSTRUCTIONS
+
+        Create a functional pizza order application using HTML, JavaScript, AJAX, and JSON.
+
+            - Include fields for name, address, and phone number.
+            - Allow for multiple toppings per pizza, with at least six toppings to choose from.
+            - Allow for multiple pizzas per order.
+            - Include support for at least three pizza sizes, with different prices for toppings based on pizza size.
+                i.e. $.75 per topping for small pizz and $1.50 per topping on large pizza
+            - Dynamically display order information and price total as pizzas and toppings are added.
+            - Include 10% sales tax.
+            - Include a comments section for special notes and/or delivery instructions.
+            - Your solution will include an Order object, which contains a Customer object, an array of
+                Pizza objects, and a nested array of toppings for each pizza.
+            - Use AJAX and JSON to submit order information.
 */
 
 let xhttp = new XMLHttpRequest();
@@ -391,6 +407,9 @@ function outputDetails(object, doHideNulls)
         if(typeof(object[key]) == "object")
         {
             outputDetails(object[key], 1);
+            objectValue.innerHTML = value;
+            row.append(objectKey);
+            pizzaObject.append(row);
             continue;
         }
 
