@@ -631,6 +631,9 @@ function processInput()
     {
         let toppingName = input.getAttribute("data-coverage-for");
 
+        //add proper class, remove old to change side of topping
+        let currentImage = previewImage.querySelector("[name='" + toppingName + "Graphic']");
+        
         //whole coverage doesnt have special class, no need to remove
         if(input.value == "left" || input.value == "right")
         {
@@ -639,8 +642,6 @@ function processInput()
 
         customToppings.changeOne(toppingName, input.value);
 
-        //add proper class, remove old to change side of topping
-        let currentImage = previewImage.querySelector("[name='" + toppingName + "Graphic']");
 
         currentImage.classList.add(input.value + "Side");
     }
