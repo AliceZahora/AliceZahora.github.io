@@ -423,8 +423,7 @@ function triggerCart()
         toppingCount = 0;
 
         //reset HTML to prepare for new inputs
-        pizzaObjectKeys.innerHTML = "";
-        pizzaObjectValues.innerHTML = "";
+        pizzaObject.innerHTML = "";
 
         let allCoverage = document.querySelectorAll(".coverageOptions");
         for(let i = 0; i!= allCoverage.length; i++)
@@ -656,8 +655,7 @@ function processInput()
         customPizza.changeOne(input.name, input.value);
     }
 
-    pizzaObjectKeys.innerHTML = "";
-    pizzaObjectValues.innerHTML = "";
+    pizzaObject.innerHTML = "";
     //calculate new price
     customPizza.updatePrice();
     //calculate new name
