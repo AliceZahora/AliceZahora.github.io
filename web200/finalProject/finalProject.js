@@ -638,7 +638,7 @@ function processInput()
         //whole coverage doesnt have special class, no need to remove
         if(customToppings.toppingName == "left" || customToppings.toppingName == "right")
         {
-            currentImage.classList.remove(input.value + "Side");
+            currentImage.classList.remove(customToppings.toppingName + "Side");
         }
 
         //whole coverage doesnt have special class, no need to add
