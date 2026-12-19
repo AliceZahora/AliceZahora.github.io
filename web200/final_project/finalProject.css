@@ -551,6 +551,7 @@ legend:has(+ label :required)::after {
     display: flex;
     flex-direction: column;
     min-width: 0;
+    justify-content: space-between;
 }
 .groupedInputs > div:has(.flexrowShort) {
     width: 10%;
