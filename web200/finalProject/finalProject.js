@@ -634,16 +634,20 @@ function processInput()
         //add proper class, remove old to change side of topping
         let currentImage = previewImage.querySelector("[name='" + toppingName + "Graphic']");
 
+        //get PREVIOUS topping coverage before its adjusted
         //whole coverage doesnt have special class, no need to remove
-        if(input.value == "left" || input.value == "right")
+        if(customToppings.toppingName == "left" || customToppings.toppingName == "right")
         {
             currentImage.classList.remove(input.value + "Side");
         }
 
+        //whole coverage doesnt have special class, no need to add
+        if(input.value != "whole")
+        {
+            currentImage.classList.add(input.value + "Side");
+        }
+
         customToppings.changeOne(toppingName, input.value);
-
-
-        currentImage.classList.add(input.value + "Side");
     }
     else
     {
