@@ -406,10 +406,10 @@ function outputDetails(object, doHideNulls)
         //if value is object, iterate through it for all toppings + details
         if(typeof(object[key]) == "object")
         {
-            outputDetails(object[key], 1);
             objectValue.innerHTML = value;
             row.append(objectKey);
             pizzaObject.append(row);
+            outputDetails(object[key], 1);
             continue;
         }
 
