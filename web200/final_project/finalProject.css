@@ -466,25 +466,25 @@ legend:has(+ label :required)::after {
 }
 .roundedButton {
     color: white;
-    background-color: #75BDE6;
+    background-color: #458fbb;
+    font-size: large;
     border-radius: 40px;
     border: 0;
     width: 12vw;
     height: 8vh;
     margin: auto;
-    font-size: 120%;
     box-shadow: 2px 2px 2px rgba(0, 0, 0, 0.497);
 }
 .rectangleButton {
-    background-color: #75BDE6;
+    background-color: #458fbb;
+    font-size: large;
     color: white;
     border: 0;
-    font-size: 100%;
     box-shadow: 2px 2px 2px rgba(0, 0, 0, 0.497);
     padding: .5%;
 }
 .focusButtonEffect:hover, .focusButtonEffect:focus-visible {
-    background-color: #458fbb !important;
+    background-color: #13567c !important;
     box-shadow: 2px 2px 2px rgba(0, 0, 0, 0.497) inset !important;
     cursor: pointer;
 }
