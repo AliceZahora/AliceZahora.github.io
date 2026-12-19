@@ -428,7 +428,8 @@ function triggerCart()
         customToppings = new Toppings();
         customPizza.changeOne("toppings", customToppings);
         toppingCount = 0;
-
+        previewImage = "";
+        
         //reset HTML to prepare for new inputs
         pizzaObject.innerHTML = "";
 
