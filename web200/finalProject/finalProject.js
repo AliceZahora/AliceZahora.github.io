@@ -370,6 +370,13 @@ function outputDetails(object, doHideNulls)
 
         //skip row if value is null and nulls should be hidden
         if(doHideNulls && (value == null || value == "")) continue;
+
+
+        if(doHideNulls)
+        {
+            objectKey.style.marginLeft = "5%";
+        }
+
         //if value not set yet, make it empty instead of undefined
         value = (value == null)? "" : value;
 
