@@ -233,6 +233,28 @@ legend:has(+ label :required)::after {
 #checkoutButton a {
     color: white;
 }
+#miniCartButton {
+    background-color: white;
+    box-shadow: 2px 2px 8px rgb(0, 0, 0, .5);
+    border-radius: 50%;
+    border: none;
+    height: 4vw;
+    width: 4vw;
+    position: fixed;
+    bottom: 3%;
+    right: 3%;
+}
+#miniCartButton i {
+    color: #458fbb;
+    font-size: xx-large;
+}
+#miniCartButton:hover {
+    cursor: pointer;
+    background-color: #458fbb;
+}
+#miniCartButton:hover i {
+    color: white;
+}
 .centeredFlex {
     align-items: center;
 }
