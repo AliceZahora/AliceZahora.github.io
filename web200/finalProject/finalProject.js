@@ -661,7 +661,8 @@ function processInput()
         customPizza.changeOne(input.name, input.value);
     }
 
-    pizzaOject.innerHTML = "";
+    pizzaObjectKeys.innerHTML = "";
+    pizzaObjectValues.innerHTML = "";
     //calculate new price
     customPizza.updatePrice();
     //calculate new name
