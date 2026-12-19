@@ -128,7 +128,7 @@ legend:has(+ label :required)::after {
         "image"
         "details";
     grid-template-columns: auto;
-    grid-template-rows: 1fr 3fr 4fr;
+    grid-template-rows: min-content 40% auto;
     justify-content: center;
     height: 45vh;
     overflow-y: scroll;
