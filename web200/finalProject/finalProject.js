@@ -369,8 +369,9 @@ function outputDetails(object, doHideNulls)
         let value = object[key];
 
         //skip row if value is null and nulls should be hidden
-        if(doHideNulls && (value == null || value == "")) continue;
-
+        //or if row itself should be hidden
+        if((doHideNulls && (value == null || value == "")) ||
+            (key == "premade" || key == "qty")) continue;
 
         if(doHideNulls)
         {
