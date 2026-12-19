@@ -63,7 +63,7 @@ customPizza.changeOne("toppings", customToppings);
 // ADDING EVENT LISTENERS //
 openStatus.addEventListener("click", function()
 {
-    pizzaStatus.style.display = "flex";
+    pizzaStatus.style.display = "grid";
 });
 closeStatus.addEventListener("click", function()
 {

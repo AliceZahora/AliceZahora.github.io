@@ -122,7 +122,7 @@ legend:has(+ label :required)::after {
 }
 #pizzaStatus {
     position: sticky;
-    display: grid;
+    display: none;
     grid-template-areas:
         "header close"
         "image image"
@@ -130,7 +130,6 @@ legend:has(+ label :required)::after {
     grid-template-rows: 1fr 4fr 3fr;
     grid-template-columns: auto auto;
     justify-content: center;
-    align-items: center;
     height: 35vh;
     width: 20vw;
     margin-top: -35vh;
@@ -300,6 +299,7 @@ legend:has(+ label :required)::after {
     height: 8vw;
     align-self: center;
     margin: auto;
+    grid-area: image;
     justify-self: center;
     border-radius: 50%;
     border: thick solid #ffcc79;
