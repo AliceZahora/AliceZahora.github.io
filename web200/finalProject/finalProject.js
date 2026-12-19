@@ -376,7 +376,7 @@ function outputDetails(object, doHideNulls)
         }
 
         //if value not set yet, make it empty instead of undefined
-        value = (value == null)? " " : value;
+        //value = (value == null)? " " : value;
 
         //output key value pair
         detailKey.innerHTML += key + ": ";
