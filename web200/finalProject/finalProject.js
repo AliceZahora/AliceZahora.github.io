@@ -388,7 +388,7 @@ function outputDetails(object, doHideNulls)
 
         //output key value pair
         detailKey.innerHTML += key + ": ";
-        piizaObjectKeys.append(detailKey);
+        pizzaObjectKeys.append(detailKey);
 
         let detailValue = document.createElement("p");
         detailValue = value;
