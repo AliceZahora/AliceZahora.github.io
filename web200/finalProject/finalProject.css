@@ -143,9 +143,8 @@ legend:has(+ label :required)::after {
 }
 #previewImage {
     grid-area: image;
-    align-self: center;
+    margin: auto;
     grid-column: span 2;
-    text-align: center;
 }
 #pizzaObject {
     grid-area: key;
