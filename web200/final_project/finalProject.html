@@ -163,7 +163,8 @@
                                 </div>
                                 <div id="stateDiv">
                                     <label for="state"> State </label>
-                                    <select name="state" name="state" id="state" class="flexrowShort" autocomplete="address-level1" required>
+                                    <select name="state" id="state" class="flexrowShort" autocomplete="address-level1" required>
+                                        <option value=""> Choose State </option>
                                         <option value="alabama"> AL </option>
                                         <option value="alaska"> AK </option>
                                         <option value="arizona"> AZ </option>
@@ -218,7 +219,7 @@
                                 </div>
                                 <div>
                                     <label for="zip"> Zip </label>
-                                    <input type="num" name="zip" id="zip" class="flexrowShort contactInput" maxlength="5" autocomplete="postal-code" placeholder="12345" pattern="[0-9]{5}" data-message="Must be 5 digits" required>
+                                    <input type="text" name="zip" id="zip" class="flexrowShort contactInput" maxlength="5" autocomplete="postal-code" placeholder="12345" pattern="[0-9]{5}" data-message="Must be 5 digits" required>
                                 </div>
                             </div>
                         </fieldset>
