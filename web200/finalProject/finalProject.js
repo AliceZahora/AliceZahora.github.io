@@ -65,6 +65,7 @@ const contactForm = document.getElementById("contactForm");
 const buildPage = document.getElementById("buildPage");
 const previewImage = document.getElementById("previewImage");
 const pizzaObject = document.getElementById("pizzaObject");
+const miniCartButton = document.getElementById("miniCartButton");
 
 let cart = {};
 let toppingCount = 0;
@@ -83,6 +84,16 @@ openStatus.addEventListener("click", function()
 closeStatus.addEventListener("click", function()
 {
     pizzaStatus.style.display = "none";
+});
+miniCartButton.addEventListener("click", function ()
+{
+    sidecart.showModal();
+
+    //if cart is empty, display overlay
+    if(allCartItems.children.length == 0)
+    {
+        emptyCart.style.display = "flex";
+    }
 });
 addToCart.addEventListener("click", triggerCart);
 checkoutButton.addEventListener("click", triggerCheckout);
