@@ -466,8 +466,9 @@ legend:has(+ label :required)::after {
 }
 .roundedButton {
     color: white;
-    background-color: #458fbb;
+    background-color: #4c97c3;
     font-size: large;
+    font-weight: 700;
     border-radius: 40px;
     border: 0;
     width: 12vw;
@@ -476,8 +477,9 @@ legend:has(+ label :required)::after {
     box-shadow: 2px 2px 2px rgba(0, 0, 0, 0.497);
 }
 .rectangleButton {
-    background-color: #458fbb;
+    background-color: #4c97c3;
     font-size: large;
+    font-weight: bold;
     color: white;
     border: 0;
     box-shadow: 2px 2px 2px rgba(0, 0, 0, 0.497);
