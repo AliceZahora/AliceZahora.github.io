@@ -364,21 +364,10 @@ function outputDetails(object, doHideNulls)
 
         let detailKey = document.createElement("p");
 
-        //if value is object, iterate through it hiding "none"s
-        if(typeof(object[key]) == "object")
-        {
-            detailKey.innerHTML = "toppings: ";
-            outputDetails(object[key], 1);
-            continue;
-        }
-
         let value = object[key];
 
         //skip row if value is null and nulls should be hidden
         if(doHideNulls && (value == null || value == "")) continue;
-
-        //if value not set yet, make it empty instead of undefined
-        value = (value == null)? "" : value;
 
         // if iterating through toppings
         if(doHideNulls)
@@ -389,6 +378,13 @@ function outputDetails(object, doHideNulls)
         //output key value pair
         detailKey.innerHTML += key + ": ";
         pizzaObjectKeys.append(detailKey);
+
+        //if value is object, iterate through it for all toppings + details
+        if(typeof(object[key]) == "object")
+        {
+            outputDetails(object[key], 1);
+            continue;
+        }
 
         let detailValue = document.createElement("p");
         detailValue.innerHTML = value;
