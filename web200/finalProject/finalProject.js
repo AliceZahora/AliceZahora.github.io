@@ -391,7 +391,7 @@ function outputDetails(object, doHideNulls)
         pizzaObjectKeys.append(detailKey);
 
         let detailValue = document.createElement("p");
-        detailValue = value;
+        detailValue.innerHTML = value;
         pizzaObjectValues.append(detailValue);
     }
 }
