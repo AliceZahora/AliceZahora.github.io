@@ -144,9 +144,14 @@ legend:has(+ label :required)::after {
     grid-area: image;
     margin: auto;
     grid-column: span 2;
+    height: 5vw;
+    width: 5vw;
 }
 #pizzaObject {
     grid-area: details;
+}
+#tableHead {
+    text-align: center;
 }
 #sidecart {
     position: fixed;

@@ -356,10 +356,6 @@ function setupOptions(jsonResponse)
 //output object details
 function outputDetails(object, doHideNulls)
 {
-    let header = document.createElement("th");
-    header.innerHTML = "Custom Pizza";
-    pizzaObject.append(header);
-
     for (const key in object) {
         if (!Object.hasOwn(object, key)) continue;
         //ignore methods
@@ -368,11 +364,14 @@ function outputDetails(object, doHideNulls)
         let row = document.createElement("tr");
         let objectKey = document.createElement("td");
         let objectValue = document.createElement("td");
+        objectValue.style.textAlign = "right";
 
         let value = object[key];
 
         //skip row if value is null and nulls should be hidden
         if(doHideNulls && (value == null || value == "")) continue;
+        //if value not set yet, make it empty instead of undefined
+        value = (value == null)? "" : value;
 
         //output key value pair
         objectKey.innerHTML = key + ": ";
