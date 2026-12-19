@@ -153,10 +153,10 @@ legend:has(+ label :required)::after {
 }
 #pizzaObjectKeys > * {
     grid-area: key;
-    text-align: center;
+    text-align: left;
     height: fit-content;
     padding: none;
-    margin: 0;
+    margin: 0px auto 0px auto;
 }
 #pizzaObjectValues {
     grid-area: value;
@@ -166,10 +166,10 @@ legend:has(+ label :required)::after {
 }
 #pizzaObjectValues > * {
     grid-area: value;
-    text-align: center;
+    text-align: left;
     height: fit-content;
     padding: none;
-    margin: 0;
+    margin: 0px auto 0px auto;
 }
 #sidecart {
     position: fixed;
