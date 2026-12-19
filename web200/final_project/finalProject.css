@@ -187,6 +187,7 @@ legend:has(+ label :required)::after {
     width: 100%;
     background-color: white;
     font-size: x-large;
+    text-align: center;
 }
 #allCartItems {
     margin-top: 5%;
@@ -245,7 +246,7 @@ legend:has(+ label :required)::after {
 }
 #miniCartButton i {
     color: #458fbb;
-    font-size: xx-large;
+    font-size: 2vw;
 }
 #miniCartButton:hover {
     cursor: pointer;
@@ -571,4 +572,33 @@ legend:has(+ label :required)::after {
 }
 .inputBoxLong {
     width: 50%;
+}
+@media only screen and (max-width: 900px) {
+    #rightMenu {
+        flex-direction: column;
+        text-align: right;
+    }
+    #miniCartButton {
+        width: 7vw;
+        height: 7vw;
+    }
+    #miniCartButton i {
+        font-size: 3vw;
+    }
+    .roundedButton {
+        width: 20vw;
+    }
+}
+@media only screen and (max-width: 510px) {
+    #rightMenu {
+        flex-direction: column;
+        text-align: right;
+    }
+    #miniCartButton {
+        width: 10vw;
+        height: 10vw;
+    }
+    #miniCartButton i {
+        font-size: 5vw;
+    }
 }
