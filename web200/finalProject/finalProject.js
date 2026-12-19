@@ -373,16 +373,19 @@ function outputDetails(object, doHideNulls)
         if((doHideNulls && (value == null || value == "")) ||
             (key == "premade" || key == "qty")) continue;
 
-        if(doHideNulls)
-        {
-            objectKey += "&emsp;";
-        }
-
         //if value not set yet, make it empty instead of undefined
         value = (value == null)? "" : value;
 
-        //output key value pair
-        objectKey.innerHTML += key + ": ";
+        if(doHideNulls)
+        {
+            //output key value pair
+            objectKey.innerHTML = "&emsp;" + key + ": ";
+        }
+        else
+        {
+             //output key value pair
+            objectKey.innerHTML = key + ": ";
+        }
 
         //if value is object, iterate through it for all toppings + details
         if(typeof(object[key]) == "object")
