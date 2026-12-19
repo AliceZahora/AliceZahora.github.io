@@ -375,14 +375,14 @@ function outputDetails(object, doHideNulls)
 
         if(doHideNulls)
         {
-            objectKey.style.marginLeft = "5%";
+            objectKey += "&emsp;";
         }
 
         //if value not set yet, make it empty instead of undefined
         value = (value == null)? "" : value;
 
         //output key value pair
-        objectKey.innerHTML = key + ": ";
+        objectKey.innerHTML += key + ": ";
 
         //if value is object, iterate through it for all toppings + details
         if(typeof(object[key]) == "object")
@@ -429,7 +429,7 @@ function triggerCart()
         customPizza.changeOne("toppings", customToppings);
         toppingCount = 0;
         previewImage = "";
-        
+
         //reset HTML to prepare for new inputs
         pizzaObject.innerHTML = "";
 
