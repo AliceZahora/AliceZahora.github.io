@@ -203,7 +203,7 @@ function Toppings(cheddar, mushrooms, peppers, olives, pepperoni, sausage, bacon
 }
 function toTitle(str)
 {
-    return str.charAt(0).toUpperCase() + str.slice(1);
+    return (str.charAt(0).toUpperCase() + str.slice(1));
 }
 function setupOptions(jsonResponse)
 {
