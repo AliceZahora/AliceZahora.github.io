@@ -367,7 +367,7 @@ function outputDetails(object, doHideNulls)
         let value = object[key];
 
         //skip row if value is null and nulls should be hidden
-        if((doHideNulls || key == "toppings") && (value == null || value == "")) continue;
+        if(doHideNulls && (value == null || value == "")) continue;
 
         // if iterating through toppings
         if(doHideNulls)
@@ -376,7 +376,7 @@ function outputDetails(object, doHideNulls)
         }
 
         //if value not set yet, make it empty instead of undefined
-        value = (value == null)? "" : value;
+        value = (value == null)? " " : value;
 
         //output key value pair
         detailKey.innerHTML += key + ": ";
